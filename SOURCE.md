@@ -1,6 +1,6 @@
 # Source
 
-This tree is a snapshot of the `chat/` folder of `andyfunke/via_wrapper`, branch `via-local`, commit `264e24bd6a415e3e01bb982edc7a0e5698c323d8`, copied without history.
+This tree is a snapshot of `chat/`, `docs/`, `examples/` and `.github/` of the private repository `andyfunke/via-harness`, `main` at commit `54eb64db8cb02c6dc936598316480ccf558b039a` (2026-12-24), copied without history. `test-grammar/` is Loom's own.
 
-- Files: every file under `chat/`, byte for byte; `SOURCE.md` and `SHA256SUMS` are the only additions.
-- `SHA256SUMS` lists the sha256 of every file of the snapshot (`sha256sum -c SHA256SUMS` checks it).
+- Files: every tracked file under those four folders, byte for byte.
+- `SHA256SUMS` lists the sha256 of every file of the tree except itself and `.git` (`sha256sum -c SHA256SUMS` checks it).
