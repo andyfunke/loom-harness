@@ -1,0 +1,522 @@
+--- a/chat/src/core/registry.json
++++ b/chat/src/core/registry.json
+@@ -237,7 +237,7 @@
+    "kind": "part",
+    "slug": "src/main/main.js",
+    "owner": "core",
+-   "revision": "ff7a463b270cb08b120e499f2eec5816dbaee1c3dbf942bfe2ea5fafac7e8cf7"
++   "revision": "189123b34d1629cf4abbc32edc48edbec9f14881eae405949ffa0d4ac76f4c1c"
+   },
+   {
+    "key": "via:a455a03394ddd121ac74",
+@@ -279,14 +279,14 @@
+    "kind": "part",
+    "slug": "src/main/make/host.js",
+    "owner": "via.rails",
+-   "revision": "348a6fce77da8a238d2ba8f49b3992b54f7699cee6b20e158e6f017bb5d59152"
++   "revision": "ecf4872549cd231d06ec0d55a934d4b19712ee6deeb63af18e6d7c88ba43a6ff"
+   },
+   {
+    "key": "via:5920c5b55fa033284074",
+    "kind": "part",
+    "slug": "src/main/make/job.js",
+    "owner": "via.rails",
+-   "revision": "c7605f8abafb2460fc7fcd65dbf1f1ce5b828626c18226180e75ee91913ba7e6"
++   "revision": "59c43d8969ebb36a3c3e3c1b412c989ebce6abccc4e4a78c46edd9842b11691e"
+   },
+   {
+    "key": "via:283d0b05e879285f862e",
+@@ -342,7 +342,7 @@
+    "kind": "part",
+    "slug": "src/main/make/patrons/files.js",
+    "owner": "via.rails",
+-   "revision": "28707d7a21ae3e3d67759cfba6a3631b16654999b800f745c1e281ae5589d806"
++   "revision": "7bca8e877328f895a9f7325c88d065700590657fbb3a0b71c6cfa4a12ef51879"
+   },
+   {
+    "key": "via:c919d28cb2b176c76d74",
+@@ -412,7 +412,7 @@
+    "kind": "part",
+    "slug": "src/main/make/runs.js",
+    "owner": "via.rails",
+-   "revision": "0a762779d782b34c2c750ead81a1e12535d9584c96cef2ac0d591d453faab11c"
++   "revision": "14b42a175bfa074e4a2b3f612a09ed9c60440788100124474090824aec1c8f87"
+   },
+   {
+    "key": "via:d48b97bde70653044e92",
+@@ -440,7 +440,7 @@
+    "kind": "part",
+    "slug": "src/main/preload.js",
+    "owner": "core",
+-   "revision": "5b91a3b00a8d55309d78aee443c030f6b0dab6712a1d8c5ccd47eed5affbd233"
++   "revision": "f4708e4ce983aaa52237a6238deac152925abbd8e9f69a03a49d6f85d77b5126"
+   },
+   {
+    "key": "via:670c7e165da85e423778",
+@@ -464,11 +464,95 @@
+    "revision": "5148110085eb5dc956e3bef1b21a30af042b32250ea8dc80bf5115750c99cbf5"
+   },
+   {
++   "key": "via:3d536aeeb0557de82982",
++   "kind": "part",
++   "slug": "src/main/throughway/contract.js",
++   "owner": "core",
++   "revision": "e37e77ffe0b609044b06b4d04ef1a6df6780b993b096f19208b76d61937129cd"
++  },
++  {
++   "key": "via:bd932b0efe80e1bf38a6",
++   "kind": "part",
++   "slug": "src/main/throughway/journal.js",
++   "owner": "core",
++   "revision": "ccaa9395cb232065df44b78596146d5ded670c8f214d5285a972edac13221c95"
++  },
++  {
++   "key": "via:c013e22ac1ff0b5acdd8",
++   "kind": "part",
++   "slug": "src/main/throughway/observe.js",
++   "owner": "core",
++   "revision": "9b5257280640e091437e91a7824e4231c24cb40539c96234cbe249d7d3a29ba8"
++  },
++  {
++   "key": "via:6ae04afe13e32f4fa444",
++   "kind": "part",
++   "slug": "src/main/throughway/paths.js",
++   "owner": "core",
++   "revision": "1df057e71bba82bf351beb5672a4b373cb8f8ffd5cfe25fb5f9ddd9cabd3efca"
++  },
++  {
++   "key": "via:f8e33f51d078b8b4e07d",
++   "kind": "part",
++   "slug": "src/main/throughway/preload.js",
++   "owner": "core",
++   "revision": "9632159c1e416466cb60ef75609618b184883bb27e8c859e8a9347cb555e1e34"
++  },
++  {
++   "key": "via:d6145b8482a3579d5319",
++   "kind": "part",
++   "slug": "src/main/throughway/project.js",
++   "owner": "core",
++   "revision": "5e01d6a5ebbd91ff22251a4dc9e1b1d4a59f746ce78c8494a92248b6b3267a0d"
++  },
++  {
++   "key": "via:d10a0ae1e5391f28f5e1",
++   "kind": "part",
++   "slug": "src/main/throughway/recording.js",
++   "owner": "core",
++   "revision": "9d058dfa65f448188d8260e2dbf75bbd96ffbcf7780c72cc70cc2862bc064e62"
++  },
++  {
++   "key": "via:fd77e4b31f4b82cff2e6",
++   "kind": "part",
++   "slug": "src/main/throughway/window.js",
++   "owner": "core",
++   "revision": "a99193d8c59359938c753c52d3d0c5a83fd82e86590d5b6a77ed2f83e6506c60"
++  },
++  {
++   "key": "via:86865e2711f4924c577e",
++   "kind": "part",
++   "slug": "src/throughway/atlas/index.html",
++   "owner": "core",
++   "revision": "cd30fd9a06146a6a438fdaecd27729c8403493d51e95a474d25c8dc2c543b40d"
++  },
++  {
++   "key": "via:b65139ffd71cae46621a",
++   "kind": "part",
++   "slug": "src/throughway/atlas/integrate.js",
++   "owner": "core",
++   "revision": "99bc81225da14ac45ca90f44821fe08a89b6a91e87532d39511bad2984bf2b98"
++  },
++  {
++   "key": "via:2e7e74e2c814500bc98f",
++   "kind": "part",
++   "slug": "src/throughway/atlas/io.json",
++   "owner": "core",
++   "revision": "7d12f4d6f1b273a199a610033f4710591a341d977c57085451c1b495f48cdf32"
++  },
++  {
++   "key": "via:9be6242a6554135f9c6a",
++   "kind": "part",
++   "slug": "src/throughway/atlas/rail.json",
++   "owner": "core",
++   "revision": "3761261f6f2252123eef32377af86e819bb3e31346f6b64c0199648cad8b0fb6"
++  },
++  {
+    "key": "via:0d340a6c614463751149",
+    "kind": "part",
+    "slug": "src/ui/app.js",
+    "owner": "core",
+-   "revision": "2092bb106362146d3fcf0e6a8dc841e9766d25db530b43147e8b990d0a519da9"
++   "revision": "8a08d05aa34d3725db95091add74383eb440906b77c6f8d9072b94e61b406500"
+   },
+   {
+    "key": "via:1963f27deb27187e571d",
+@@ -496,7 +580,7 @@
+    "kind": "part",
+    "slug": "src/ui/index.html",
+    "owner": "core",
+-   "revision": "9195d3998b9fd004d2d7a87a479e64a52818bc39953c5a89143846a6b0618832"
++   "revision": "74ce54d0cff636ac0fc6d8653faff728e6b4bda3cfe796919200e196743b4bd0"
+   },
+   {
+    "key": "via:7778945fbb6cebbdfa5a",
+--- a/chat/src/main/main.js
++++ b/chat/src/main/main.js
+@@ -18,6 +18,7 @@
+   }
+   // The default menu offers reload and developer tools. The Mac keeps its menu: copy and paste depend on it.
+   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
++  const { createAtlasHost } = require('./throughway/window');
+   const { openStore } = require('./store');
+   const { makeKeys } = require('./keys');
+   const { createApi } = require('./api');
+@@ -40,16 +41,51 @@
+   const emit = (value) => { if (!win.isDestroyed()) win.webContents.send('via-event', value); };
+   const keys = makeKeys(safeStorage);
+   const runs = createRuns({ store, keys, dataDir, emit });
++  const atlas = createAtlasHost({ dataDir, runs });
+   const api = createApi({ store, keys, dialog, clipboard, applyTheme, problems, emit, runs });
+   ipcMain.handle('via', async (event, method, args) => {
+     try {
+       await ready; // extensions are in place before the window's first answer
++      if (event.sender !== win.webContents) throw new Error('untrusted sender');
+       if (!Object.hasOwn(api, method)) throw new Error('unknown method ' + method);
+       return { ok: true, data: await api[method](args || {}) };
+     } catch (error) {
+       return { ok: false, error: String(error.message || error) };
+     }
+   });
++  const inspect = async () => {
++    const id = runs.lastRunId();
++    await atlas.openAtlas({ runId: id, allowExport: false });
++  };
++  const openRecording = async () => {
++    const picked = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'Throughway', extensions: ['throughway'] }] });
++    if (picked.canceled || !picked.filePaths[0]) return;
++    await atlas.openRecording(picked.filePaths[0]);
++  };
++  ipcMain.handle('throughway-host', async (event, method) => {
++    try {
++      if (event.sender !== win.webContents) throw new Error('untrusted sender');
++      if (method === 'inspect') return { ok: true, data: await inspect() };
++      if (method === 'recording') { await openRecording(); return { ok: true, data: true }; }
++      throw new Error('unknown method');
++    } catch (error) {
++      return { ok: false, error: String(error.message || error) };
++    }
++  });
++  if (process.platform === 'darwin') {
++    const menu = Menu.getApplicationMenu();
++    const inspectMenu = Menu.buildFromTemplate([{
++      label: 'Inspect',
++      submenu: [
++        { label: 'Inspect in Atlas', click: () => { inspect().catch(() => {}); } },
++        { label: 'Open Atlas recording', click: () => { openRecording().catch(() => {}); } },
++      ],
++    }]);
++    if (menu) {
++      menu.append(inspectMenu.items[0]);
++      Menu.setApplicationMenu(menu);
++    } else Menu.setApplicationMenu(inspectMenu);
++  }
+   win.webContents.on('will-navigate', (e) => e.preventDefault());
+   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+   win.loadFile(path.join(__dirname, '..', 'ui', 'index.html'));
+--- a/chat/src/main/preload.js
++++ b/chat/src/main/preload.js
+@@ -3,3 +3,7 @@
+   call: (method, args) => ipcRenderer.invoke('via', method, args),
+   onEvent: (fn) => ipcRenderer.on('via-event', (_e, value) => fn(value)),
+ });
++contextBridge.exposeInMainWorld('throughwayHost', {
++  inspect: () => ipcRenderer.invoke('throughway-host', 'inspect'),
++  recording: () => ipcRenderer.invoke('throughway-host', 'recording'),
++});
+--- a/chat/src/ui/app.js
++++ b/chat/src/ui/app.js
+@@ -137,6 +137,8 @@
+   $t('project-run').addEventListener('click', () => run(openRun));
+   $t('run-start').addEventListener('click', () => run(startRun));
+   $t('run-stop').addEventListener('click', () => run(stopRun));
++  document.getElementById('inspect-atlas').addEventListener('click', () => run(() => window.throughwayHost.inspect()));
++  document.getElementById('open-atlas-recording').addEventListener('click', () => run(() => window.throughwayHost.recording()));
+ 
+   // settings panel
+   $t('provider-select').addEventListener('change', () => {
+--- a/chat/src/ui/index.html
++++ b/chat/src/ui/index.html
+@@ -93,6 +93,8 @@
+         <div class="row-buttons">
+           <button type="button" class="primary" data-testid="run-start">Run</button>
+           <button type="button" data-testid="run-stop" hidden>Stop</button>
++          <button type="button" id="inspect-atlas">Inspect in Atlas</button>
++          <button type="button" id="open-atlas-recording">Open Atlas recording</button>
+         </div>
+         <div class="muted" data-testid="run-status"></div>
+       </div>
+--- a/chat/src/main/make/host.js
++++ b/chat/src/main/make/host.js
+@@ -5,13 +5,13 @@
+ const { LIMITS } = require('./limits');
+ const { makeRecord, rawSave } = require('./telemetry');
+ 
+-function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null }) {
++function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
+   let calls = 0, stored = 0;
+   const log = [];
+   const records = [];
+   const store = (prefix, body) => { const name = `${prefix}-${stored++}`; pending[name] = body; return name; };
+   let pending = {};
+-  const ctx = { specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, setReport: (b) => { handle.report = b; } };
++  const ctx = { specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, observer, setReport: (b) => { handle.report = b; } };
+ 
+   async function model(code, pos, frame, info) {
+     let refused = null;
+@@ -24,6 +24,19 @@
+         throw new Error(`the prompt for ${code} does not fit the ${contextLength}-token window`);
+       }
+       calls += 1;
++      if (observer) {
++        try {
++          observer.emit('check.observed', {
++            event_id: `${info.invocationId || 'call'}:model:${calls}:${attempt + 1}`,
++            invocation: info.invocationId,
++            position: code,
++            attempt: attempt + 1,
++            producer: 'loom-model',
++            occurrence: frame && frame.address,
++            ticket: frame && frame.ticket,
++          });
++        } catch { /* model path stays independent of the viewer */ }
++      }
+       let sent = 0, lastAlive = 0;
+       // An endpoint that is not local has no thinking switch Via can rely on: drop the ask and say so in the record.
+       const dropThinking = !!req.thinking && conn.provider !== 'local';
+@@ -62,6 +75,9 @@
+     const code = info.code, frame = info.frame, pos = library[code];
+     if (!pos) throw new Error(`${code} is not filled yet (no module for it)`);
+     pending = {};
++    ctx.invocationId = info.invocationId || null;
++    ctx.position = code;
++    ctx.frame = frame;
+     const base = { ticket: frame.ticket, evidence: code, output: frame.output, value: null, consumed: true, current: true, revision: frame.revision, claim: frame.address };
+     let extra;
+     if (pos.kind === 'code') extra = await pos.run(frame, ctx);
+--- a/chat/src/main/make/job.js
++++ b/chat/src/main/make/job.js
+@@ -81,16 +81,38 @@
+   let handlerMs = 0;
+   const legisScripts = path.join(pkgDir, 'references', 'patrons', 'legis', 'scripts');
+   const host = makeHost({ work: jobDir, bornDoc, run, python: py, to, bornScript: to(path.join(legisScripts, 'born.py')), runSuite: to(path.join(legisScripts, 'run_suite.py')), reportScript: to(path.join(legisScripts, 'report.py')), rawDir: path.join(tdir, 'raw'), conn, call: deps.call ? call : withStream, specText: spec, cards: [meta.module], direction: (c) => directions[c] || '', emit: (e) => events.push(e), limits,
+-    contextLength: job.contextLength || (deps.conn ? null : await contextOf(baseUrl)), library: positions });
++    contextLength: job.contextLength || (deps.conn ? null : await contextOf(baseUrl)), library: positions, observer: deps.observer || null });
+   const seen = [];
+   const tell = (o) => { if (deps.onPosition) { try { deps.onPosition(o); } catch { /* a viewer must not stop a run */ } } };
++  const observe = deps.observer || null;
+   const handler = async (info) => {
+-    if (info.kind === 'tools') return host(info);
++    if (info.kind === 'tools') {
++      const reply = await host(info);
++      if (observe && reply && Array.isArray(reply.tools) && reply.tools.length) {
++        try { observe.gap('tools'); } catch { /* observer must not stop a run */ }
++      }
++      return reply;
++    }
++    const invocationId = observe ? observe.nextInvocation() : null;
++    if (observe) { try { observe.positionStarted(info, invocationId); } catch { /* observer must not stop a run */ } }
+     const entry = { code: info.code, by: positions[info.code] ? positions[info.code].kind === 'model' ? 'model' : 'code' : 'nobody' };
+     seen.push(entry);
+     tell({ code: entry.code, by: entry.by, outcome: 'working' });
+     const h0 = Date.now();
+-    try { const out = await host(info); handlerMs += Date.now() - h0; entry.outcome = 'answered'; tell({ ...entry }); return out; } catch (e) { entry.outcome = 'stopped: ' + e.message; handlerMs += Date.now() - h0; tell({ ...entry }); throw e; }
++    try {
++      const out = await host({ ...info, invocationId });
++      handlerMs += Date.now() - h0;
++      entry.outcome = 'answered';
++      if (observe) { try { observe.positionFinished(info, invocationId, 'answered'); } catch { /* observer must not stop a run */ } }
++      tell({ ...entry });
++      return out;
++    } catch (e) {
++      entry.outcome = 'stopped: ' + e.message;
++      handlerMs += Date.now() - h0;
++      if (observe) { try { observe.positionFinished(info, invocationId, 'failed'); } catch { /* observer must not stop a run */ } }
++      tell({ ...entry });
++      throw e;
++    }
+   };
+   const eng = (deps.startEngine || startEngine)({ ...launch, handler });
+   if (deps.onEngine) deps.onEngine(eng);
+--- a/chat/src/main/make/runs.js
++++ b/chat/src/main/make/runs.js
+@@ -8,9 +8,11 @@
+ const engineLock = require('./engine-lock.json');
+ const { redact } = require('./redact');
+ const { view } = require('./runview');
++const { createObserver } = require('../throughway/observe');
+ 
+-function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = require('./job').modes.engine, now = Date.now }) {
++function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = require('./job').modes.engine, now = Date.now, observerFactory = createObserver }) {
+   const runs = new Map();
++  const observers = new Map();
+   const secrets = new Map(); // run id -> [key], memory only
+   const engineDir = path.join(dataDir, 'engine');
+   const runsDir = path.join(dataDir, 'runs');
+@@ -54,6 +56,11 @@
+     fs.mkdirSync(dir, { recursive: true });
+     const specPath = path.join(dir, 'spec.md');
+     fs.writeFileSync(specPath, file.text);
++    let observer = null;
++    try {
++      observer = observerFactory({ runDir: dir, runId: id, workspace: 'loom', pins: { rail_revision: '268f0c4', engine: engineLock.commit }, now });
++      observers.set(id, observer);
++    } catch { observer = null; }
+     const job = { mode: 'engine', specPath, jobDir: path.join(dir, 'job'), engineDir, box: process.env.VIA_BOX === 'none' ? 'none' : process.platform === 'win32' ? 'wsl' : 'mac',
+       baseUrl: c.baseUrl, maxCalls: 60, approveHosts: ['raw.githubusercontent.com'], preflight: !conn, ...(c.local ? { flavor: c.flavor } : { contextLength: null }) };
+     if (process.env.VIA_PYTHON) job.python = process.env.VIA_PYTHON;
+@@ -65,6 +72,7 @@
+     tell(s, { event: 'start' });
+     const deps = {
+       ...(conn ? { conn } : {}),
++      observer,
+       onPosition: (p) => {
+         const i = s.positions.findIndex((x) => x.code === p.code && x.outcome === 'working');
+         if (i >= 0) s.positions[i] = { ...p }; else s.positions.push({ ...p });
+@@ -93,6 +101,10 @@
+     save(s);
+     try { fs.writeFileSync(path.join(runsDir, s.id, 'report.json'), JSON.stringify(clean(s.id, s.report), null, 2)); } catch { /* kept in memory */ }
+     if (active && active.id === s.id) active = null;
++    const observer = observers.get(s.id);
++    if (observer) {
++      try { observer.close(s.status); } catch { /* a viewer or journal must not change the run outcome */ }
++    }
+     tell(s, { event: 'end', status: s.status });
+   }
+ 
+@@ -108,7 +120,13 @@
+   const list = (projectId) => [...runs.values()].filter((s) => s.projectId === projectId).sort((a, b) => b.startedMs - a.startedMs || b.id.localeCompare(a.id)).map((s) => get(s.id));
+   const engineStatus = () => ({ present: enginePresent(), pinned: engineLock.commit, host: 'raw.githubusercontent.com' });
+ 
+-  return { start, stop, get, list, engineStatus };
++  const observerOf = (id) => observers.get(id) || null;
++  const lastRunId = () => {
++    const rows = [...runs.values()].sort((a, b) => b.startedMs - a.startedMs || b.id.localeCompare(a.id));
++    return rows[0] ? rows[0].id : null;
++  };
++
++  return { start, stop, get, list, engineStatus, observerOf, lastRunId, runsDir: () => runsDir };
+ }
+ 
+ module.exports = { createRuns };
+--- a/chat/src/main/make/patrons/files.js
++++ b/chat/src/main/make/patrons/files.js
+@@ -3,6 +3,28 @@
+ const fs = require('fs');
+ const path = require('path');
+ const { parseReply, writeInside } = require('../files');
++const { hashFile } = require('../../throughway/paths');
++
++function noteWrites(ctx, written, f) {
++  if (!ctx.observer) return;
++  for (const abs of written) {
++    try { ctx.observer.fileWritten({ root: ctx.work, abs, invocation: ctx.invocationId, epoch: f && (f.scope || ''), occurrence: f && f.address }); }
++    catch { /* a viewer must not stop a write */ }
++  }
++}
++function writeAll(root, files, ctx, f) {
++  const written = [];
++  try {
++    for (const x of files) {
++      written.push(writeInside(root, x.path, x.text));
++      noteWrites(ctx, [written[written.length - 1]], f);
++    }
++  } catch (err) {
++    noteWrites(ctx, [], f);
++    throw err;
++  }
++  return written;
++}
+ 
+ const epochOf = (f, ctx) => {
+   const [kind, , name] = String(f.scope || '').split(/(:)/);
+@@ -22,7 +44,7 @@
+   parse: (...a) => testgen.parse(...a),
+   fill: (files, f, ctx) => {
+     const d = buildDir(ctx, 'ROOT');
+-    const written = files.map((x) => writeInside(d, x.path, x.text));
++    const written = writeAll(d, files, ctx, f);
+     ctx.rootWritten = true;
+     return { value: 'tests written', files: written.map(ctx.to || ((p) => p)) };
+   },
+@@ -56,7 +78,7 @@
+   fill: (files, f, ctx) => {
+     if (f.scope === 'ROOT') return rootTestgen.fill(files, f, ctx);
+     const d = buildDir(ctx, epochOf(f, ctx));
+-    const written = files.map((x) => writeInside(d, x.path, x.text));
++    const written = writeAll(d, files, ctx, f);
+     return { value: 'tests written', files: written.map(ctx.to || ((p) => p)) };
+   },
+ };
+@@ -106,7 +128,7 @@
+     const p = parseReply(text, { kind: 'files', allowedPaths: [/^plan\.md$/], openEnd: true });
+     return p.ok ? { ok: true, value: p.files } : { ok: false, reason: p.reason, kind: 'shape' };
+   },
+-  fill: (files, f, ctx) => { const d = buildDir(ctx, epochOf(f, ctx)); files.forEach((x) => writeInside(d, x.path, x.text)); return { value: 'plan written' }; },
++  fill: (files, f, ctx) => { const d = buildDir(ctx, epochOf(f, ctx)); writeAll(d, files, ctx, f); return { value: 'plan written' }; },
+ };
+ 
+ const lowerCode = {
+@@ -128,7 +150,7 @@
+   },
+   fill: (files, f, ctx) => {
+     const d = buildDir(ctx, epochOf(f, ctx));
+-    const written = files.map((x) => writeInside(path.join(d, 'src'), x.path, x.text));
++    const written = writeAll(path.join(d, 'src'), files, ctx, f);
+     return { value: { files: srcFiles(d) }, files: written.map(ctx.to || ((p) => p)) };
+   },
+ };
+@@ -136,7 +158,14 @@
+ const swarmCollect = { kind: 'code', run: (f, ctx) => ({ value: Object.fromEntries(ctx.cards.map((c) => [c, srcFiles(buildDir(ctx, c))])), evidence: 'collected' }) };
+ 
+ const epochJoin = { kind: 'code', run: (f, ctx) => {
+-  const fs_ = srcFiles(buildDir(ctx, epochOf(f, ctx)));
++  const d = buildDir(ctx, epochOf(f, ctx));
++  const fs_ = srcFiles(d);
++  if (ctx.observer) {
++    for (const n of fs_) {
++      try { ctx.observer.fileChecked({ root: ctx.work, abs: require('path').join(d, 'src', n), invocation: ctx.invocationId, epoch: epochOf(f, ctx), verified: false }); }
++      catch { /* listing is not a digest */ }
++    }
++  }
+   const out = { value: { src: fs_ }, evidence: `${fs_.length} src files`, coverage: 'files' };
+   if (!fs_.length) out.counterexample = 'no source files';
+   return out;
+@@ -147,7 +176,9 @@
+   const to = ctx.to || ((p) => p);
+   const bad = [];
+   for (const n of srcFiles(d)) {
+-    const r = await ctx.run([ctx.python || 'python3', '-B', '-c', 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")', to(path.join(d, 'src', n))]);
++    const abs = path.join(d, 'src', n);
++    try { hashFile(abs); if (ctx.observer) ctx.observer.fileChecked({ root: ctx.work, abs, invocation: ctx.invocationId, epoch: epochOf(f, ctx), verified: true }); } catch { /* unverified content stays unmarked */ }
++    const r = await ctx.run([ctx.python || 'python3', '-B', '-c', 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")', to(abs)]);
+     if (r.exit !== 0) bad.push(`${n}: ${(r.stderr || r.stdout || '').trim().split('\n').slice(-2).join(' ').slice(0, 300)}`);
+   }
+   const out = { value: { syntax_errors: bad }, evidence: 'syntax check ' + (bad.length ? 'FAILED' : 'clean') };
+--- a/chat/test/tests.lock
++++ b/chat/test/tests.lock
+@@ -17,6 +17,7 @@
+ 3b2fe2c9cbf2ec7d889be52b54e55f556c2910ca00df96518ab839d153e48d3a  test/e2e/spin.spec.js
+ b7ea742d18f49dd1ba8cd8bc3549009fbb17ad46492df3bd488b51776885d039  test/e2e/theme.spec.js
+ 66aeb4625c3ab283c4a89ab0bda3278b1285edc07887e5ded99c37168611f205  test/e2e/threshold.spec.js
++28192f487b50e969a1392fbbf60f4eeaa5feb230a4a059e0d9645e0a811f9dcb  test/e2e/throughway-atlas.spec.js
+ e9a0c91757c0e1db3edc154c8ce3f18543edc94fe07f3a3cfe6f0c5982a5211e  test/fake-provider.js
+ 9f67efbe92890e0ff8ea88bfe0224eab16b894c4085569bd790b0e3216153a08  test/fixtures/fake-dispatch.js
+ 5899f6d580790fedfc79ad213a4e9b00878f87c32243d23cb6671b49b2f7a08c  test/fixtures/sandbox-main.js
+@@ -69,4 +70,9 @@
+ c129a892c78eb3bc612b61c5ab6dcf26cbbdb627b594a9126c09d64cb41113de  test/unit/store-projects.test.js
+ cb1925ea29ddef70df20fe7b7a9653eed2d5edf8ea8452d2ac379f457061af92  test/unit/surface.test.js
+ d43d56ae6cddc457778c9dfc765a58806249ac841b3f8725bd7ef64feb113d73  test/unit/threshold.test.js
++6885626e7f3566a6bd085eaee89e5fae6b8b8ca47abde38904d765e0745df1e4  test/unit/throughway-contract-extra.test.js
++9aa3cf9bb65f5a28844dd9c86f712f68e8fffa39984d20642e900cb912f1bcdd  test/unit/throughway-journal.test.js
++79483fe400ff475104070617027cec7b01b6fb1c4e9c6ead258cf7b12b70052b  test/unit/throughway-observe.test.js
++20add0ec6eba2e76643b101cea11f029deb3ca029229ce67144c8b380c02fba8  test/unit/throughway-replay.test.js
++29714dda012227e6c4c15df8b0e17c11f425f62c26ff6dfc86b44bb2ada007c5  test/unit/throughway.test.js
+ e65f139014dde0f5cde5f8a18160c2915f1c10a55f8edd0a87ddde471e3a90da  test/unit/total.test.js

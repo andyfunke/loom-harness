@@ -1,0 +1,20 @@
+Act verified for every fixed route and two-hop destination
+Artifact ownership, host boundary, empty selection, broken endpoints and draft checks passed
+Graph request inference, station disambiguation and directional filters passed
+Four clades, ports, 16 cells, route identity, bridges and pins passed
+Layer composition, pattern and flux checks passed
+All 1,024 stacks, 104 route leaves, 331 bridge leaves, recency, comparison and recipient checks passed
+Branching, forward selection and reload passed
+Trace, repeated structure, cycle, duplicate and inference tests passed
+Permutation, collision, cycle, gap and module tests passed
+Atlas baseline OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.048s
+
+OK
+PASS rail matches Loom wire-1 engine-lock.json
+PASS manifest, both report slots and R012 adapter validation
+PASS distinct IDs correlate, identical IDs excluded
+Current cross-attempt match (risk): ['R012']
+After server restart, RHA GET returned 404
