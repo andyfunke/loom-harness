@@ -34,7 +34,7 @@ function calcRequest(spec, rules, which, feedback) {
     `Put a comment such as // R3 before the code for each numbered rule you implement. Reply with one file block only:\n=== FILE calc.js ===\n...\n=== END ===\n` +
     (which === 'B' ? 'Work rule by rule from the last rule to the first, then check your function against the worked examples in your head. ' : 'Work rule by rule from the first rule to the last, then check your function against the worked examples in your head. ') +
     (feedback ? `\n\nYOUR EARLIER FUNCTION WAS REFUSED:\n${feedback}\n` : '') + `\nSPEC:\n${spec.text}`;
-  return { system: 'You write a small reference function from a specification. Reply with one file block only.', user, maxTokens: 4000 };
+  return { system: 'You write a small reference function from a specification. Reply with one file block only.', user, maxTokens: 4000, thinking: 'on' };
 }
 function calcParse(text) {
   const m = /=== FILE calc\.js ===\n([\s\S]*?)(?:\n=== END ===|$)/.exec(String(text).replace(/\r\n/g, '\n'));

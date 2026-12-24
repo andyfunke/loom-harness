@@ -57,10 +57,11 @@ const positions = {
 
 const files = require('./files');
 const tgp = require('./testgen-position');
-positions['megistus.testgen'] = tgp.hybrid;
+const withOld = (old) => ({ ...tgp.hybrid, request: old.request, parse: old.parse, fill: old.fill });
+positions['megistus.testgen'] = withOld(files.testgen);
 positions['horus.born'] = files.born;
 for (const [k, v] of Object.entries({ 'megistus.lower_plan': files.lowerPlan, 'megistus.lower_code': files.lowerCode, 'horus.swarm_collect': files.swarmCollect, 'horus.epoch_join': files.epochJoin, 'horus.epoch_qualify': files.epochQualify, 'horus.run_suite': files.runSuite, })) positions[k] = v;
-positions['megistus.root_integration_testgen'] = tgp.hybrid;
+positions['megistus.root_integration_testgen'] = withOld(files.rootTestgen);
 positions['megistus.gates'] = require('./gate').gate('megistus.gates');
 positions['megistus.test_gate'] = require('./gate').gate('megistus.test_gate');
 positions['examiner.independent'] = require('./examiner').examiner;

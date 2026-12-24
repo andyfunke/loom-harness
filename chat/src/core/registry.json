@@ -286,14 +286,14 @@
    "kind": "part",
    "slug": "src/main/make/host.js",
    "owner": "via.rails",
-   "revision": "ecf4872549cd231d06ec0d55a934d4b19712ee6deeb63af18e6d7c88ba43a6ff"
+   "revision": "fb591bbc6773270526ee69f2219f9283dad428664f60914b83483a141bbb9d5e"
   },
   {
    "key": "via:5920c5b55fa033284074",
    "kind": "part",
    "slug": "src/main/make/job.js",
    "owner": "via.rails",
-   "revision": "22336f750b4524198d1f5912e5b317807bb92c38f660e0a82ab80d77b4ca95d3"
+   "revision": "c4bf6fc88d5d9839127efd5538bc8bc709e06e12eeeae3a661c1dff7bfbcd7b4"
   },
   {
    "key": "via:283d0b05e879285f862e",
@@ -342,28 +342,28 @@
    "kind": "part",
    "slug": "src/main/make/patrons/examiner.js",
    "owner": "via.rails",
-   "revision": "eb0324be610489c2722c7f95078304852cf8a9923bac09cf5fb558ee94efc0f2"
+   "revision": "c725773e2de869059a874971660f78305e31d7d59740847ac24946762daae8ba"
   },
   {
    "key": "via:3115923c2d71d286cbe6",
    "kind": "part",
    "slug": "src/main/make/patrons/files.js",
    "owner": "via.rails",
-   "revision": "444e969f709c65d1ea6949e39bb712b2c9b44fb8d0bc6fa12922a02e10788259"
+   "revision": "d9c6f02469f5980fc49ab366235467de57272cfa04dd9eae48cac34c285594d1"
   },
   {
    "key": "via:c919d28cb2b176c76d74",
    "kind": "part",
    "slug": "src/main/make/patrons/gate.js",
    "owner": "via.rails",
-   "revision": "01d2738e78748c0512bfa53e55c6286451b88fcbf237dcd17c89fded45fcdf1f"
+   "revision": "9c22ad8cb8053b79306d671a0cf2d80b729d759bb8e3f0fdfd4afb5400db7c4f"
   },
   {
    "key": "via:c10bfdb36a23580c3831",
    "kind": "part",
    "slug": "src/main/make/patrons/index.js",
    "owner": "via.rails",
-   "revision": "39ef09b7669c7b1249a0f4facf4261f8f6224108d1a207f1061d754599391852"
+   "revision": "c7932e4525738d073f4d44e58b8de4cfc9a21576633a1916b7aa2d5a16203f04"
   },
   {
    "key": "via:ca604ed190ea463c745e",
@@ -371,6 +371,13 @@
    "slug": "src/main/make/patrons/lovelace.js",
    "owner": "via.rails",
    "revision": "8e8ad64f6fdef7129697571d87c665676c8602e53dce487700a803dadab83a85"
+  },
+  {
+   "key": "via:1720b2e03ed7021d1ead",
+   "kind": "part",
+   "slug": "src/main/make/patrons/testgen-position.js",
+   "owner": "via.rails",
+   "revision": "4689c30893bb83a3e497fdc25822710b092a34421917605fea288272ac12ac08"
   },
   {
    "key": "via:d8d91f44d54b6558bbc2",
@@ -441,6 +448,62 @@
    "slug": "src/main/make/telemetry.js",
    "owner": "via.rails",
    "revision": "9481fd32157219d612f6f2799c722f464dcd97a6ec4690631cb9fc8b4069d1bc"
+  },
+  {
+   "key": "via:e06b773b96cb5cdf621d",
+   "kind": "part",
+   "slug": "src/main/make/testgen/calculator.js",
+   "owner": "via.rails",
+   "revision": "4b8dfc3455e9032949d3e31ede523ab94870ceda91616dc5576bac6770525842"
+  },
+  {
+   "key": "via:4d1169f3dc5f2810e1a9",
+   "kind": "part",
+   "slug": "src/main/make/testgen/catalogue.js",
+   "owner": "via.rails",
+   "revision": "9afaeffdfc55b6504c88ad290d288f149362c1a2102d0cd7c31d5ed3bc7caec2"
+  },
+  {
+   "key": "via:c6c4818967b0cb478f96",
+   "kind": "part",
+   "slug": "src/main/make/testgen/index.js",
+   "owner": "via.rails",
+   "revision": "fcf1f776226e819e5c2bccfbed2490212973e155b5fc5e6570696bd6f985b77a"
+  },
+  {
+   "key": "via:32a248c68df446ff7be9",
+   "kind": "part",
+   "slug": "src/main/make/testgen/maker.js",
+   "owner": "via.rails",
+   "revision": "7cc8e5d2298280a9e902bd572d4f1bf606a1c9514741d26c8274867a615c1044"
+  },
+  {
+   "key": "via:2f080adc42740c681726",
+   "kind": "part",
+   "slug": "src/main/make/testgen/obligations.js",
+   "owner": "via.rails",
+   "revision": "86d494fea62deb9f9383d6f7d7af17089b25c1559c1ed0290bdff4da927ef582"
+  },
+  {
+   "key": "via:0be61246f19a20bd75d6",
+   "kind": "part",
+   "slug": "src/main/make/testgen/plan.js",
+   "owner": "via.rails",
+   "revision": "b0ed820580a3205d79df9263b86837c512a4915beb4cec49b7dbdceb05a50ead"
+  },
+  {
+   "key": "via:61cff21ef2d340d08a35",
+   "kind": "part",
+   "slug": "src/main/make/testgen/pyliteral.js",
+   "owner": "via.rails",
+   "revision": "fb9fa9aa9e58ed990efb20c4ea68bb0fec3fd854acf321682ace512f2f5e5301"
+  },
+  {
+   "key": "via:d3aee5247e605de6a92b",
+   "kind": "part",
+   "slug": "src/main/make/testgen/spec.js",
+   "owner": "via.rails",
+   "revision": "3679f101e08f23777cfa01d11a40c7a5243cb230cc09fd245246cec4fd79d1b9"
   },
   {
    "key": "via:79e0121d894e0d129896",
