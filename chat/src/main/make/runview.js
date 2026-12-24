@@ -17,9 +17,11 @@ function view(result, positions) {
   let headline;
   if (notFilled.length) headline = `held at ${notFilled[0]}: not filled`;
   else if (r.status === 'held') headline = `held: ${r.reason || 'a check did not pass'}`;
+  else if (r.engine_result && r.engine_result.held && !(r.stopped && !r.error)) headline = `held: ${String(r.engine_result.held)}`;
   else if (r.stopped && !r.error) headline = 'stopped by the user';
   else if (r.error) headline = `failed: ${r.error}`;
-  else if (r.engine_result && typeof r.engine_result === 'object') headline = 'finished';
+  else if (r.engine_result && typeof r.engine_result === 'object' && !(r.exit > 0)) headline = 'finished';
+  else if (r.engine_result && typeof r.engine_result === 'object') headline = `failed: the engine ended with exit ${r.exit}`;
   else headline = 'failed: the engine gave no result';
   const sum = rep.telemetry && rep.telemetry.summary && rep.telemetry.summary.run;
   const inf = rep.inference || {};

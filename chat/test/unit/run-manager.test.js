@@ -99,3 +99,11 @@ test('a run with no model chosen says so', async () => {
   const runs = createRuns({ store, keys, dataDir: dir, emit() {}, runEngineJob: async () => okResult });
   await assert.rejects(() => runs.start({ projectId: p, fileId: spec }), /no model chosen/);
 });
+
+test('T-M8 a job that ends with the engine holding its work is held, not finished', async () => {
+  const { runs, p, spec, local } = setup(async () => ({ ...okResult, exit: 1, engine_result: { held: 'partial: 1 residuals' } }));
+  const { id } = await runs.start({ projectId: p, fileId: spec, modelId: local });
+  await until(() => runs.get(id).status !== 'running');
+  assert.equal(runs.get(id).status, 'held');
+  assert.match(runs.get(id).report.headline, /^held: partial/);
+});

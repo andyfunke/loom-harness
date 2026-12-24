@@ -81,9 +81,10 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
   function finish(s, result) {
     const r = result && typeof result === 'object' ? result : {};
     const unfilled = s.notFilled.length > 0 || /is not filled yet/.test(r.error || '');
-    if (r.status === 'held' || unfilled) s.status = 'held';
+    const heldByEngine = !!(r.engine_result && typeof r.engine_result === 'object' && r.engine_result.held);
+    if (r.status === 'held' || unfilled || (heldByEngine && !s.userStopped)) s.status = 'held';
     else if (s.userStopped || (r.stopped && !r.error)) s.status = 'stopped';
-    else if (r.error || !(r.engine_result && typeof r.engine_result === 'object')) s.status = 'failed';
+    else if (r.error || r.exit > 0 || !(r.engine_result && typeof r.engine_result === 'object')) s.status = 'failed';
     else s.status = 'finished';
     if (s.userStopped && s.status !== 'held') { r.stopped = true; r.error = null; } // the engine's own "stopped by the user" is the stop, not a failure
     s.endedMs = now();

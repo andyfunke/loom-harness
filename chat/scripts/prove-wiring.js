@@ -31,6 +31,6 @@ const scripted = require('../test/fixtures/scripted-model');
   console.log(`model requests served by the stand-in: ${stub.state.requests.length}`);
   stub.close();
   store.close();
-  fs.rmSync(dir, { recursive: true, force: true });
+  if (process.argv.includes('--keep')) console.log('kept: ' + dir); else fs.rmSync(dir, { recursive: true, force: true });
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -35,3 +35,8 @@ test('a stop by the user and a failure have their own headlines', () => {
   assert.equal(view({ stopped: true, error: null }, []).headline, 'stopped by the user');
   assert.equal(view({ error: 'boom' }, []).headline, 'failed: boom');
 });
+test('T-V4 an engine that ends holding its work is held, never finished', () => {
+  const r = { ...done, exit: 1, engine_result: { held: 'partial: 2 residuals; Testgen/ROOT: born marks refused' } };
+  assert.equal(view(r, [{ code: 'horus.born', by: 'code', outcome: 'answered' }]).headline, 'held: partial: 2 residuals; Testgen/ROOT: born marks refused');
+  assert.equal(view({ ...done, exit: 2, engine_result: {} }, []).headline, 'failed: the engine ended with exit 2');
+});
