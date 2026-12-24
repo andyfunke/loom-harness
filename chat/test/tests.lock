@@ -36,6 +36,7 @@ df36b1b865d047f7e94c251e73e635831cde9874f6bb8783ee3fd7ccdc7dca80  test/unit/form
 5a1789e520d8a0ebee154b9042a2f1ac1b6bdb2fc2e783a8479bb7148ca7c8a3  test/unit/load.test.js
 90ad8a0d72836759a14d268dcdef244212b11b5275badb01fbb7b17fb57f54ed  test/unit/local-thinking.test.js
 449e87a88665d8c7601712beecc6c733e5e861d5f6643edb1f108cfc91e3632c  test/unit/make-adapter.test.js
+4988de7acbf02abb37ef774552d8de0fb148edf0a7d76cb67673fa3e90e493cb  test/unit/make-battery.test.js
 37cc5e4ad752813eff45dcfcc11983f7f40c22edd04ffd6d6029b05c56979164  test/unit/make-case-ids.test.js
 07c9955d598c5da7b71346bdf6ad7cbeea0ecf2a276b1d99627d8a59ea26f587  test/unit/make-environment.test.js
 e439b2bbaeca67c0b6b81b5414ded36e9d3a736791998a931302e11deff4ab53  test/unit/make-files-positions.test.js
@@ -62,7 +63,7 @@ bd791c746a80c360d5e9882206bfa4bb6795f66172126f550e7de7e918e0c4f4  test/unit/run-
 c1c4b0f71a47ab78277d915333283b8e2263f1b366e3139fd7962c14e8591a83  test/unit/run-manager.test.js
 79b9e1e61e548f362367367964636bf25e3eefffdc2b5b53905fc540a103c2b0  test/unit/run-redact.test.js
 75e6d74103aedb2deee186b7062cf51895a5ba4a6ab5bf77f03ce8188f38f166  test/unit/run-scripted.test.js
-7d4b035787e2df94174c33d034b166b3d520b30a1ec57c9ffa46765601a2699e  test/unit/run-view.test.js
+f87ba4ebc744e87ee6c72188e6890dd1e337b76b620c8aee8c8964bc9c9c4126  test/unit/run-view.test.js
 d7623647a07bfcf4aaa453949417d8fa3d17c3fb805882ee9d5608546ca063d8  test/unit/send.test.js
 0733ae3c369b13d9cddc23eb20e82e8b2165febb0b4ac950635e74b601b5f99a  test/unit/sse.test.js
 c1350fe8d400e88836edbd1d24e474c64cc7f4b4d4a52904fdcf10a8de650a8e  test/unit/step-runner.test.js

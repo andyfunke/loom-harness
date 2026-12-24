@@ -40,3 +40,7 @@ test('T-V4 an engine that ends holding its work is held, never finished', () => 
   assert.equal(view(r, [{ code: 'horus.born', by: 'code', outcome: 'answered' }]).headline, 'held: partial: 2 residuals; Testgen/ROOT: born marks refused');
   assert.equal(view({ ...done, exit: 2, engine_result: {} }, []).headline, 'failed: the engine ended with exit 2');
 });
+test('T-V5 a held release check is held, never finished', () => {
+  const r = { ...done, exit: 1, engine_result: { held: 'false-battery: changed battery file judge.py' } };
+  assert.match(view(r, [{ code: 'horus.deliver', by: 'code', outcome: 'answered' }]).headline, /^held: false-battery/);
+});

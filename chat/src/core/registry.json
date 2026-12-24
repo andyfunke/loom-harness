@@ -247,6 +247,13 @@
    "revision": "2ebed445446a2dad9fb22611104c8afc4a6ce274a156a003d8ca170f5647ccce"
   },
   {
+   "key": "via:d77e9c2c739626f4c3e3",
+   "kind": "part",
+   "slug": "src/main/make/battery.js",
+   "owner": "via.rails",
+   "revision": "ca0c2e2930443a8e46161aee9ce8d2aa21a8d780f52690e8ef624de290e391da"
+  },
+  {
    "key": "via:fe428eabde55cac3ed53",
    "kind": "part",
    "slug": "src/main/make/engine-lock.json",
@@ -286,7 +293,7 @@
    "kind": "part",
    "slug": "src/main/make/job.js",
    "owner": "via.rails",
-   "revision": "c7605f8abafb2460fc7fcd65dbf1f1ce5b828626c18226180e75ee91913ba7e6"
+   "revision": "fde94c542574c54098598230852fc78b0c54ef479e3c28695b05f8293c32512d"
   },
   {
    "key": "via:283d0b05e879285f862e",
