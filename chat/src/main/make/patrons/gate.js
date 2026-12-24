@@ -9,7 +9,16 @@ const schema = { type: 'object', properties: Object.fromEntries([...GUARDS.map((
   ['spec_gaps', { type: 'array', items: { type: 'object', properties: { judgment: { type: 'string' }, note: { type: 'string' } }, required: ['judgment', 'note'], additionalProperties: false } }]]),
 required: GUARDS, additionalProperties: false };
 
-const readRef = (f, ref, limit) => { try { return fs.readFileSync(path.join(f.reference_store, ref.sha256), 'utf8').slice(0, limit); } catch { return ''; } };
+// The report lists every file by full path, which can fill the whole window before the test rows. Shorten each path
+// to its last two parts and keep every other field whole, so the judge sees the rows and not only the list.
+const compactReport = (text, limit) => {
+  let v;
+  try { v = JSON.parse(text); } catch { return text.slice(0, limit); }
+  if (v && Array.isArray(v.files)) v.files = v.files.map((p) => String(p).split('/').slice(-2).join('/'));
+  const out = JSON.stringify(v);
+  return out.length <= limit ? out : out.slice(0, limit);
+};
+const readRef = (f, ref, limit) => { try { return compactReport(fs.readFileSync(path.join(f.reference_store, ref.sha256), 'utf8'), limit); } catch { return ''; } };
 const procedure = (f) => { try { return fs.readFileSync(f.procedure, 'utf8').slice(0, 5000); } catch { return ''; } };
 
 function gate(code) {
@@ -44,4 +53,4 @@ function gate(code) {
   };
 }
 
-module.exports = { gate, GUARDS };
+module.exports = { gate, GUARDS, compactReport };

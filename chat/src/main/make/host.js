@@ -81,6 +81,11 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
     const base = { ticket: frame.ticket, evidence: code, output: frame.output, value: null, consumed: true, current: true, revision: frame.revision, claim: frame.address };
     let extra;
     if (pos.kind === 'code') extra = await pos.run(frame, ctx);
+    else if (pos.kind === 'hybrid') {
+      // code first; the model is asked only for what code cannot settle, each ask validated like any model position
+      ctx.askModel = async (req, parse, label) => { const r = await model(`${code}`, { request: () => req, parse }, frame, info); ctx.lastCall = r.callNo; return r.value; };
+      extra = { evidence: code, actor: 'code', ...(await pos.run(frame, ctx)) };
+    }
     else {
       const { value, callNo } = await model(code, pos, frame, info);
       extra = { evidence: 'worker:' + callNo, actor: 'worker:' + callNo, ...pos.fill(value, frame, ctx, 'worker:' + callNo) };

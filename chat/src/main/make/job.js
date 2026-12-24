@@ -102,7 +102,7 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
     }
     const invocationId = observe ? observe.nextInvocation() : null;
     if (observe) { try { observe.positionStarted(info, invocationId); } catch { /* observer must not stop a run */ } }
-    const entry = { code: info.code, by: positions[info.code] ? positions[info.code].kind === 'model' ? 'model' : 'code' : 'nobody' };
+    const entry = { code: info.code, by: positions[info.code] ? positions[info.code].kind === 'model' ? 'model' : positions[info.code].kind === 'hybrid' ? 'code and model' : 'code' : 'nobody' };
     seen.push(entry);
     tell({ code: entry.code, by: entry.by, outcome: 'working' });
     const h0 = Date.now();
