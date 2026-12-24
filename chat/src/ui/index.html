@@ -77,11 +77,30 @@
           <button type="button" class="primary" data-testid="project-save">Save project</button>
           <button type="button" data-testid="project-add-file">Add files</button>
           <button type="button" data-testid="project-new-chat">New chat in project</button>
+          <button type="button" data-testid="project-run">Run</button>
           <span class="muted" id="project-status"></span>
         </div>
       </div>
       <h2>Files</h2>
       <div class="project-files" id="project-files"></div>
+    </section>
+
+    <section class="view" data-view="run" hidden>
+      <h1>Run</h1>
+      <div class="form">
+        <label>Spec file <select data-testid="run-spec"></select></label>
+        <label>Model <select data-testid="run-model"></select></label>
+        <div class="row-buttons">
+          <button type="button" class="primary" data-testid="run-start">Run</button>
+          <button type="button" data-testid="run-stop" hidden>Stop</button>
+        </div>
+        <div class="muted" data-testid="run-status"></div>
+      </div>
+      <div class="run-banner" data-testid="run-banner" hidden></div>
+      <h2>Positions</h2>
+      <ol data-testid="run-positions"></ol>
+      <h2>Report</h2>
+      <div data-testid="run-report"></div>
     </section>
 
     <section class="view" data-view="settings" hidden>
@@ -124,6 +143,7 @@
 <script src="chat.js"></script>
 <script src="project.js"></script>
 <script src="settings.js"></script>
+<script src="run.js"></script>
 <script src="app.js"></script>
 <script src="panels.js"></script>
 </body></html>

@@ -134,6 +134,10 @@ function wire() {
     await openChat(id);
   }));
 
+  $t('project-run').addEventListener('click', () => run(openRun));
+  $t('run-start').addEventListener('click', () => run(startRun));
+  $t('run-stop').addEventListener('click', () => run(stopRun));
+
   // settings panel
   $t('provider-select').addEventListener('change', () => {
     setProviderPlaceholder();

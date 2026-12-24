@@ -284,4 +284,5 @@ function onEvent(ev) {
   if (!ev || typeof ev !== 'object') return;
   if (ev.type === 'delta') onDelta(ev);
   else if (ev.type === 'done') onDone(ev);
+  else if (ev.kind === 'run') onRunEvent(ev);
 }

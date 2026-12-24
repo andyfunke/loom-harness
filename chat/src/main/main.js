@@ -21,6 +21,7 @@ app.whenReady().then(async () => {
   const { openStore } = require('./store');
   const { makeKeys } = require('./keys');
   const { createApi } = require('./api');
+  const { createRuns } = require('./make/runs');
   const dataDir = app.getPath('userData');
   fs.mkdirSync(dataDir, { recursive: true });
   const store = openStore(dataDir);
@@ -36,10 +37,10 @@ app.whenReady().then(async () => {
   });
   const problems = [];
   let ready = Promise.resolve();
-  const api = createApi({
-    store, keys: makeKeys(safeStorage), dialog, clipboard, applyTheme, problems,
-    emit: (value) => { if (!win.isDestroyed()) win.webContents.send('via-event', value); },
-  });
+  const emit = (value) => { if (!win.isDestroyed()) win.webContents.send('via-event', value); };
+  const keys = makeKeys(safeStorage);
+  const runs = createRuns({ store, keys, dataDir, emit });
+  const api = createApi({ store, keys, dialog, clipboard, applyTheme, problems, emit, runs });
   ipcMain.handle('via', async (event, method, args) => {
     try {
       await ready; // extensions are in place before the window's first answer

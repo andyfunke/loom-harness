@@ -5,10 +5,10 @@ const { createSender } = require('./send');
 const registry = require('../core/registry');
 require('./providers'); // registers the bundled providers
 
-const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings', 'panels']
+const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings', 'panels', 'runs']
   .map((name) => require('../core/commands/' + name));
 
-function createApi({ store, keys, dialog, clipboard, emit, stream = require('./providers').stream, clock, applyTheme = () => {}, resolve, problems = [] }) {
+function createApi({ store, keys, dialog, clipboard, emit, stream = require('./providers').stream, clock, applyTheme = () => {}, resolve, problems = [], runs }) {
   const filesDir = path.join(store.dataDir, 'files');
   // Some providers choose the model at send time (a local server can have switched).
   const sender = createSender({
@@ -26,7 +26,7 @@ function createApi({ store, keys, dialog, clipboard, emit, stream = require('./p
   const fileList = (projectId) => store.projectFiles(projectId).map((f) => ({ id: f.id, name: f.name, size: f.size }));
   const none = (value) => (value === undefined ? null : value);
 
-  const ctx = { store, keys, clipboard, applyTheme, problems, sender, picked, choose, fileList, none };
+  const ctx = { runs, store, keys, clipboard, applyTheme, problems, sender, picked, choose, fileList, none };
   const api = {};
   for (const group of groups) {
     for (const [name, command] of Object.entries(group(ctx))) {
