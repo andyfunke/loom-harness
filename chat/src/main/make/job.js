@@ -20,6 +20,7 @@ const { positions } = require('./patrons');
 const { LIMITS } = require('./limits');
 const { pythonCommand } = require('./sandbox');
 const engineLock = require('./engine-lock.json');
+const { stageBattery } = require('./battery');
 
 // The package is built once, from the pinned lists, after the hosts are named in the job file.
 async function ensurePackageDefault(job) {
@@ -42,8 +43,14 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   const spec = fs.readFileSync(job.specPath, 'utf8');
   const meta = readSpec(spec);
   const { chironDir, pkgDir } = await (deps.ensurePackage || ensurePackageDefault)(job);
+  // The release check runs inside the engine; the box has no network, so its pinned bytes are staged beside the package.
+  let batteryDir = null, batteryNote = null;
+  try {
+    batteryDir = await (deps.stageBattery || stageBattery)({ dir: path.join(job.engineDir, 'battery'), adapterPath: path.join(pkgDir, 'references', 'patrons', 'horus', 'scripts', 'false_battery.py') });
+  } catch (e) { batteryNote = String(e.message || e).slice(0, 300); }
   const jobDir = job.jobDir;
   fs.mkdirSync(jobDir, { recursive: true });
+  fs.writeFileSync(path.join(jobDir, 'battery.json'), JSON.stringify({ staged: !!batteryDir, note: batteryNote }));
   const session = path.join(jobDir, 'session');
   fs.mkdirSync(session, { recursive: true });
   const manifest = path.join(jobDir, 'manifest.json');
@@ -54,7 +61,7 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   const command = engineCommand({ python: py, dispatch: to(path.join(chironDir, 'scripts', 'dispatch.py')), pkg: to(pkgDir), manifest: to(manifest), session: to(session), capacity: 1,
     stallSeconds: Math.round(LIMITS.stallMs / 1000), toolDeadline: 600 });
   const launch = boxedLaunch({ box, distro: job.distro, jobDir, jobDirWsl: box === 'wsl' ? toWsl(jobDir) : undefined, jobId: job.jobId || 'eng' + Date.now().toString(16).slice(-8),
-    roBinds: box === 'wsl' ? [toWsl(chironDir), toWsl(pkgDir)] : [], command, env: { PYTHONDONTWRITEBYTECODE: '1' } });
+    roBinds: box === 'wsl' ? [toWsl(chironDir), toWsl(pkgDir), ...(batteryDir ? [toWsl(batteryDir)] : [])] : [], command, env: { PYTHONDONTWRITEBYTECODE: '1', ...(batteryDir ? { FALSE_BATTERY_HOME: to(batteryDir) } : {}) } });
   const limits = { ...LIMITS, calls: job.maxCalls || LIMITS.calls };
   const legis = path.join(pkgDir, 'references', 'patrons', 'legis', 'references', 'Legis.json');
   let directions = {};

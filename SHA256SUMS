@@ -32,7 +32,7 @@ d07317e8045cf490acc9c1ee40c24551ab92fc4c9244be1c2dd715b1b04e7ea3  ./chat/src/cor
 466252f48d4bf9ad4644227844dfc2e8c7fef5bc0bfbb27493b8c6bebcccd3c2  ./chat/src/core/openai-wire.js
 3503e8d97557f3477f19240e2d2cbd5a3e610c538d68c48761636370bccdd09b  ./chat/src/core/ports.json
 d15b80575fb54126bbe95e193410cc772826c0c378bfab617e1f0aebac672a6a  ./chat/src/core/registry.js
-b8bda25f7ada50a3173287f119df7d0d1d8425e61794be755c37531c4dd6d5da  ./chat/src/core/registry.json
+41d6926b3361858086e4314d7f15e7e088a577abfa48248c93120d728f75e5bf  ./chat/src/core/registry.json
 fbbe2c83496d6aa2007f94877336899620b2338b84f01284690376a23d35c461  ./chat/src/core/run.js
 bcc783caec69f92e326ff498d0a62fb394ae1f99bbd0aa407bf1d23602d7b24a  ./chat/src/core/sandbox-host.js
 fce7ecde1d9983bf0653737047cbbf7966ef1db33cf2864958372a340717351b  ./chat/src/core/step-runner.js
@@ -53,12 +53,13 @@ af1f6c49c12f61a547a90bac757bb8ef66785b2c15e35ca04db53b7004d65cc7  ./chat/src/ext
 289f84171ad09ca04d3944dcc96c4a04b8e718e18be93615dc8316ceba3d8cdc  ./chat/src/main/keys.js
 fe6da8774f8b5b6972fd544cd9a8224e52d19766a09e778f6ab9a877520e4038  ./chat/src/main/main.js
 4be63f836b388ad5b2f7dfae2c2438b5a979c1f470122fe1f58304ec290a153d  ./chat/src/main/make/adapter.js
+af2895c52ae9db46aa3363a18372dde79e9e9934a67a2ee49baaccff64f1b289  ./chat/src/main/make/battery.js
 ee5b83362b324aa083a2821dee2aebcc706589d2516e9bb53e1cd164a3b803f4  ./chat/src/main/make/engine-lock.json
 9d2475fe1de544b7c3891e590b264a583eb268e78abf5f45da77dfac4128caed  ./chat/src/main/make/environment.js
 ca0d4fba750ff46a3c24d3087d28ebeed39427048234c7d9af3a2a4d2a36e3cd  ./chat/src/main/make/files.js
 3c8cd483b640dc4656d03ce42cb0fd64fd3d682bf63234e1782b8cc1e43807c1  ./chat/src/main/make/gates.js
 076ec2081d99ef2e021b57a3c88c66aa1f8f3079d3c6b5a266b5a1a4a7059e4e  ./chat/src/main/make/host.js
-8b2062c240930202b8b55f4bfa803de669b0c7c91fc3720e4acc4b5324e1bbf7  ./chat/src/main/make/job.js
+ead055dfd40b2fcac18557013b92dbe8de82a6167fc8766a61bf48b332784efc  ./chat/src/main/make/job.js
 a138a4037663804845cb322e7445d897013689f08210a5fb582d34a43af85609  ./chat/src/main/make/limits.js
 243f7e2a7f3fc55b7777d6679cbbad284ccb29573e640496ee275689878dbd94  ./chat/src/main/make/line.js
 7e963d9905f9fa04eefdfc1089ecd9bc23777afd51902b320c2a267eea1d28b2  ./chat/src/main/make/loop.js
@@ -123,7 +124,7 @@ ba7e960e2ec140959abf01e039ea633e7a1f4c377ca929fc404cc7a38e13547d  ./chat/test/fi
 f297f03d95d7773071a942c2fb9debe8886e1db670b164761effd716370fbbaa  ./chat/test/fixtures/wordfreq/wordfreq.py
 b3b6b4d85e5fe22f039b7c8b270f94191574dce08796ced2a4fab1cbc4ecb280  ./chat/test/fixtures/wordfreq/wrong_wordfreq.py
 d0ba8f514249974875a3378b62da710c58e33763dcebe3e742ede6293f925a16  ./chat/test/pdf-fixture.js
-edac6c5679045871189175efceccd3b3c34c603b8bd88a8c4f365afe44469afa  ./chat/test/tests.lock
+d964e99027fc0fa1bcd68c06654329098455cedd56dec4e5ee04ec8e82072936  ./chat/test/tests.lock
 d6b817e92f11757ceb286130f1baf5724da6bae88c789bd1d83dc06023053c22  ./chat/test/unit/attach-send.test.js
 421aecd49479162c4fbb593a3afa962fa4826a7104edd28711687a1c9967ab7a  ./chat/test/unit/attach.test.js
 dfb14f0b76f386675e891a0e44a419dccb75a7e81ab4ff8de09cf5b1f74cdf5c  ./chat/test/unit/broker.test.js
@@ -138,6 +139,7 @@ df36b1b865d047f7e94c251e73e635831cde9874f6bb8783ee3fd7ccdc7dca80  ./chat/test/un
 5a1789e520d8a0ebee154b9042a2f1ac1b6bdb2fc2e783a8479bb7148ca7c8a3  ./chat/test/unit/load.test.js
 90ad8a0d72836759a14d268dcdef244212b11b5275badb01fbb7b17fb57f54ed  ./chat/test/unit/local-thinking.test.js
 449e87a88665d8c7601712beecc6c733e5e861d5f6643edb1f108cfc91e3632c  ./chat/test/unit/make-adapter.test.js
+4988de7acbf02abb37ef774552d8de0fb148edf0a7d76cb67673fa3e90e493cb  ./chat/test/unit/make-battery.test.js
 37cc5e4ad752813eff45dcfcc11983f7f40c22edd04ffd6d6029b05c56979164  ./chat/test/unit/make-case-ids.test.js
 07c9955d598c5da7b71346bdf6ad7cbeea0ecf2a276b1d99627d8a59ea26f587  ./chat/test/unit/make-environment.test.js
 e439b2bbaeca67c0b6b81b5414ded36e9d3a736791998a931302e11deff4ab53  ./chat/test/unit/make-files-positions.test.js
@@ -164,7 +166,7 @@ bd791c746a80c360d5e9882206bfa4bb6795f66172126f550e7de7e918e0c4f4  ./chat/test/un
 c1c4b0f71a47ab78277d915333283b8e2263f1b366e3139fd7962c14e8591a83  ./chat/test/unit/run-manager.test.js
 79b9e1e61e548f362367367964636bf25e3eefffdc2b5b53905fc540a103c2b0  ./chat/test/unit/run-redact.test.js
 75e6d74103aedb2deee186b7062cf51895a5ba4a6ab5bf77f03ce8188f38f166  ./chat/test/unit/run-scripted.test.js
-7d4b035787e2df94174c33d034b166b3d520b30a1ec57c9ffa46765601a2699e  ./chat/test/unit/run-view.test.js
+f87ba4ebc744e87ee6c72188e6890dd1e337b76b620c8aee8c8964bc9c9c4126  ./chat/test/unit/run-view.test.js
 d7623647a07bfcf4aaa453949417d8fa3d17c3fb805882ee9d5608546ca063d8  ./chat/test/unit/send.test.js
 0733ae3c369b13d9cddc23eb20e82e8b2165febb0b4ac950635e74b601b5f99a  ./chat/test/unit/sse.test.js
 c1350fe8d400e88836edbd1d24e474c64cc7f4b4d4a52904fdcf10a8de650a8e  ./chat/test/unit/step-runner.test.js
