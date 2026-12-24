@@ -1,0 +1,113 @@
+{
+ "note": "Tombstones: things taken out, kept so a regression can be tracked and nobody redoes the merge. Forms: removed from forms.json and formmap.py. Rules: proposed rules folded into another rule as a parameter; they never became separate rules.",
+ "forms": [
+  {
+   "removed": "K2.wrong_credential",
+   "into": "K2.each_refusal_reason",
+   "reason": "no separating observation was found for the pair; each_refusal_reason must range over every credential input (password, verifier, state, token) including arguments",
+   "definition": {
+    "id": "K2.wrong_credential",
+    "clade": "K2",
+    "falsifies": "bad password, verifier, state, token refused",
+    "blanks": [
+     "credentials:list:card"
+    ],
+    "wrong_version": "bad credential accepted",
+    "fires": "mech"
+   }
+  }
+ ],
+ "rules_merged_as_parameters": [
+  {
+   "id": "M01",
+   "a": "corrupt_input",
+   "b": "corrupt_valid",
+   "why_merged": "none after search: with the same corruption held fixed, the only assertion difference is B's 'no partial effect', and A's 'safe handling' is not weaker than a refusal that leaves the store unchanged; B's assertion is the stronger one, so it loses nothing from A; A's integrity-style corruptions (bit flip, bad checksum, invalid UTF-8, broken escape) are values on the same corruption-list hook.",
+   "survivor_with_parameters": "corrupt_valid(corruptions = A-list {flip one byte/char, break escape, invalid UTF-8, wrong checksum} UNION B-list {truncate, drop field, duplicate field, wrong type, flip delimiter, over-long value, null byte}; assert = stated rejection signal AND store/state unchanged AND no crash; one test per corruption)"
+  },
+  {
+   "id": "M02",
+   "a": "metamorphic_relation",
+   "b": "equivariance",
+   "why_merged": "none after search: equivariance is metamorphic_relation with T=g and G=h; a build that rounds before summing is caught by (T=scale, G=multiply) in either rule; the general rule also allows G=monotone/inequality, which B never excluded.",
+   "survivor_with_parameters": "metamorphic_relation(T = g, any of scale/shift/rename/unit change/case change; G = h, any of id/equal-to-h(output)/monotone/proportional/inequality-from-spec; one test per (T,G))"
+  },
+  {
+   "id": "M04",
+   "a": "distractor_add",
+   "b": "insert_element",
+   "why_merged": "none after search: a prefix-match lookup that returns k1x is caught by inserting a near-key distractor under either rule; B's 'unchanged' mode projected on the original items is exactly A's assertion, and A's 'no distractor value in result' is the superset/leak check already inside B's modes.",
+   "survivor_with_parameters": "insert_element(element = A distractor kinds {other keys, near-collision keys, other users, noise records} UNION B kinds {inert, unknown field, duplicate, neutral element, one more real item}; relation mode = unchanged-on-original-items | superset | delta; plus assert no inserted value leaks into the original items' answer; one test per element and mode)"
+  },
+  {
+   "id": "M05",
+   "a": "pairwise_cross",
+   "b": "pairwise_cover",
+   "why_merged": "none after search: pairwise_cross is pairwise_cover at t=2; same covering-array construction, same per-row predicate; B only adds the t parameter.",
+   "survivor_with_parameters": "pairwise_cover(case, per-field value sets of 2-3 values, t=2 by default (t>=3 allowed), predicate per row or invariant; smallest covering set)"
+  },
+  {
+   "id": "M06",
+   "a": "independent_oracle",
+   "b": "differential_replay",
+   "why_merged": "none after search: a second independently written route compared on the same inputs is the same test whether the route is called oracle or second implementation; B's 'stated difference' is an allowed-difference predicate that is empty in A; the only difference is where inputs come from.",
+   "survivor_with_parameters": "independent_oracle(callable, oracle = naive reference | closed form | other library | previous build | mechanical-vs-inference second implementation; inputs = seeded generated inputs UNION every existing case input on the port, expectations not fed; relation = equality unless allowed_difference predicate says otherwise; on mismatch print minimal differing input; one test per case input plus one seeded set)"
+  },
+  {
+   "id": "M07",
+   "a": "starve_resource",
+   "b": "resource_squeeze",
+   "why_merged": "none after search: both shrink the same resource knob and assert the same degraded outcome; B's limit-1/limit/limit+1 levels catch an off-by-one that A's ample/tight/zero levels can miss, and A's zero level is absent from B, but both are value lists on one hook, so the survivor with the union list loses nothing.",
+   "survivor_with_parameters": "resource_squeeze(case, resource knob in {disk, memory, timeout, queue capacity, file handles, retries, rate budget}, need = amount the case requires; levels = {0, tight(between 0 and need), need-1, need, need+1, ample}; assert = stated degraded behaviour (reported failure, nothing half-written) below need and success at need and above)"
+  },
+  {
+   "id": "M08",
+   "a": "restart_midway",
+   "b": "restart_at_each_step",
+   "why_merged": "none after search once shutdown style is a parameter: a build that keeps data only in memory is caught by an abrupt kill-and-reopen under either rule, and a build that loses data only on abrupt death is caught by neither if the restart hook closes cleanly, so the clean/abrupt choice must be explicit; A's 'resume, roll back or report' and B's 'same as uninterrupted' are both stated-outcome parameters.",
+   "survivor_with_parameters": "restart_at_each_step(chain, durable store, restart before step k for k=1..n (equivalently after step i=k-1); shutdown_mode in {abrupt kill, clean close} both run; expected outcome = identical-to-uninterrupted when the spec says state survives | stated resume/roll-back/report outcome | absence of state when the spec says it does not; never half-written step; one test per (k, shutdown_mode))"
+  },
+  {
+   "id": "M09",
+   "a": "determinism_repeat",
+   "b": "env_vary_hold_input",
+   "why_merged": "none after search: n repeats under the same environment catch unseeded randomness and ordering nondeterminism, and varying one hidden variable catches environment leaks; with n repeats at each env value both are covered, and B's 'unless the spec names the variable' is an exemption set that keeps A from false-failing a locale-dependent format.",
+   "survivor_with_parameters": "determinism_repeat(case; hidden-environment variables varied ONE at a time, rest held fixed = {locale, timezone, hash seed, env var, clock, CWD, CI flag, frame rate}; values list per variable; n>=2 identical repeats at every value including the baseline; assert byte-identical output across all runs except variables the spec names as affecting output, which are asserted against the spec's stated difference instead; one test per variable and value)"
+  },
+  {
+   "id": "M11",
+   "a": "delay_between",
+   "b": "clock_lattice",
+   "why_merged": "none after search: below/at/above the window is clock_lattice's edge-1/edge/edge+1 on the same chain; a build using > instead of >= is caught at the edge by both; A's real wait versus fake clock is a hook parameter.",
+   "survivor_with_parameters": "clock_lattice(chain, clock hook = fake clock (or real wait where no hook), edge from spec TTL/timeout/expiry/window/debounce, offsets {-1,0,+1}; assert stated state at each offset (valid before, edge as the spec says, expired after, no stale accept); three tests per edge)"
+  },
+  {
+   "id": "M12",
+   "a": "boundary_lattice",
+   "b": "kind_edge_set",
+   "why_merged": "none after search with the same field value held fixed: both run a value against a rule_fn/predicate on the same field hook, and the only difference is where the edge values come from (spec-stated numeric edge versus the kind's standard edges); an empty-name record and a stated-max off-by-one are both caught once the value list is the union.",
+   "survivor_with_parameters": "boundary_lattice(case, field index, field kind from KINDS; values = for any stated numeric/size edge: edge-1, edge, edge+1, UNION the kind's standard edge values (text: empty, one char, 10k chars, unicode, newline, quote; sequence: empty, one, duplicates; optional: absent, null, empty; timestamp: epoch, leap day, DST gap; number: 0, negative, extremes); predicate rule_fn(value, result) or stated rule or at least no crash; one test per value)"
+  },
+  {
+   "id": "M14",
+   "a": "truncate_prefixes",
+   "b": "subinput_sweep",
+   "why_merged": "none after search: every prefix is shared and B's drop-one subsequences extend the same input hook with the same relation-style assertion; A's mid-record byte cut is a granularity value, and its 'stated incomplete-input rule' is one allowed relation.",
+   "survivor_with_parameters": "subinput_sweep(passing case with sequence/record/bytes/text input; neighbours = every prefix at granularity {byte/char, token, record} UNION every drop-one subsequence; relation per neighbour = the spec's stated incomplete-input rule (reject, or partial result with reported truncation, empty stated result for empty input) | still valid | result monotone (equals the all-records result minus that record's contribution) | defined refusal; n+1 prefix tests and n drop-one tests)"
+  },
+  {
+   "id": "M15",
+   "a": "metamorphic_relation",
+   "b": "equivalent_encoding",
+   "why_merged": "none after search: re-encoding the input is T and identical result is G=id, so equivalent_encoding is metamorphic_relation with T in the spec's equivalence rewrites; a build matching only NFC fails (T=NFD, G=id) under either rule.",
+   "survivor_with_parameters": "metamorphic_relation(T = spec-stated equivalence rewrites {key order, whitespace, case, unicode NFC/NFD, 1 vs 1.0, path separators} UNION scale/shift/rename/unit maps from M02; G = id for equivalence rewrites, otherwise h from M02; one test per (T,G))"
+  },
+  {
+   "id": "M16",
+   "a": "parallel_run",
+   "b": "interleave_chains",
+   "why_merged": "none after search: an interleaving of two cases/chains on one shared object is the same stimulus whichever rule names it, and 'both read 8 first, both succeed' is caught at the same schedule; A's seeded schedules are a scheduler choice and its per-case expectation is an extra assertion B can carry. A single-call case is a chain of length 1, and exhaustive step-gated enumeration finds what a seeded sample finds, deterministically.",
+   "survivor_with_parameters": "interleave_chains(chains = two chains of steps, where a single-call case is a one-step chain; shared object; scheduler = deterministic step-gate hook, all interleavings or n seeded samples (A's seeded thread/task schedules map to seeded samples); assert = each chain's own expectation AND the joint invariant at the end; one test per schedule)"
+  }
+ ]
+}

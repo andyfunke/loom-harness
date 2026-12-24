@@ -1,0 +1,653 @@
+{
+ "note": "Merges that were proposed and refused after a search for an observation that tells the two apart. Do not propose them again unless the separating observation named here is shown to be wrong.",
+ "form_pairs": [
+  {
+   "id": "P01",
+   "a": "K2.total_over_record",
+   "b": "K1.never_raises",
+   "shared_cells": [
+    [
+     "sig",
+     "silent"
+    ]
+   ],
+   "why_kept_apart": "Impl raises an exception on empty/garbage/1MB input but returns a clean refusal for a record with a missing field (b catches, a passes); the reverse impl handles garbage but silently accepts a wrong-typed field (a catches, b passes).",
+   "caught_by": "both (each catches one impl)",
+   "new_form_needed": false
+  },
+  {
+   "id": "P03",
+   "a": "K4.once_after_restart",
+   "b": "K4.once_only",
+   "shared_cells": [
+    [
+     "count",
+     "dup"
+    ]
+   ],
+   "why_kept_apart": "Impl keeps its dedupe set only in memory: same trigger twice on one instance gives one effect (b passes) but a new instance over the same durable store repeats it (a catches); conversely impl persists the dedupe but fires twice on a double trigger within one run before persisting (b catches).",
+   "caught_by": "both (a: in-memory-only dedupe; b: in-run double fire)",
+   "new_form_needed": false
+  },
+  {
+   "id": "P04",
+   "a": "K4.effects_only_as_intents",
+   "b": "K2.interface_whitelist",
+   "shared_cells": [
+    [
+     "count",
+     "leak"
+    ]
+   ],
+   "why_kept_apart": "Impl writes the store directly through a method that IS listed in the Interface table instead of the stated channel (a catches, b passes); or calls an unlisted read-only method on a collaborator without writing (b catches, a passes).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P05",
+   "a": "K2.interface_whitelist",
+   "b": "K5.overlay_not_base",
+   "shared_cells": [],
+   "why_kept_apart": "Impl calls only whitelisted operations but its overlay shares a mutable reference with the base so overlay edits change base tables (b catches, a passes).",
+   "caught_by": "b (overlay_not_base)",
+   "new_form_needed": false
+  },
+  {
+   "id": "P06",
+   "a": "K4.effects_only_as_intents",
+   "b": "K5.overlay_not_base",
+   "shared_cells": [
+    [
+     "state",
+     "leak"
+    ]
+   ],
+   "why_kept_apart": "Impl mutates base tables through an aliased overlay object with no store-write call (b catches, a sees no write); or writes a store directly that is not a base table (a catches, b passes).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P07",
+   "a": "K1.order_rule",
+   "b": "K4.order_by_priority",
+   "shared_cells": [
+    [
+     "order",
+     "reorder"
+    ]
+   ],
+   "why_kept_apart": "Impl returns a correctly sorted list but processes/acts on items in arrival order (b catches, a passes); or a passive query that mis-breaks ties with no acting involved (a only).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P08",
+   "a": "K1.order_rule",
+   "b": "K7.order_preserved",
+   "shared_cells": [
+    [
+     "order",
+     "reorder"
+    ]
+   ],
+   "why_kept_apart": "Impl is correct sequentially but interleaves order under concurrent calls (race cell: b catches, a passes); or breaks ties by the wrong key while still a permutation of the input (a catches, b passes).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P09",
+   "a": "K4.order_by_priority",
+   "b": "K7.order_preserved",
+   "shared_cells": [
+    [
+     "order",
+     "reorder"
+    ]
+   ],
+   "why_kept_apart": "Impl acts in correct priority order but is nondeterministic under concurrency or drops/duplicates an item from the permutation (b catches, a passes); impl that keeps the stated relation but ignores the priority tie key (a catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P10",
+   "a": "K9.dependency_loss",
+   "b": "K22.degraded_dependency",
+   "shared_cells": [
+    [
+     "view",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl shows the stated degraded state when the engine is down at startup but goes blank when the engine disconnects mid-session (a catches; b with mode=down at start passes); also a has cell (view,silent) that b does not list. Opposite: impl handles disconnect but crashes on a slow collaborator (b only).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P11",
+   "a": "K1.type_shape",
+   "b": "K1.default_arg",
+   "shared_cells": [
+    [
+     "val",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl returns a tuple instead of a list but honors the default (type_shape catches); impl returns the right type but ignores the default when the argument is omitted (default_arg catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P12",
+   "a": "K1.type_shape",
+   "b": "K2.stated_format",
+   "shared_cells": [
+    [
+     "val",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl returns a str id with uppercase hex or wrong prefix (stated_format catches, type_shape passes); impl returns a tuple (type_shape only).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P13",
+   "a": "K1.type_shape",
+   "b": "K18.money_sum",
+   "shared_cells": [
+    [
+     "val",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl returns correct types but sums floats so parts drift from the whole by a cent (money_sum catches, type_shape passes); impl returns a str total (type_shape only).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P14",
+   "a": "K1.default_arg",
+   "b": "K2.stated_format",
+   "shared_cells": [
+    [
+     "val",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl uses the right default but emits uppercase-hex ids (stated_format catches); impl has the right id format but a wrong default for the omitted argument (default_arg catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P15",
+   "a": "K1.default_arg",
+   "b": "K18.money_sum",
+   "shared_cells": [
+    [
+     "val",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl ignores the default for an omitted optional argument but sums exactly (default_arg catches); impl honors defaults but drifts a cent in sums (money_sum catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P16",
+   "a": "K2.total_over_record",
+   "b": "K6.dropped_after_commit",
+   "shared_cells": [
+    [
+     "sig",
+     "silent"
+    ],
+    [
+     "sig",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "Impl returns a clean refusal for malformed records but reports a link dropped after the point of no return as rejected instead of unknown (b catches, a passes); impl raises on a missing field but reports drop correctly (a only).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P17",
+   "a": "K4.disabled_never",
+   "b": "K4.first_arrival_gate",
+   "shared_cells": [
+    [
+     "count",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "Impl replays old items on first synchronization but never fires a disabled item (b catches, a passes); impl fires disabled items but gates first arrival correctly (a catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P18",
+   "a": "K4.disabled_never",
+   "b": "K15.entry_exit_effects",
+   "shared_cells": [
+    [
+     "count",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "Impl fires the exit effect on the entry transition for an enabled item (b catches, a passes); impl fires a disabled item (a catches, b passes).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P19",
+   "a": "K4.disabled_never",
+   "b": "K16.execution_probe",
+   "shared_cells": [
+    [
+     "count",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "Impl runs an untrusted content handler (canary fires) though disabled items are respected (b catches); impl fires disabled items but never executes untrusted content (a catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P20",
+   "a": "K5.rebuild_equals_live",
+   "b": "K15.terminal_state",
+   "shared_cells": [
+    [
+     "state",
+     "stale"
+    ]
+   ],
+   "why_kept_apart": "Impl's live index drifts from a rebuild from base while terminal objects stay dead (a catches, b passes); impl resurrects a revoked token consistently in both live and rebuilt index (b catches, a passes since rebuild equals live).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P21",
+   "a": "K7.no_false_merge",
+   "b": "K7.no_false_split",
+   "shared_cells": [
+    [
+     "val",
+     "identity"
+    ]
+   ],
+   "why_kept_apart": "Impl that merges any two items sharing a weak key (a catches, b passes); impl that never merges spelling/case variants (b catches, a passes). Opposite directions of the same axis.",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P22",
+   "a": "K7.no_false_merge",
+   "b": "K17.unicode_normalisation",
+   "shared_cells": [
+    [
+     "val",
+     "identity"
+    ]
+   ],
+   "why_kept_apart": "Impl merges on subject only (a catches, b passes); impl treats NFC and NFD of the same text as different (b catches, a passes).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P23",
+   "a": "K7.no_false_split",
+   "b": "K17.unicode_normalisation",
+   "shared_cells": [
+    [
+     "val",
+     "identity"
+    ]
+   ],
+   "why_kept_apart": "Impl case-folds so case variants stay one but does not normalise NFC/NFD (unicode_normalisation catches when the variant list has no unicode forms); impl normalises unicode but is case-sensitive (no_false_split catches). Note: unicode samples are builtin/mech and only 'where stated', so folding into no_false_split would lose mech firing.",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P24",
+   "a": "K7.reachability",
+   "b": "K7.conservation",
+   "shared_cells": [
+    [
+     "val",
+     "extra"
+    ],
+    [
+     "val",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "Impl invents an edge (reachability catches) while input and output multisets stay equal (conservation passes); impl drops an item during merge that touches no listed pair (conservation catches, reachability passes).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P25",
+   "a": "K9.selection_kept",
+   "b": "K9.no_hidden_item",
+   "shared_cells": [
+    [
+     "view",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "Impl keeps the list reachable but resets the selection on refresh (a catches); impl keeps selection but leaves an item with no way to reach it (b catches).",
+   "caught_by": "both",
+   "new_form_needed": false
+  },
+  {
+   "id": "P26",
+   "a": "K9.selection_kept",
+   "b": "K9.feature_reachable_by_pointer",
+   "shared_cells": [
+    [
+     "view",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "A wrong impl that re-renders on refresh and drops the selection while every feature has a menu entry (A only); or one that keeps selection but exposes a feature only via typed command (B only). Shared cell view/missing is coarse; the observations differ (selection state vs feature reachability).",
+   "caught_by": "A (selection_kept) catches selection-drop; B (feature_reachable_by_pointer) catches command-only feature",
+   "new_form_needed": false
+  },
+  {
+   "id": "P27",
+   "a": "K9.no_hidden_item",
+   "b": "K9.feature_reachable_by_pointer",
+   "shared_cells": [
+    [
+     "view",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "A list view that clips the last item off-screen with no scroll while all canonical features have pointer menus is caught by A only; a feature that exists only as a typed command while every item is reachable is caught by B only.",
+   "caught_by": "A (no_hidden_item) for the unreachable item; B (feature_reachable_by_pointer) for the command-only feature",
+   "new_form_needed": false
+  },
+  {
+   "id": "P28",
+   "a": "K11.source_of_observation",
+   "b": "K2.wrong_credential",
+   "shared_cells": [
+    [
+     "sig",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "An impl that accepts an observation read from the claimant (self-reported source) but correctly refuses bad passwords/tokens is caught by A only; an impl that accepts a bad token while refusing claimant-sourced observations is caught by B only.",
+   "caught_by": "A (source_of_observation) for self-attested observation; B (wrong_credential) for bad credential accepted",
+   "new_form_needed": false
+  },
+  {
+   "id": "P29",
+   "a": "K11.source_of_observation",
+   "b": "K14.missing_auth_each_route",
+   "shared_cells": [
+    [
+     "sig",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "An impl that accepts claimant-supplied observations while every route enforces credentials is caught by A only; an impl where one route lacks the auth check but never trusts claimant observations is caught by B only.",
+   "caught_by": "A for claimant-sourced observation accepted; B (missing_auth_each_route) for one unguarded route",
+   "new_form_needed": false
+  },
+  {
+   "id": "P30",
+   "a": "K12.no_overlap_at_size",
+   "b": "K9.dangling_reference",
+   "shared_cells": [
+    [
+     "view",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "A layout where two boxes overlap at the stated size but a missing parent renders a proper placeholder is caught by A only; an impl that renders an empty item for a missing parent with no overlap at any size is caught by B only.",
+   "caught_by": "A (no_overlap_at_size) for overlap; B (dangling_reference) for empty item shown",
+   "new_form_needed": false
+  },
+  {
+   "id": "P31",
+   "a": "K2.wrong_credential",
+   "b": "K14.missing_auth_each_route",
+   "shared_cells": [
+    [
+     "sig",
+     "missing"
+    ]
+   ],
+   "why_kept_apart": "An impl that accepts a wrong password (credential check broken) on the login route while every route refuses calls with no credentials is caught by A; an impl with one route missing its auth guard while the credential verifier itself is correct is caught by B.",
+   "caught_by": "A (wrong_credential) for bad credential accepted; B (missing_auth_each_route) for an unguarded route",
+   "new_form_needed": false
+  },
+  {
+   "id": "P32",
+   "a": "K1.lossy_conversion",
+   "b": "K1.roundtrip",
+   "shared_cells": [
+    [
+     "val",
+     "lossy"
+    ]
+   ],
+   "why_kept_apart": "An impl that silently treats a floating local time as UTC but builds and parses UTC samples losslessly passes the round trip and fails the forbidden-conversion check (A only); an impl that drops a field when serialising a sample, with no forbidden conversion, fails only the round trip (B only).",
+   "caught_by": "A (lossy_conversion) for silent conversion; B (roundtrip) for field dropped on build/parse",
+   "new_form_needed": false
+  },
+  {
+   "id": "P33",
+   "a": "K2.stated_format",
+   "b": "K18.money_sum",
+   "shared_cells": [
+    [
+     "val",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "An impl that emits uppercase hex in an id where the format is lowercase PM_ hex is caught by A only; an impl that sums money with floats and drifts by a cent is caught by B only.",
+   "caught_by": "A (stated_format) for id form; B (money_sum) for cent drift",
+   "new_form_needed": false
+  },
+  {
+   "id": "P34",
+   "a": "K4.first_arrival_gate",
+   "b": "K15.entry_exit_effects",
+   "shared_cells": [
+    [
+     "count",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "An impl that replays old items on first synchronisation is caught by A only; an impl that fires the stated effect on the wrong transition (exit effect on entry) with no replay is caught by B only.",
+   "caught_by": "A (first_arrival_gate) for replay of old items; B (entry_exit_effects) for effect on wrong transition",
+   "new_form_needed": false
+  },
+  {
+   "id": "P35",
+   "a": "K4.first_arrival_gate",
+   "b": "K16.execution_probe",
+   "shared_cells": [
+    [
+     "count",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "An impl that raises on the first sync for already-saved items is caught by A only; an impl that runs a canary handler embedded in untrusted content is caught by B only.",
+   "caught_by": "A (first_arrival_gate) for old/replayed items acting; B (execution_probe) for untrusted content executed",
+   "new_form_needed": false
+  },
+  {
+   "id": "P36",
+   "a": "K13.clock_zone_dst",
+   "b": "K13.floating_vs_absolute",
+   "shared_cells": [
+    [
+     "time",
+     "wrong"
+    ]
+   ],
+   "why_kept_apart": "An impl that applies the wrong offset across the DST edge for zoned times while never converting floating times is caught by A only; an impl that converts a floating local time to an absolute instant while zone and DST math is right is caught by B only.",
+   "caught_by": "A (clock_zone_dst) for wrong DST offset; B (floating_vs_absolute) for floating converted to absolute",
+   "new_form_needed": false
+  },
+  {
+   "id": "P37",
+   "a": "K13.no_current_time_default",
+   "b": "K2.exclude_own_address",
+   "shared_cells": [
+    [
+     "val",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "An impl that substitutes now() for an unparseable date is caught by A only; an impl that includes the sender's own address in a reply-all set is caught by B only. Shared cell val/extra is coarse; the two faults are unrelated.",
+   "caught_by": "A (no_current_time_default) for now() substituted; B (exclude_own_address) for own address included",
+   "new_form_needed": false
+  },
+  {
+   "id": "P38",
+   "a": "K14.cross_principal",
+   "b": "K16.isolation_reach",
+   "shared_cells": [
+    [
+     "val",
+     "leak"
+    ]
+   ],
+   "why_kept_apart": "An impl where principal A can read B's records while an embedded frame cannot reach the host is caught by A only; an impl where an embedded frame reads host files while principals are properly separated is caught by B only.",
+   "caught_by": "A (cross_principal) for cross-read between principals; B (isolation_reach) for frame reaching host",
+   "new_form_needed": false
+  },
+  {
+   "id": "P39",
+   "a": "K15.entry_exit_effects",
+   "b": "K16.execution_probe",
+   "shared_cells": [
+    [
+     "count",
+     "extra"
+    ]
+   ],
+   "why_kept_apart": "An impl that fires an entry effect on the exit transition (wrong transition) while untrusted canary handlers stay inert is caught by A only; an impl that executes a canary handler in untrusted content with correct transition effects is caught by B only.",
+   "caught_by": "A (entry_exit_effects) for wrong-transition effect; B (execution_probe) for handler ran",
+   "new_form_needed": false
+  },
+  {
+   "id": "X40",
+   "a": "dup",
+   "b": "identity",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that dedups by subject only and merges two distinct messages into one (identity fault, count lower, nothing emitted twice) is caught by identity only; an impl that emits the same event twice with identities intact is caught by dup only. Separates at children val, count, msg and state; it holds at every child where both axes have a cell, and no child collapses them.",
+   "caught_by": "identity catches false merge/split; dup catches double count/emit",
+   "new_form_needed": false
+  },
+  {
+   "id": "X41",
+   "a": "stale",
+   "b": "nonidem",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that caches and keeps returning the old value after an update, while its operations are idempotent, is caught by stale only; an impl whose append/increment operation changes the result on each repetition with no cache is caught by nonidem only. Separates at val, state, count and msg children.",
+   "caught_by": "stale catches old value surviving; nonidem catches repeat changing the result",
+   "new_form_needed": false
+  },
+  {
+   "id": "X42",
+   "a": "leak",
+   "b": "overreach",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that writes a secret into an unprotected log (crosses a boundary) while every action stays within the caller's stated permission is caught by leak only; an impl where a viewer role performs an edit on its own data (more authority, no boundary crossed) is caught by overreach only. Separates at log, val, state children; at the count child both appear together (P04) but the others still separate.",
+   "caught_by": "leak catches boundary crossing; overreach catches excess authority",
+   "new_form_needed": false
+  },
+  {
+   "id": "X43",
+   "a": "nondet",
+   "b": "race",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that includes a random token or timestamp in its output (same input twice differs) with one fixed arrival order is caught by nondet only; an impl that is deterministic for a fixed arrival order but gives a different result when two messages arrive swapped is caught by race only (a same-input-twice rerun passes). Separates at val, order, state, count children.",
+   "caught_by": "nondet catches same-input variation; race catches interleaving/arrival-order dependence",
+   "new_form_needed": false
+  },
+  {
+   "id": "X44",
+   "a": "partial",
+   "b": "missing",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that returns every item but silently truncates one item's body at a fixed length (partial) passes a presence check for stated things, so only partial catches it; an impl that omits a stated single element such as the unsubscribe link entirely (nothing to be partial about) is caught by missing only. Separates at val and msg; at struct/view the same pair holds.",
+   "caught_by": "partial catches silently dropped remainder; missing catches an absent stated element",
+   "new_form_needed": false
+  },
+  {
+   "id": "X45",
+   "a": "lossy",
+   "b": "wrong",
+   "shared_cells": null,
+   "why_kept_apart": "An impl whose forward output matches the stated sample but whose parse discards a field (round trip loses information) is caught by lossy only; an impl that encodes and decodes with a symmetric offset bug, so the round trip passes but the forward value differs from the stated sample, is caught by wrong only. Separates at val and time; holds for every listed child that has a conversion.",
+   "caught_by": "lossy catches information lost in conversion; wrong catches wrong value/type/shape",
+   "new_form_needed": false
+  },
+  {
+   "id": "X46",
+   "a": "boundary",
+   "b": "wrong",
+   "shared_cells": null,
+   "why_kept_apart": "An impl with an off-by-one at the stated limit (>= vs >) with every interior value correct is caught by boundary only; an impl that returns the wrong type (tuple for list) everywhere while its accept/refuse verdict at the edge is right is caught by wrong only. The survivor 'wrong' on interior samples does not cover the edge, so a merge is undone. Separates at val, limit, time children.",
+   "caught_by": "boundary catches edge-value fault; wrong catches shape/type fault away from the edge",
+   "new_form_needed": false
+  },
+  {
+   "id": "X47",
+   "a": "orphan",
+   "b": "extra",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that starts a subprocess or listener and never stops it, while its returned output is exactly as stated, is caught by orphan only; an impl that returns an unstated extra field with no resource left behind is caught by extra only. Separates at state, count, file, signal children.",
+   "caught_by": "orphan catches resource held after owner ended; extra catches unstated thing present",
+   "new_form_needed": false
+  },
+  {
+   "id": "X48",
+   "a": "silent",
+   "b": "missing",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that swallows an exception from an optional step (a log write fails and returns ok) while every stated output is present is caught by silent only; an impl that never implements a stated field and reports no failure (nothing failed, nothing hidden) is caught by missing only. Separates at log, msg, signal children.",
+   "caught_by": "silent catches failure not reported; missing catches stated thing absent",
+   "new_form_needed": false
+  },
+  {
+   "id": "X49",
+   "a": "unbound",
+   "b": "boundary",
+   "shared_cells": null,
+   "why_kept_apart": "An impl that enforces a stated cap per call but lets the total grow without bound across repeated calls (queue size, stated cap on the total) passes edge probes at limit and limit+1 in one call, so only unbound catches it; an impl that enforces the cap but with >= instead of > is caught by boundary only. Separates at limit, count, state children.",
+   "caught_by": "unbound catches the cap not holding in accumulation/size; boundary catches the edge-value fault",
+   "new_form_needed": true
+  }
+ ],
+ "rule_pairs": [
+  {
+   "id": "M03",
+   "a": "concatenate_homomorphism",
+   "b": "split_merge",
+   "why_kept_apart": "A parser whose incremental feed() drops or corrupts a record straddling a chunk boundary while one-shot parsing is correct: split_merge catches it with a mid-record cut and a stateful feed; concatenate_homomorphism cannot, because its parts a and b are each complete inputs run through a stateless f, and applied to a mid-record cut its law falsely fails a correct parser (f(partial) is an error).",
+   "kept_as": "both stay: concatenate_homomorphism(a,b,combine) for stateless whole-part laws, split_merge(cut_points {1,k,n-1}, feed API, combine) for chunked/streaming laws"
+  },
+  {
+   "id": "M10",
+   "a": "fault_at_each_step",
+   "b": "fault_pair",
+   "why_kept_apart": "A build whose rollback aborts on its own error and leaves a lock: fault_pair catches it by injecting a second fault during recovery from the first; fault_at_each_step cannot, since with a single fault the rollback itself runs clean, and its injector only reaches forward steps, not the recovery path.",
+   "kept_as": "both stay: fault_at_each_step(step 1..n, single fault, n tests) and fault_pair(pairs (i,j) incl. same fault twice and a fault arriving during recovery, needs a recovery-phase injection hook, n^2 tests, activated only where recovery code exists)"
+  },
+  {
+   "id": "M13",
+   "a": "parallel_run",
+   "b": "concurrent_duplicate",
+   "why_kept_apart": "A create/pay endpoint that dedups simultaneous requests under a key lock but writes the dedup record after the effect, so a request retried after a mid-effect fault makes a second row: concurrent_duplicate catches it through its retried-after-fault leg (fault injection plus keyed idempotency count); parallel_run and interleave_chains have no fault or retry stimulus and cannot, while the barrier-duplicate leg alone is just two identical cases with joint invariant effect-count == 1.",
+   "kept_as": "both stay: concurrent_duplicate(request, effect counter, barrier hook, retry-after-fault leg; assert one effect and same id for both callers) and the concurrency interleaving rule from M16 (interleave_chains) for distinct cases"
+  }
+ ]
+}

@@ -1,0 +1,1688 @@
+{
+ "union": {
+  "obs": "any",
+  "brk": "any",
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "twin_pair": {
+  "obs": "any",
+  "brk": [
+   "missing",
+   "extra",
+   "wrong",
+   "silent",
+   "overreach",
+   "boundary"
+  ],
+  "needs": []
+ },
+ "vary_one_hold_rest": {
+  "obs": [
+   "val",
+   "state",
+   "msg",
+   "limit",
+   "view"
+  ],
+  "brk": [
+   "wrong",
+   "extra",
+   "missing",
+   "identity",
+   "stale"
+  ],
+  "needs": []
+ },
+ "permute_inputs": {
+  "obs": [
+   "val",
+   "order",
+   "msg",
+   "file"
+  ],
+  "brk": [
+   "reorder",
+   "race",
+   "nondet",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "replicate": {
+  "obs": [
+   "val",
+   "count",
+   "limit",
+   "msg"
+  ],
+  "brk": [
+   "dup",
+   "unbound",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "chain_state": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "stale",
+   "wrong",
+   "missing",
+   "partial",
+   "nonidem"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "idempotence": {
+  "obs": [
+   "val",
+   "state",
+   "file",
+   "msg"
+  ],
+  "brk": [
+   "nonidem",
+   "dup",
+   "stale"
+  ],
+  "needs": []
+ },
+ "inverse_pair": {
+  "obs": [
+   "val",
+   "msg",
+   "file"
+  ],
+  "brk": [
+   "lossy",
+   "wrong",
+   "partial",
+   "identity"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "boundary_lattice": {
+  "obs": [
+   "val",
+   "sig",
+   "limit",
+   "count",
+   "time"
+  ],
+  "brk": [
+   "boundary",
+   "wrong",
+   "unbound"
+  ],
+  "needs": []
+ },
+ "enum_cross": {
+  "obs": [
+   "val",
+   "sig",
+   "msg",
+   "view"
+  ],
+  "brk": [
+   "missing",
+   "wrong",
+   "identity",
+   "extra"
+  ],
+  "needs": []
+ },
+ "mutate_passing": {
+  "obs": "any",
+  "brk": "any",
+  "needs": []
+ },
+ "fold_across_port": {
+  "obs": [
+   "val",
+   "msg",
+   "file",
+   "struct"
+  ],
+  "brk": [
+   "wrong",
+   "lossy",
+   "partial",
+   "identity"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "principal_split": {
+  "obs": [
+   "val",
+   "state",
+   "msg",
+   "abs",
+   "file"
+  ],
+  "brk": [
+   "leak",
+   "overreach",
+   "identity"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "fault_at_each_step": {
+  "obs": [
+   "sig",
+   "state",
+   "log",
+   "val",
+   "file"
+  ],
+  "brk": [
+   "partial",
+   "silent",
+   "orphan",
+   "missing"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "separator_split": {
+  "obs": "any",
+  "brk": "any",
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "cumulative_cap": {
+  "obs": [
+   "limit",
+   "count",
+   "val",
+   "sig"
+  ],
+  "brk": [
+   "unbound",
+   "boundary",
+   "overreach"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "scale_up": {
+  "obs": [
+   "limit",
+   "time",
+   "val"
+  ],
+  "brk": [
+   "unbound"
+  ],
+  "needs": []
+ },
+ "hold_fixed_vary_effect": {
+  "obs": "any",
+  "brk": "any",
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "drop_one": {
+  "obs": [
+   "val",
+   "sig",
+   "msg"
+  ],
+  "brk": [
+   "missing",
+   "partial",
+   "silent",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "corrupt_input": {
+  "obs": [
+   "sig",
+   "val",
+   "log",
+   "msg"
+  ],
+  "brk": [
+   "silent",
+   "wrong",
+   "partial",
+   "missing"
+  ],
+  "needs": []
+ },
+ "kind_substitute": {
+  "obs": [
+   "sig",
+   "val"
+  ],
+  "brk": [
+   "wrong",
+   "silent",
+   "missing"
+  ],
+  "needs": []
+ },
+ "truncate_prefixes": {
+  "obs": [
+   "sig",
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "partial",
+   "boundary",
+   "silent"
+  ],
+  "needs": []
+ },
+ "concatenate_homomorphism": {
+  "obs": [
+   "val",
+   "count",
+   "msg"
+  ],
+  "brk": [
+   "dup",
+   "partial",
+   "lossy",
+   "wrong",
+   "boundary"
+  ],
+  "needs": []
+ },
+ "split_merge": {
+  "obs": [
+   "val",
+   "state",
+   "msg",
+   "order"
+  ],
+  "brk": [
+   "partial",
+   "boundary",
+   "lossy",
+   "wrong"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "interleave_streams": {
+  "obs": [
+   "val",
+   "order",
+   "msg"
+  ],
+  "brk": [
+   "reorder",
+   "race",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "swap_fields": {
+  "obs": [
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "wrong",
+   "identity"
+  ],
+  "needs": []
+ },
+ "pairwise_cross": {
+  "obs": [
+   "val",
+   "sig",
+   "msg",
+   "view"
+  ],
+  "brk": [
+   "wrong",
+   "extra",
+   "missing"
+  ],
+  "needs": []
+ },
+ "distractor_add": {
+  "obs": [
+   "val",
+   "msg",
+   "view",
+   "abs"
+  ],
+  "brk": [
+   "extra",
+   "wrong",
+   "leak"
+  ],
+  "needs": []
+ },
+ "weaken_to_property": {
+  "obs": "any",
+  "brk": "any",
+  "needs": []
+ },
+ "independent_oracle": {
+  "obs": [
+   "val",
+   "msg",
+   "file",
+   "signal"
+  ],
+  "brk": [
+   "wrong"
+  ],
+  "needs": [
+   "a_model"
+  ]
+ },
+ "metamorphic_relation": {
+  "obs": [
+   "val",
+   "msg",
+   "signal",
+   "view"
+  ],
+  "brk": [
+   "wrong",
+   "nondet",
+   "lossy",
+   "boundary"
+  ],
+  "needs": []
+ },
+ "algebraic_law": {
+  "obs": [
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "wrong",
+   "reorder",
+   "nonidem",
+   "identity"
+  ],
+  "needs": []
+ },
+ "interleave_chains": {
+  "obs": [
+   "state",
+   "val",
+   "order"
+  ],
+  "brk": [
+   "race",
+   "wrong",
+   "stale"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "concurrent_duplicate": {
+  "obs": [
+   "count",
+   "state",
+   "msg"
+  ],
+  "brk": [
+   "dup",
+   "race",
+   "nonidem"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "loop_invariant": {
+  "obs": [
+   "state",
+   "limit",
+   "val"
+  ],
+  "brk": [
+   "wrong",
+   "stale",
+   "unbound",
+   "orphan"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "commute_steps": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "reorder",
+   "race",
+   "wrong"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "delay_between": {
+  "obs": [
+   "time",
+   "state",
+   "val"
+  ],
+  "brk": [
+   "stale",
+   "missing"
+  ],
+  "needs": [
+   "state",
+   "time"
+  ]
+ },
+ "replay_log": {
+  "obs": [
+   "state",
+   "val",
+   "log"
+  ],
+  "brk": [
+   "nondet",
+   "wrong",
+   "lossy"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "restart_midway": {
+  "obs": [
+   "state",
+   "file"
+  ],
+  "brk": [
+   "partial",
+   "stale",
+   "missing",
+   "lossy"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "clock_jump": {
+  "obs": [
+   "time",
+   "state"
+  ],
+  "brk": [
+   "wrong",
+   "boundary",
+   "stale"
+  ],
+  "needs": [
+   "state",
+   "time"
+  ]
+ },
+ "determinism_repeat": {
+  "obs": [
+   "val",
+   "msg",
+   "file",
+   "order"
+  ],
+  "brk": [
+   "nondet"
+  ],
+  "needs": []
+ },
+ "adverse_invariant_cross": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "stale",
+   "leak",
+   "wrong"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "unresolved_either_or": {
+  "obs": [
+   "val"
+  ],
+  "brk": [
+   "wrong",
+   "nondet"
+  ],
+  "needs": []
+ },
+ "characterize_unresolved": {
+  "obs": "any",
+  "brk": "any",
+  "needs": []
+ },
+ "return_shape_uniform": {
+  "obs": [
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "wrong",
+   "missing",
+   "extra"
+  ],
+  "needs": []
+ },
+ "shrink_failing": {
+  "obs": "any",
+  "brk": "any",
+  "needs": []
+ },
+ "fail_pair_interaction": {
+  "obs": [
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "wrong",
+   "dup",
+   "identity"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "decoy_check": {
+  "obs": "any",
+  "brk": "any",
+  "needs": [
+   "a_model"
+  ]
+ },
+ "test_order_shuffle": {
+  "obs": "any",
+  "brk": [
+   "stale",
+   "nondet",
+   "race",
+   "leak"
+  ],
+  "needs": [
+   "state",
+   "two_pieces"
+  ]
+ },
+ "starve_resource": {
+  "obs": [
+   "sig",
+   "limit",
+   "state"
+  ],
+  "brk": [
+   "silent",
+   "unbound",
+   "missing",
+   "orphan"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "rate_over_runs": {
+  "obs": [
+   "val",
+   "sig",
+   "time"
+  ],
+  "brk": [
+   "nondet",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "mcdc_flip": {
+  "obs": [
+   "val",
+   "sig"
+  ],
+  "brk": [
+   "wrong",
+   "missing",
+   "extra"
+  ],
+  "needs": []
+ },
+ "model_walk": {
+  "obs": [
+   "state",
+   "sig",
+   "val"
+  ],
+  "brk": [
+   "wrong",
+   "extra",
+   "missing",
+   "overreach"
+  ],
+  "needs": [
+   "state",
+   "a_model"
+  ]
+ },
+ "fault_then_retry": {
+  "obs": [
+   "state",
+   "sig",
+   "file",
+   "count"
+  ],
+  "brk": [
+   "partial",
+   "stale",
+   "nonidem",
+   "dup"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "fault_pair": {
+  "obs": [
+   "state",
+   "sig",
+   "file"
+  ],
+  "brk": [
+   "partial",
+   "silent",
+   "orphan",
+   "wrong"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "dependency_misbehave": {
+  "obs": [
+   "state",
+   "count",
+   "msg",
+   "order"
+  ],
+  "brk": [
+   "dup",
+   "reorder",
+   "silent",
+   "race"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "leak_baseline": {
+  "obs": [
+   "limit",
+   "state",
+   "file",
+   "count"
+  ],
+  "brk": [
+   "orphan",
+   "unbound",
+   "leak"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "contract_lift": {
+  "obs": [
+   "val",
+   "msg",
+   "struct"
+  ],
+  "brk": [
+   "missing",
+   "wrong",
+   "identity"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "overlap_conflict_probe": {
+  "obs": [
+   "val",
+   "sig"
+  ],
+  "brk": [
+   "wrong",
+   "overreach",
+   "identity"
+  ],
+  "needs": []
+ },
+ "epoch_supersession_diff": {
+  "obs": [
+   "val",
+   "struct"
+  ],
+  "brk": [
+   "stale",
+   "wrong",
+   "extra"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "threshold_bisect": {
+  "obs": [
+   "val",
+   "sig",
+   "limit"
+  ],
+  "brk": [
+   "boundary",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "drain_by_continuation": {
+  "obs": [
+   "val",
+   "order",
+   "count"
+  ],
+  "brk": [
+   "missing",
+   "dup",
+   "partial",
+   "reorder"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "reading_consistency": {
+  "obs": [
+   "val"
+  ],
+  "brk": [
+   "nondet",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "n_version_vote": {
+  "obs": [
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "wrong",
+   "nondet"
+  ],
+  "needs": [
+   "a_model"
+  ]
+ },
+ "seam_domain_inclusion": {
+  "obs": [
+   "val",
+   "msg",
+   "sig"
+  ],
+  "brk": [
+   "wrong",
+   "boundary",
+   "missing"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "types_table_closure": {
+  "obs": [
+   "struct"
+  ],
+  "brk": [
+   "missing",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "first_divergence_pin": {
+  "obs": [
+   "log",
+   "order",
+   "val"
+  ],
+  "brk": [
+   "wrong"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "trace_invariant_mining": {
+  "obs": [
+   "log",
+   "val",
+   "order"
+  ],
+  "brk": [
+   "wrong",
+   "extra"
+  ],
+  "needs": [
+   "a_model"
+  ]
+ },
+ "parallel_clone": {
+  "obs": [
+   "state",
+   "val",
+   "count"
+  ],
+  "brk": [
+   "identity",
+   "race",
+   "dup"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "alternate_route_bypass": {
+  "obs": [
+   "sig",
+   "val",
+   "abs"
+  ],
+  "brk": [
+   "overreach",
+   "leak",
+   "extra"
+  ],
+  "needs": []
+ },
+ "monotone_step_relation": {
+  "obs": [
+   "state",
+   "val",
+   "count",
+   "time"
+  ],
+  "brk": [
+   "stale",
+   "wrong",
+   "reorder"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "grammar_production_cover": {
+  "obs": [
+   "val",
+   "sig"
+  ],
+  "brk": [
+   "partial",
+   "wrong",
+   "missing"
+  ],
+  "needs": [
+   "a_model"
+  ]
+ },
+ "capability_parity": {
+  "obs": [
+   "view",
+   "val",
+   "signal"
+  ],
+  "brk": [
+   "missing",
+   "wrong",
+   "partial"
+  ],
+  "needs": []
+ },
+ "growth_ratio": {
+  "obs": [
+   "limit",
+   "time"
+  ],
+  "brk": [
+   "unbound"
+  ],
+  "needs": []
+ },
+ "taint_marker_trace": {
+  "obs": [
+   "abs",
+   "log",
+   "file",
+   "msg"
+  ],
+  "brk": [
+   "leak",
+   "extra"
+  ],
+  "needs": []
+ },
+ "lockstep_reference": {
+  "obs": [
+   "val",
+   "state",
+   "order"
+  ],
+  "brk": [
+   "wrong",
+   "reorder",
+   "stale"
+  ],
+  "needs": [
+   "state",
+   "a_model"
+  ]
+ },
+ "kill_matrix_cover": {
+  "obs": "any",
+  "brk": "any",
+  "needs": [
+   "two_pieces",
+   "a_model"
+  ]
+ },
+ "conjunct_split": {
+  "obs": [
+   "val",
+   "msg"
+  ],
+  "brk": [
+   "wrong",
+   "partial",
+   "missing"
+  ],
+  "needs": []
+ },
+ "versioned_fixture_bridge": {
+  "obs": [
+   "val",
+   "file",
+   "struct"
+  ],
+  "brk": [
+   "wrong",
+   "lossy",
+   "missing"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "cost_trace_equal": {
+  "obs": [
+   "time",
+   "limit",
+   "count"
+  ],
+  "brk": [
+   "leak",
+   "nondet"
+  ],
+  "needs": [
+   "time"
+  ]
+ },
+ "self_embed_depth": {
+  "obs": [
+   "val",
+   "sig",
+   "limit"
+  ],
+  "brk": [
+   "unbound",
+   "boundary",
+   "silent"
+  ],
+  "needs": []
+ },
+ "reenter_at_each_hook": {
+  "obs": [
+   "state",
+   "sig",
+   "time"
+  ],
+  "brk": [
+   "orphan",
+   "race",
+   "missing",
+   "unbound"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "do_undo_chain": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "stale",
+   "lossy",
+   "partial",
+   "nonidem"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "alias_probe": {
+  "obs": [
+   "val",
+   "state"
+  ],
+  "brk": [
+   "leak",
+   "stale",
+   "identity"
+  ],
+  "needs": []
+ },
+ "clone_divergence": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "identity",
+   "stale",
+   "nondet"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "step_ablation_slice": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "extra",
+   "missing"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "coverage_gap_target": {
+  "obs": "any",
+  "brk": "any",
+  "needs": []
+ },
+ "regression_pin_from_history": {
+  "obs": "any",
+  "brk": "any",
+  "needs": []
+ },
+ "goal_reach_from_every_state": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "missing",
+   "unbound",
+   "partial"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "operator_replaced_by_product": {
+  "obs": [
+   "file",
+   "struct",
+   "val"
+  ],
+  "brk": [
+   "nondet",
+   "wrong",
+   "lossy",
+   "identity"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "inductive_step_from_synthetic_state": {
+  "obs": [
+   "state",
+   "sig"
+  ],
+  "brk": [
+   "wrong",
+   "overreach",
+   "missing",
+   "boundary"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "derived_state_vs_recompute": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "stale",
+   "wrong",
+   "lossy"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "sham_control": {
+  "obs": [
+   "state",
+   "val"
+  ],
+  "brk": [
+   "extra",
+   "wrong",
+   "identity"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "distribution_fit": {
+  "obs": [
+   "val",
+   "order"
+  ],
+  "brk": [
+   "nondet",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "self_claim_execution": {
+  "obs": [
+   "sig",
+   "val",
+   "log",
+   "struct"
+  ],
+  "brk": [
+   "wrong",
+   "missing"
+  ],
+  "needs": []
+ },
+ "version_delta_window": {
+  "obs": [
+   "val",
+   "sig"
+  ],
+  "brk": [
+   "boundary",
+   "stale",
+   "wrong"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "ambient_postcondition_shadow": {
+  "obs": [
+   "log",
+   "state"
+  ],
+  "brk": [
+   "silent"
+  ],
+  "needs": [
+   "two_pieces"
+  ]
+ },
+ "frame_diff": {
+  "obs": [
+   "state",
+   "file",
+   "abs"
+  ],
+  "brk": [
+   "extra",
+   "leak",
+   "overreach",
+   "missing"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "contention_fairness_bound": {
+  "obs": [
+   "count",
+   "time",
+   "limit"
+  ],
+  "brk": [
+   "race",
+   "unbound",
+   "missing"
+  ],
+  "needs": [
+   "state",
+   "time"
+  ]
+ },
+ "dither_around_edge": {
+  "obs": [
+   "val",
+   "view",
+   "signal",
+   "sig"
+  ],
+  "brk": [
+   "boundary",
+   "nondet",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "dirty_start_environment": {
+  "obs": [
+   "file",
+   "state",
+   "sig"
+  ],
+  "brk": [
+   "stale",
+   "orphan",
+   "silent",
+   "missing"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "stale_artifact_replay": {
+  "obs": [
+   "sig",
+   "state",
+   "val"
+  ],
+  "brk": [
+   "stale",
+   "identity",
+   "overreach"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "self_relation_binding": {
+  "obs": [
+   "sig",
+   "val",
+   "state"
+  ],
+  "brk": [
+   "identity",
+   "wrong",
+   "partial"
+  ],
+  "needs": []
+ },
+ "history_independence_probe": {
+  "obs": [
+   "val",
+   "state"
+  ],
+  "brk": [
+   "stale",
+   "leak",
+   "nondet"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "actor_clock_skew_pair": {
+  "obs": [
+   "time",
+   "sig",
+   "val"
+  ],
+  "brk": [
+   "wrong",
+   "race",
+   "boundary"
+  ],
+  "needs": [
+   "time",
+   "state"
+  ]
+ },
+ "poison_pill_containment": {
+  "obs": [
+   "val",
+   "sig"
+  ],
+  "brk": [
+   "partial",
+   "silent",
+   "leak"
+  ],
+  "needs": []
+ },
+ "schedule_perturbed_parallel_run": {
+  "obs": [
+   "state",
+   "val",
+   "count"
+  ],
+  "brk": [
+   "race",
+   "dup",
+   "nondet"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "window_straddle_burst": {
+  "obs": [
+   "sig",
+   "limit",
+   "count",
+   "time"
+  ],
+  "brk": [
+   "boundary",
+   "unbound",
+   "wrong"
+  ],
+  "needs": [
+   "time"
+  ]
+ },
+ "interval_relation_lattice": {
+  "obs": [
+   "val",
+   "time"
+  ],
+  "brk": [
+   "boundary",
+   "wrong"
+  ],
+  "needs": [
+   "time"
+  ]
+ },
+ "terminal_outcome_accounting": {
+  "obs": [
+   "val",
+   "count",
+   "log"
+  ],
+  "brk": [
+   "missing",
+   "silent",
+   "partial",
+   "dup"
+  ],
+  "needs": []
+ },
+ "output_channel_agreement": {
+  "obs": [
+   "val",
+   "file",
+   "log",
+   "view",
+   "msg",
+   "signal"
+  ],
+  "brk": [
+   "wrong",
+   "lossy",
+   "stale"
+  ],
+  "needs": []
+ },
+ "dual_instance_shared_store": {
+  "obs": [
+   "state",
+   "file"
+  ],
+  "brk": [
+   "stale",
+   "race",
+   "partial",
+   "identity"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "inventory_reconcile": {
+  "obs": [
+   "struct",
+   "file"
+  ],
+  "brk": [
+   "missing",
+   "extra",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "equivalence_agreement": {
+  "obs": [
+   "val"
+  ],
+  "brk": [
+   "identity",
+   "wrong"
+  ],
+  "needs": []
+ },
+ "offline_mutation_resume": {
+  "obs": [
+   "state",
+   "file"
+  ],
+  "brk": [
+   "stale",
+   "lossy"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "intermediate_state_observation": {
+  "obs": [
+   "state",
+   "view",
+   "file"
+  ],
+  "brk": [
+   "partial",
+   "wrong"
+  ],
+  "needs": [
+   "state"
+  ]
+ },
+ "_builder_alias": {
+  "vary_one_hold_rest": "vary_one",
+  "permute_inputs": "permute",
+  "chain_state": "chain",
+  "idempotence": "idem",
+  "inverse_pair": "inverse",
+  "boundary_lattice": "lattice",
+  "mutate_passing": "mutate",
+  "fold_across_port": "fold",
+  "fault_at_each_step": "fault_each",
+  "separator_split": "sep_split",
+  "cumulative_cap": "cumulative",
+  "scale_up": "scale",
+  "hold_fixed_vary_effect": "hold_vary"
+ },
+ "_note": "Keys are rule ids (see rules.py). obs and brk are plausible applicability judgements by one reader from the docstrings and code; nobody has checked them. 'needs' lists what a form must offer for the rule to apply.",
+ "_incompatible": [
+  [
+   "idempotence",
+   "do_undo_chain"
+  ],
+  [
+   "idempotence",
+   "history_independence_probe"
+  ],
+  [
+   "boundary_lattice",
+   "threshold_bisect"
+  ],
+  [
+   "boundary_lattice",
+   "dither_around_edge"
+  ],
+  [
+   "scale_up",
+   "growth_ratio"
+  ],
+  [
+   "scale_up",
+   "self_embed_depth"
+  ],
+  [
+   "replicate",
+   "concatenate_homomorphism"
+  ],
+  [
+   "permute_inputs",
+   "interleave_streams"
+  ],
+  [
+   "permute_inputs",
+   "commute_steps"
+  ],
+  [
+   "interleave_chains",
+   "schedule_perturbed_parallel_run"
+  ],
+  [
+   "fault_at_each_step",
+   "fault_then_retry"
+  ],
+  [
+   "fault_at_each_step",
+   "fault_pair"
+  ],
+  [
+   "fault_then_retry",
+   "fault_pair"
+  ],
+  [
+   "delay_between",
+   "clock_jump"
+  ],
+  [
+   "clock_jump",
+   "actor_clock_skew_pair"
+  ],
+  [
+   "determinism_repeat",
+   "reading_consistency"
+  ],
+  [
+   "determinism_repeat",
+   "rate_over_runs"
+  ],
+  [
+   "determinism_repeat",
+   "distribution_fit"
+  ],
+  [
+   "union",
+   "separator_split"
+  ],
+  [
+   "union",
+   "hold_fixed_vary_effect"
+  ],
+  [
+   "mutate_passing",
+   "decoy_check"
+  ],
+  [
+   "mutate_passing",
+   "kill_matrix_cover"
+  ],
+  [
+   "decoy_check",
+   "kill_matrix_cover"
+  ],
+  [
+   "characterize_unresolved",
+   "unresolved_either_or"
+  ],
+  [
+   "independent_oracle",
+   "n_version_vote"
+  ],
+  [
+   "independent_oracle",
+   "lockstep_reference"
+  ],
+  [
+   "n_version_vote",
+   "lockstep_reference"
+  ],
+  [
+   "chain_state",
+   "model_walk"
+  ],
+  [
+   "restart_midway",
+   "offline_mutation_resume"
+  ],
+  [
+   "truncate_prefixes",
+   "split_merge"
+  ]
+ ]
+}
