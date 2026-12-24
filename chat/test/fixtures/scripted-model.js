@@ -15,14 +15,23 @@ function tree() {
   return JSON.stringify({ title: 'wordfreq', children: [{ title: 'the rules', children: methods(read('good_tests.py')).map((m) => ({ title: m.name, spec: m.rule })) }] });
 }
 
-function witness(module) {
+// ids: case hash by title, read from the request; root: the integration writer, whose files get their own names.
+function witness(module, ids = {}, root = false) {
   const good = read('wordfreq.py');
   const decoy = 'def top_words(text, n=10):\n    return [("zzz", 99)]\n';
+  const stem = root ? 'test_wordfreq_root' : 'test_wordfreq';
   const tests = {};
   for (const m of methods(read('good_tests.py'))) {
-    tests[`test_wordfreq.WordFreq.${m.name}`] = { kind: 'new', case: m.name, right: { [module]: good }, wrong: [{ why: 'always the same wrong list', files: { [module]: decoy } }] };
+    tests[`${stem}.WordFreq.${m.name}`] = { kind: 'new', case: ids[m.name] || m.name, right: { [module]: good }, wrong: [{ why: 'always the same wrong list', files: { [module]: decoy } }] };
   }
   return JSON.stringify({ tests }, null, 1);
+}
+
+// The case hashes a request names, by title. An older engine names none: the map is empty and the title is used.
+function caseIds(user) {
+  const m = /CASES \(JSON\):\n([\s\S]*?)\nEND OF CASES/.exec(user);
+  if (!m) return {};
+  try { return Object.fromEntries(JSON.parse(m[1]).map((c) => [c.title, c.case])); } catch { return {}; }
 }
 
 // The reply for one position. Anything not scripted is a refusal that names itself.
@@ -51,7 +60,11 @@ function reply(system, user, mode = 'pass') {
   if (j) return j;
   const module = (/The module under test is ([\w]+\.py)/.exec(user) || /Write ([\w]+\.py)/.exec(user) || [])[1] || 'wordfreq.py';
   if (system.startsWith('You list the test cases')) return tree();
-  if (system.startsWith('You write the tests')) return block('tests/test_wordfreq.py', read('good_tests.py')) + block('tests/test_wordfreq.witness.json', witness(module));
+  if (system.startsWith('You write the tests')) {
+    const root = /root integration tests/.test(user);
+    const stem = root ? 'test_wordfreq_root' : 'test_wordfreq';
+    return block(`tests/${stem}.py`, read('good_tests.py')) + block(`tests/${stem}.witness.json`, witness(module, caseIds(user), root));
+  }
   if (system.startsWith('You write the implementation plan')) return block('plan.md', '# Plan\n\nOne file, wordfreq.py: top_words(text, n=10). R1 lowercase runs of letters, digits and apostrophes. R2 count. R3 sort by count then word. R4 limit n, ValueError if negative. R5 empty list for no words.\n');
   if (system.startsWith('You write the implementation so that')) return block(module, read('wordfreq.py'));
   return 'ERR: no scripted reply for this position';
