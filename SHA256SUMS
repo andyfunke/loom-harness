@@ -32,7 +32,7 @@ d07317e8045cf490acc9c1ee40c24551ab92fc4c9244be1c2dd715b1b04e7ea3  ./chat/src/cor
 466252f48d4bf9ad4644227844dfc2e8c7fef5bc0bfbb27493b8c6bebcccd3c2  ./chat/src/core/openai-wire.js
 3503e8d97557f3477f19240e2d2cbd5a3e610c538d68c48761636370bccdd09b  ./chat/src/core/ports.json
 d15b80575fb54126bbe95e193410cc772826c0c378bfab617e1f0aebac672a6a  ./chat/src/core/registry.js
-41d6926b3361858086e4314d7f15e7e088a577abfa48248c93120d728f75e5bf  ./chat/src/core/registry.json
+48e192406ca309e525310da3e2012f7c1a19389c8ab000f84e76bb2472d72296  ./chat/src/core/registry.json
 fbbe2c83496d6aa2007f94877336899620b2338b84f01284690376a23d35c461  ./chat/src/core/run.js
 bcc783caec69f92e326ff498d0a62fb394ae1f99bbd0aa407bf1d23602d7b24a  ./chat/src/core/sandbox-host.js
 fce7ecde1d9983bf0653737047cbbf7966ef1db33cf2864958372a340717351b  ./chat/src/core/step-runner.js
@@ -54,7 +54,7 @@ af1f6c49c12f61a547a90bac757bb8ef66785b2c15e35ca04db53b7004d65cc7  ./chat/src/ext
 fe6da8774f8b5b6972fd544cd9a8224e52d19766a09e778f6ab9a877520e4038  ./chat/src/main/main.js
 4be63f836b388ad5b2f7dfae2c2438b5a979c1f470122fe1f58304ec290a153d  ./chat/src/main/make/adapter.js
 af2895c52ae9db46aa3363a18372dde79e9e9934a67a2ee49baaccff64f1b289  ./chat/src/main/make/battery.js
-ee5b83362b324aa083a2821dee2aebcc706589d2516e9bb53e1cd164a3b803f4  ./chat/src/main/make/engine-lock.json
+b4512dae0d901e46761c46a5a786450fa6cbd7925ae910c79800eb8ac69156aa  ./chat/src/main/make/engine-lock.json
 9d2475fe1de544b7c3891e590b264a583eb268e78abf5f45da77dfac4128caed  ./chat/src/main/make/environment.js
 ca0d4fba750ff46a3c24d3087d28ebeed39427048234c7d9af3a2a4d2a36e3cd  ./chat/src/main/make/files.js
 3c8cd483b640dc4656d03ce42cb0fd64fd3d682bf63234e1782b8cc1e43807c1  ./chat/src/main/make/gates.js

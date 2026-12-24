@@ -1,11 +1,11 @@
 {
  "repo": "andyfunke/chiron-constellation",
- "commit": "268f0c48540962cf535b1c8712e3d8015c94a543",
+ "commit": "bb295b5dcae50dd76471259e7fd854a31e474222",
  "root": "skills/chiron-constellation",
  "files": {
   "SKILL.md": {
-   "sha256": "883e35a61726044bb79322887c9f6f397f0c3b0538f7f386474085d9cb2372be",
-   "bytes": 5312
+   "sha256": "a055b5ce949408b513192cc7fe9451ea51afe6f3ffc80787dacc4ce503d37d07",
+   "bytes": 5666
   },
   "doctrine/authority.md": {
    "sha256": "00af18e20a35af70318c2e225288e9a9aa1b809f65ef279d2e0355c860167e1b",
@@ -40,24 +40,24 @@
    "bytes": 8031
   },
   "references/compendium-index.json": {
-   "sha256": "8db77f867b537b394a3afc507c5c2fe015986201f162a644942d7155880c5ecb",
-   "bytes": 33659
+   "sha256": "04baa92d3632e7fffa4155b9e99dc7ee6b6603f39d657ac0b483b5b0922771a1",
+   "bytes": 36806
   },
   "references/constellation-lock.json": {
-   "sha256": "eb224378b557a51e160b96a1a5cce78c6c5a56397ae72938c5af2403da2f9aac",
-   "bytes": 33904
+   "sha256": "a044ea018252ecf9b56860892e598f8f05e85b8e80d43e85ce5a88f1948e799d",
+   "bytes": 37465
   },
   "references/construction-loop.md": {
    "sha256": "7a000edba652ec3a9e8e26e8f6d128990af45a00f3ffd173140c11f6ebf160d0",
    "bytes": 7875
   },
   "references/host-binding.md": {
-   "sha256": "cec7f60489d4fd85334418ff2b3c73af8bba35755ffa816eb81865ca55bcfd34",
-   "bytes": 4468
+   "sha256": "bad5545a0fcfdd6ec32da95eb1e1087586a0ff74ed6c117584389f321fc8b1df",
+   "bytes": 9321
   },
   "references/pantheon-rail.json": {
-   "sha256": "a3444dae25a8f0b61fd947dba6458b9434f09afd0c2354c831e14748672f206b",
-   "bytes": 67147
+   "sha256": "f3cfa4b17c22a1cddf4c44c90387d36464eb3a9eb0a1928c765bd22ad384528d",
+   "bytes": 68223
   },
   "references/rail-execution.md": {
    "sha256": "464e1eaa5aa4e159cc834ad20c58217abd8afc41cf3710c5dd2789d90aa5f774",
@@ -68,7 +68,7 @@
    "bytes": 285
   },
   "references/universe-template.json": {
-   "sha256": "1b2b538e6b1509046635a7adb73010a3e1c89058552577e6576111311f0eb2fa",
+   "sha256": "8ef45084827fe7324c3c25dd80ce4014719c3c84a4a0cac4b54fe1f168259c03",
    "bytes": 6585
   },
   "scripts/convergence.py": {
@@ -76,8 +76,8 @@
    "bytes": 3089
   },
   "scripts/dispatch.py": {
-   "sha256": "63d438dc6095736ca935e979e4f3313a386776d5c9d1987bbf5351bd04f079df",
-   "bytes": 11164
+   "sha256": "f79d36998c65e2a989d5f0e3a6019ed8ddfdef6a102a5e026861a602ba268b34",
+   "bytes": 12021
   }
  }
 }
