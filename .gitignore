@@ -4,3 +4,4 @@ test-results/
 report.json
 report.md
 shots/
+__pycache__/
