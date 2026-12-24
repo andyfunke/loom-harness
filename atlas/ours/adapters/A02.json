@@ -1,0 +1,25 @@
+{
+ "id": "A02",
+ "from_type": "DefectReceipt",
+ "to_type": "TerminalReceipt",
+ "meaning": "Defect settlement includes raw terminal evidence.",
+ "manifest_revision": "268f0c4",
+ "projection": {
+  "source_revision": "out[0] of the producing AST node (the value key)",
+  "payload": "referenced, never copied or transformed",
+  "preserve": [
+   "revision",
+   "run",
+   "scope",
+   "step",
+   "attempt"
+  ],
+  "rule": "hold on any missing value; never fill one in"
+ },
+ "field_mapping": "sources/ast-store.json",
+ "counts": {
+  "routes": 0,
+  "ready": 0
+ },
+ "routes": []
+}

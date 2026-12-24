@@ -1,0 +1,1370 @@
+{
+ "id": "identity",
+ "from_type": "any T",
+ "to_type": "the same T",
+ "meaning": "Equal types: pass the same typed revision.",
+ "manifest_revision": "268f0c4",
+ "projection": {
+  "source_revision": "out[0] of the producing AST node (the value key)",
+  "payload": "referenced, never copied or transformed",
+  "preserve": [
+   "revision",
+   "run",
+   "scope",
+   "step",
+   "attempt"
+  ],
+  "rule": "hold on any missing value; never fill one in"
+ },
+ "field_mapping": "sources/ast-store.json",
+ "counts": {
+  "routes": 90,
+  "ready": 9
+ },
+ "routes": [
+  {
+   "route": "R001",
+   "source_port": "S01.O01",
+   "target_port": "S02.I01",
+   "source": "chiron.install.universe",
+   "target": "horus.admit.universe",
+   "guard": "go_authorized",
+   "scope": "run",
+   "source_record": "AST node with op=chiron.install and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R002",
+   "source_port": "S02.O01",
+   "target_port": "S03.I01",
+   "source": "horus.admit.commission",
+   "target": "horus.epochs.commission",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.admit ran earlier in the chain that reaches horus.epochs, but no frame of horus.epochs names its result",
+    "3 routes share one step result; the host cannot say which part is commission"
+   ]
+  },
+  {
+   "route": "R003",
+   "source_port": "S02.O02",
+   "target_port": "S03.I02",
+   "source": "horus.admit.authority",
+   "target": "horus.epochs.authority",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.admit ran earlier in the chain that reaches horus.epochs, but no frame of horus.epochs names its result",
+    "3 routes share one step result; the host cannot say which part is authority"
+   ]
+  },
+  {
+   "route": "R004",
+   "source_port": "S02.O03",
+   "target_port": "S03.I03",
+   "source": "horus.admit.root",
+   "target": "horus.epochs.root",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.admit ran earlier in the chain that reaches horus.epochs, but no frame of horus.epochs names its result",
+    "3 routes share one step result; the host cannot say which part is root"
+   ]
+  },
+  {
+   "route": "R005",
+   "source_port": "S05.O01",
+   "target_port": "S06.I03",
+   "source": "megistus.testgen.test_candidate",
+   "target": "megistus.test_gate.test_candidate",
+   "guard": "candidate_returned",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.testgen ran earlier in the chain that reaches megistus.test_gate, but no frame of megistus.test_gate names its result"
+   ]
+  },
+  {
+   "route": "R006",
+   "source_port": "S06.O01",
+   "target_port": "S07.I03",
+   "source": "megistus.test_gate.frozen_tests",
+   "target": "megistus.plan.frozen_tests",
+   "guard": "featuregen_required",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.test_gate ran earlier in the chain that reaches megistus.plan, but no frame of megistus.plan names its result"
+   ]
+  },
+  {
+   "route": "R007",
+   "source_port": "S06.O01",
+   "target_port": "S08.I03",
+   "source": "megistus.test_gate.frozen_tests",
+   "target": "megistus.code.frozen_tests",
+   "guard": "featuregen_required",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.test_gate ran earlier in the chain that reaches megistus.code, but no frame of megistus.code names its result"
+   ]
+  },
+  {
+   "route": "R008",
+   "source_port": "S06.O01",
+   "target_port": "S09.I03",
+   "source": "megistus.test_gate.frozen_tests",
+   "target": "horus.epoch_join.frozen_tests",
+   "guard": "featuregen_required",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.test_gate ran earlier in the chain that reaches horus.epoch_join, but no frame of horus.epoch_join names its result"
+   ]
+  },
+  {
+   "route": "R009",
+   "source_port": "S06.O01",
+   "target_port": "S10.I03",
+   "source": "megistus.test_gate.frozen_tests",
+   "target": "horus.epoch_qualify.frozen_tests",
+   "guard": "featuregen_required",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.test_gate ran earlier in the chain that reaches horus.epoch_qualify, but no frame of horus.epoch_qualify names its result"
+   ]
+  },
+  {
+   "route": "R010",
+   "source_port": "S06.O01",
+   "target_port": "S21.I03",
+   "source": "megistus.test_gate.frozen_tests",
+   "target": "horus.root_join.root_frozen_tests",
+   "guard": "root_testgen",
+   "scope": "parent_root",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.root_join names a result of megistus.test_gate, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R011",
+   "source_port": "S07.O01",
+   "target_port": "S08.I04",
+   "source": "megistus.plan.qualified_plan",
+   "target": "megistus.code.qualified_plan",
+   "guard": "qualified_crossing",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.plan and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.plan ran earlier in the chain that reaches megistus.code, but no frame of megistus.code names its result"
+   ]
+  },
+  {
+   "route": "R012",
+   "source_port": "S08.O01",
+   "target_port": "S09.I04",
+   "source": "megistus.code.candidate_code",
+   "target": "horus.epoch_join.candidate_code",
+   "guard": "qualified_crossing",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=megistus.code and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.code ran earlier in the chain that reaches horus.epoch_join, but no frame of horus.epoch_join names its result"
+   ]
+  },
+  {
+   "route": "R013",
+   "source_port": "S10.O01",
+   "target_port": "S09.I05",
+   "source": "horus.epoch_qualify.epoch_qualified",
+   "target": "horus.epoch_join.child_qualified_if_applicable",
+   "guard": "required_child",
+   "scope": "parent_epoch",
+   "source_record": "AST node with op=horus.epoch_qualify and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.epoch_join names a result of horus.epoch_qualify, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R014",
+   "source_port": "S09.O01",
+   "target_port": "S10.I04",
+   "source": "horus.epoch_join.epoch_candidate",
+   "target": "horus.epoch_qualify.epoch_candidate",
+   "guard": "current_composition",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=horus.epoch_join and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R015",
+   "source_port": "S10.O01",
+   "target_port": "S21.I04",
+   "source": "horus.epoch_qualify.epoch_qualified",
+   "target": "horus.root_join.all_required_epoch_qualified",
+   "guard": "all_required_children",
+   "scope": "parent_root",
+   "source_record": "AST node with op=horus.epoch_qualify and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.root_join names a result of horus.epoch_qualify, directly or through earlier steps",
+    "2 routes share one step result; the host cannot say which part is all_required_epoch_qualified"
+   ]
+  },
+  {
+   "route": "R016",
+   "source_port": "S11.O01",
+   "target_port": "S12.I01",
+   "source": "canary.expected.placement_roster",
+   "target": "canary.actual.placement_roster",
+   "guard": "actual_read",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=canary.expected and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: canary.expected ran earlier in the chain that reaches canary.actual, but no frame of canary.actual names its result"
+   ]
+  },
+  {
+   "route": "R017",
+   "source_port": "S11.O01",
+   "target_port": "S13.I01",
+   "source": "canary.expected.placement_roster",
+   "target": "canary.settle.placement_roster",
+   "guard": "settled_cut",
+   "scope": "same_cut",
+   "source_record": "AST node with op=canary.expected and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: canary.expected ran earlier in the chain that reaches canary.settle, but no frame of canary.settle names its result"
+   ]
+  },
+  {
+   "route": "R018",
+   "source_port": "S12.O01",
+   "target_port": "S13.I03",
+   "source": "canary.actual.read_receipt",
+   "target": "canary.settle.read_receipts",
+   "guard": "settled_cut",
+   "scope": "same_cut",
+   "source_record": "AST node with op=canary.actual and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: canary.actual ran earlier in the chain that reaches canary.settle, but no frame of canary.settle names its result"
+   ]
+  },
+  {
+   "route": "R019",
+   "source_port": "S13.O01",
+   "target_port": "S16.I02",
+   "source": "canary.settle.matrix",
+   "target": "reaper.inquire.matrix",
+   "guard": "material_defect_or_gap",
+   "scope": "same_cut",
+   "source_record": "AST node with op=canary.settle and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R020",
+   "source_port": "S16.O01",
+   "target_port": "S17.I02",
+   "source": "reaper.inquire.finding",
+   "target": "horus.flash.finding",
+   "guard": "qualified_cause_and_repair_grant",
+   "scope": "responsible_epoch",
+   "source_record": "AST node with op=reaper.inquire and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: reaper.inquire ran earlier in the chain that reaches horus.flash, but no frame of horus.flash names its result"
+   ]
+  },
+  {
+   "route": "R021",
+   "source_port": "S17.O01",
+   "target_port": "S18.I01",
+   "source": "horus.flash.changed_premise",
+   "target": "horus.reopen.changed_premise",
+   "guard": "qualified_changed_premise",
+   "scope": "responsible_epoch",
+   "source_record": "AST node with op=horus.flash and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.flash ran earlier in the chain that reaches horus.reopen, but no frame of horus.reopen names its result"
+   ]
+  },
+  {
+   "route": "R022",
+   "source_port": "S19.O01",
+   "target_port": "S20.I01",
+   "source": "horus.defer.saved_continuation",
+   "target": "horus.resume.saved_continuation",
+   "guard": "changed_prerequisite_or_reconciled_effect",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=horus.defer and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  },
+  {
+   "route": "R023",
+   "source_port": "S15.O01",
+   "target_port": "S22.I02",
+   "source": "janus.compare.rival_ruling",
+   "target": "horus.reduce.rival_rulings_if_applicable",
+   "guard": "qualified_root",
+   "scope": "run",
+   "source_record": "AST node with op=janus.compare and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  },
+  {
+   "route": "R024",
+   "source_port": "S21.O01",
+   "target_port": "S22.I01",
+   "source": "horus.root_join.root_qualified",
+   "target": "horus.reduce.root_qualified",
+   "guard": "qualified_root",
+   "scope": "run",
+   "source_record": "AST node with op=horus.root_join and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs (lane bundle)",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R025",
+   "source_port": "S22.O01",
+   "target_port": "S23.I02",
+   "source": "horus.reduce.release_snapshot",
+   "target": "horus.deliver.release_snapshot",
+   "guard": "release_authorized",
+   "scope": "run",
+   "source_record": "AST node with op=horus.reduce and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.reduce ran earlier in the chain that reaches horus.deliver, but no frame of horus.deliver names its result"
+   ]
+  },
+  {
+   "route": "R026",
+   "source_port": "S23.O01",
+   "target_port": "S24.I01",
+   "source": "horus.deliver.artifact",
+   "target": "horus.reproduce.artifact",
+   "guard": "reproduction_required",
+   "scope": "native_lineage",
+   "source_record": "AST node with op=horus.deliver and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  },
+  {
+   "route": "R027",
+   "source_port": "S05.O02",
+   "target_port": "S25.I02",
+   "source": "megistus.testgen.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=megistus.testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R028",
+   "source_port": "S06.O02",
+   "target_port": "S25.I02",
+   "source": "megistus.test_gate.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R029",
+   "source_port": "S07.O02",
+   "target_port": "S25.I02",
+   "source": "megistus.plan.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=megistus.plan and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R030",
+   "source_port": "S08.O02",
+   "target_port": "S25.I02",
+   "source": "megistus.code.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=megistus.code and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R031",
+   "source_port": "S09.O02",
+   "target_port": "S25.I02",
+   "source": "horus.epoch_join.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.epoch_join and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R032",
+   "source_port": "S10.O02",
+   "target_port": "S25.I02",
+   "source": "horus.epoch_qualify.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.epoch_qualify and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R033",
+   "source_port": "S15.O02",
+   "target_port": "S25.I02",
+   "source": "janus.compare.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=janus.compare and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R034",
+   "source_port": "S17.O02",
+   "target_port": "S25.I02",
+   "source": "horus.flash.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.flash and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R035",
+   "source_port": "S21.O02",
+   "target_port": "S25.I02",
+   "source": "horus.root_join.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.root_join and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R036",
+   "source_port": "S25.O01",
+   "target_port": "S13.I02",
+   "source": "horus.settle.settled_cut",
+   "target": "canary.settle.settled_cut",
+   "guard": "settled_cut",
+   "scope": "same_cut",
+   "source_record": "AST node with op=horus.settle and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R037",
+   "source_port": "S25.O01",
+   "target_port": "S16.I03",
+   "source": "horus.settle.settled_cut",
+   "target": "reaper.inquire.settled_cut",
+   "guard": "material_defect_or_gap",
+   "scope": "same_cut",
+   "source_record": "AST node with op=horus.settle and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs (lane bundle)",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "2 routes share one step result; the host cannot say which part is settled_cut"
+   ]
+  },
+  {
+   "route": "R038",
+   "source_port": "S25.O02",
+   "target_port": "S16.I04",
+   "source": "horus.settle.current_evidence",
+   "target": "reaper.inquire.current_evidence",
+   "guard": "material_defect_or_gap",
+   "scope": "same_cut",
+   "source_record": "AST node with op=horus.settle and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs (lane bundle)",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "2 routes share one step result; the host cannot say which part is current_evidence"
+   ]
+  },
+  {
+   "route": "R039",
+   "source_port": "S25.O01",
+   "target_port": "S26.I01",
+   "source": "horus.settle.settled_cut",
+   "target": "horus.partial.settled_cut",
+   "guard": "terminal_hold",
+   "scope": "run",
+   "source_record": "AST node with op=horus.settle and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it",
+    "2 routes share one step result; the host cannot say which part is settled_cut"
+   ]
+  },
+  {
+   "route": "R040",
+   "source_port": "S25.O02",
+   "target_port": "S26.I02",
+   "source": "horus.settle.current_evidence",
+   "target": "horus.partial.current_evidence",
+   "guard": "terminal_hold",
+   "scope": "run",
+   "source_record": "AST node with op=horus.settle and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it",
+    "2 routes share one step result; the host cannot say which part is current_evidence"
+   ]
+  },
+  {
+   "route": "R041",
+   "source_port": "S19.O01",
+   "target_port": "S26.I03",
+   "source": "horus.defer.saved_continuation",
+   "target": "horus.partial.saved_continuations_if_applicable",
+   "guard": "terminal_hold",
+   "scope": "run",
+   "source_record": "AST node with op=horus.defer and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  },
+  {
+   "route": "R042",
+   "source_port": "S09.O03",
+   "target_port": "S15.I02",
+   "source": "horus.epoch_join.rivals",
+   "target": "janus.compare.rivals",
+   "guard": "material_rivals",
+   "scope": "affected_occurrence",
+   "source_record": "AST node with op=horus.epoch_join and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: never produced as a value; Janus is reached only by a Lovelace review decision"
+   ]
+  },
+  {
+   "route": "R043",
+   "source_port": "S16.O03",
+   "target_port": "S15.I02",
+   "source": "reaper.inquire.rivals",
+   "target": "janus.compare.rivals",
+   "guard": "material_rivals",
+   "scope": "affected_occurrence",
+   "source_record": "AST node with op=reaper.inquire and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: never produced as a value; Janus is reached only by a Lovelace review decision"
+   ]
+  },
+  {
+   "route": "R046",
+   "source_port": "S10.O01",
+   "target_port": "S21.I05",
+   "source": "horus.epoch_qualify.epoch_qualified",
+   "target": "horus.root_join.root_integration_if_applicable",
+   "guard": "root_epoch_candidate",
+   "scope": "root",
+   "source_record": "AST node with op=horus.epoch_qualify and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.root_join names a result of horus.epoch_qualify, directly or through earlier steps",
+    "2 routes share one step result; the host cannot say which part is root_integration_if_applicable"
+   ]
+  },
+  {
+   "route": "R047",
+   "source_port": "S02.O01",
+   "target_port": "S27.I01",
+   "source": "horus.admit.commission",
+   "target": "horus.port_contract.commission",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "3 routes share one step result; the host cannot say which part is commission"
+   ]
+  },
+  {
+   "route": "R048",
+   "source_port": "S02.O02",
+   "target_port": "S27.I02",
+   "source": "horus.admit.authority",
+   "target": "horus.port_contract.authority",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "3 routes share one step result; the host cannot say which part is authority"
+   ]
+  },
+  {
+   "route": "R049",
+   "source_port": "S02.O03",
+   "target_port": "S27.I03",
+   "source": "horus.admit.root",
+   "target": "horus.port_contract.root",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "3 routes share one step result; the host cannot say which part is root"
+   ]
+  },
+  {
+   "route": "R050",
+   "source_port": "S27.O01",
+   "target_port": "S03.I04",
+   "source": "horus.port_contract.expected_ports",
+   "target": "horus.epochs.expected_ports",
+   "guard": "ports_frozen",
+   "scope": "run",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R051",
+   "source_port": "S27.O01",
+   "target_port": "S28.I03",
+   "source": "horus.port_contract.expected_ports",
+   "target": "megistus.root_integration_testgen.expected_ports",
+   "guard": "ports_frozen",
+   "scope": "root",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs (lane bundle)",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "the AST links only the last node of a bundled lane, so this producer is not recorded"
+   ]
+  },
+  {
+   "route": "R052",
+   "source_port": "S02.O03",
+   "target_port": "S28.I02",
+   "source": "horus.admit.root",
+   "target": "megistus.root_integration_testgen.root",
+   "guard": "construction_endpoint",
+   "scope": "root",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs (lane bundle)",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "2 routes share one step result; the host cannot say which part is root"
+   ]
+  },
+  {
+   "route": "R053",
+   "source_port": "S02.O02",
+   "target_port": "S28.I01",
+   "source": "horus.admit.authority",
+   "target": "megistus.root_integration_testgen.authority",
+   "guard": "construction_endpoint",
+   "scope": "root",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs (lane bundle)",
+   "ready_to_pipe": false,
+   "hold_if": [
+    "2 routes share one step result; the host cannot say which part is authority"
+   ]
+  },
+  {
+   "route": "R054",
+   "source_port": "S03.O01",
+   "target_port": "S29.I01",
+   "source": "horus.epochs.epoch",
+   "target": "horus.swarm_dispatch.epoch",
+   "guard": "epoch_eligible",
+   "scope": "each_epoch",
+   "source_record": "AST node with op=horus.epochs and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.swarm_dispatch names a result of horus.epochs, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R055",
+   "source_port": "S27.O01",
+   "target_port": "S29.I02",
+   "source": "horus.port_contract.expected_ports",
+   "target": "horus.swarm_dispatch.expected_ports",
+   "guard": "ports_frozen",
+   "scope": "each_epoch",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.swarm_dispatch names a result of horus.port_contract, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R056",
+   "source_port": "S02.O01",
+   "target_port": "S29.I03",
+   "source": "horus.admit.commission",
+   "target": "horus.swarm_dispatch.commission",
+   "guard": "construction_endpoint",
+   "scope": "run",
+   "source_record": "AST node with op=horus.admit and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.swarm_dispatch names a result of horus.admit, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R057",
+   "source_port": "S29.O02",
+   "target_port": "S30.I02",
+   "source": "horus.swarm_dispatch.swarm_roster",
+   "target": "horus.swarm_collect.swarm_rosters",
+   "guard": "roster_registered",
+   "scope": "run",
+   "source_record": "AST node with op=horus.swarm_dispatch and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.swarm_collect names a result of horus.swarm_dispatch, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R058",
+   "source_port": "S10.O03",
+   "target_port": "S30.I01",
+   "source": "horus.epoch_qualify.epoch_delivery",
+   "target": "horus.swarm_collect.epoch_deliveries",
+   "guard": "actual_epoch_delivery",
+   "scope": "run",
+   "source_record": "AST node with op=horus.epoch_qualify and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.swarm_collect names a result of horus.epoch_qualify, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R059",
+   "source_port": "S27.O01",
+   "target_port": "S30.I03",
+   "source": "horus.port_contract.expected_ports",
+   "target": "horus.swarm_collect.expected_ports",
+   "guard": "ports_frozen",
+   "scope": "run",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.swarm_collect names a result of horus.port_contract, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R060",
+   "source_port": "S30.O01",
+   "target_port": "S31.I05",
+   "source": "horus.swarm_collect.swarm_deliveries",
+   "target": "horus.wire.swarm_deliveries",
+   "guard": "all_required_deliveries",
+   "scope": "root",
+   "source_record": "AST node with op=horus.swarm_collect and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R061",
+   "source_port": "S27.O01",
+   "target_port": "S31.I03",
+   "source": "horus.port_contract.expected_ports",
+   "target": "horus.wire.expected_ports",
+   "guard": "ports_frozen",
+   "scope": "root",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.wire names a result of horus.port_contract, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R062",
+   "source_port": "S28.O01",
+   "target_port": "S31.I04",
+   "source": "megistus.root_integration_testgen.integration_tests",
+   "target": "horus.wire.integration_tests",
+   "guard": "integration_tests_frozen",
+   "scope": "root",
+   "source_record": "AST node with op=megistus.root_integration_testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.wire names a result of megistus.root_integration_testgen, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R063",
+   "source_port": "S06.O01",
+   "target_port": "S31.I06",
+   "source": "megistus.test_gate.frozen_tests",
+   "target": "horus.wire.root_frozen_tests",
+   "guard": "root_testgen",
+   "scope": "parent_root",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: megistus.test_gate ran earlier in the chain that reaches horus.wire, but no frame of horus.wire names its result"
+   ]
+  },
+  {
+   "route": "R064",
+   "source_port": "S10.O01",
+   "target_port": "S31.I07",
+   "source": "horus.epoch_qualify.epoch_qualified",
+   "target": "horus.wire.root_integration_if_applicable",
+   "guard": "root_epoch_candidate",
+   "scope": "root",
+   "source_record": "AST node with op=horus.epoch_qualify and its out[0] revision (SESSION/ast)",
+   "frame_field": "admitted_inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R065",
+   "source_port": "S31.O01",
+   "target_port": "S32.I04",
+   "source": "horus.wire.wired_candidate",
+   "target": "megistus.wire_gate.wired_candidate",
+   "guard": "wire_candidate_returned",
+   "scope": "root",
+   "source_record": "AST node with op=horus.wire and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.wire ran earlier in the chain that reaches megistus.wire_gate, but no frame of megistus.wire_gate names its result",
+    "2 routes share one step result; the host cannot say which part is wired_candidate"
+   ]
+  },
+  {
+   "route": "R066",
+   "source_port": "S31.O02",
+   "target_port": "S32.I05",
+   "source": "horus.wire.wire_matrix",
+   "target": "megistus.wire_gate.wire_matrix",
+   "guard": "wire_candidate_returned",
+   "scope": "root",
+   "source_record": "AST node with op=horus.wire and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "history_only: horus.wire ran earlier in the chain that reaches megistus.wire_gate, but no frame of megistus.wire_gate names its result",
+    "2 routes share one step result; the host cannot say which part is wire_matrix"
+   ]
+  },
+  {
+   "route": "R067",
+   "source_port": "S27.O01",
+   "target_port": "S32.I02",
+   "source": "horus.port_contract.expected_ports",
+   "target": "megistus.wire_gate.expected_ports",
+   "guard": "ports_frozen",
+   "scope": "root",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of megistus.wire_gate names a result of horus.port_contract, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R068",
+   "source_port": "S28.O01",
+   "target_port": "S32.I03",
+   "source": "megistus.root_integration_testgen.integration_tests",
+   "target": "megistus.wire_gate.integration_tests",
+   "guard": "integration_tests_frozen",
+   "scope": "root",
+   "source_record": "AST node with op=megistus.root_integration_testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of megistus.wire_gate names a result of megistus.root_integration_testgen, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R069",
+   "source_port": "S32.O01",
+   "target_port": "S21.I06",
+   "source": "megistus.wire_gate.qualified_wiring",
+   "target": "horus.root_join.qualified_wiring",
+   "guard": "all_required_wiring_qualified",
+   "scope": "root",
+   "source_record": "AST node with op=megistus.wire_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.root_join names a result of megistus.wire_gate, directly or through earlier steps",
+    "2 routes share one step result; the host cannot say which part is qualified_wiring"
+   ]
+  },
+  {
+   "route": "R070",
+   "source_port": "S32.O02",
+   "target_port": "S21.I07",
+   "source": "megistus.wire_gate.qualified_wire_matrix",
+   "target": "horus.root_join.qualified_wire_matrix",
+   "guard": "all_required_wiring_qualified",
+   "scope": "root",
+   "source_record": "AST node with op=megistus.wire_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.root_join names a result of megistus.wire_gate, directly or through earlier steps",
+    "2 routes share one step result; the host cannot say which part is qualified_wire_matrix"
+   ]
+  },
+  {
+   "route": "R071",
+   "source_port": "S32.O02",
+   "target_port": "S23.I04",
+   "source": "megistus.wire_gate.qualified_wire_matrix",
+   "target": "horus.deliver.qualified_wire_matrix",
+   "guard": "qualified_root",
+   "scope": "run",
+   "source_record": "AST node with op=megistus.wire_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of horus.deliver names a result of megistus.wire_gate, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R072",
+   "source_port": "S27.O02",
+   "target_port": "S25.I02",
+   "source": "horus.port_contract.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R073",
+   "source_port": "S28.O02",
+   "target_port": "S25.I02",
+   "source": "megistus.root_integration_testgen.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=megistus.root_integration_testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R074",
+   "source_port": "S29.O03",
+   "target_port": "S25.I02",
+   "source": "horus.swarm_dispatch.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.swarm_dispatch and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R075",
+   "source_port": "S30.O02",
+   "target_port": "S25.I02",
+   "source": "horus.swarm_collect.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.swarm_collect and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R076",
+   "source_port": "S31.O03",
+   "target_port": "S25.I02",
+   "source": "horus.wire.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=horus.wire and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R077",
+   "source_port": "S32.O03",
+   "target_port": "S25.I02",
+   "source": "megistus.wire_gate.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=megistus.wire_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  },
+  {
+   "route": "R078",
+   "source_port": "S27.O03",
+   "target_port": "S15.I02",
+   "source": "horus.port_contract.rivals",
+   "target": "janus.compare.rivals",
+   "guard": "material_rivals",
+   "scope": "affected_occurrence",
+   "source_record": "AST node with op=horus.port_contract and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: never produced as a value; Janus is reached only by a Lovelace review decision"
+   ]
+  },
+  {
+   "route": "R079",
+   "source_port": "S30.O03",
+   "target_port": "S15.I02",
+   "source": "horus.swarm_collect.rivals",
+   "target": "janus.compare.rivals",
+   "guard": "material_rivals",
+   "scope": "affected_occurrence",
+   "source_record": "AST node with op=horus.swarm_collect and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: never produced as a value; Janus is reached only by a Lovelace review decision"
+   ]
+  },
+  {
+   "route": "R080",
+   "source_port": "S31.O04",
+   "target_port": "S15.I02",
+   "source": "horus.wire.rivals",
+   "target": "janus.compare.rivals",
+   "guard": "material_rivals",
+   "scope": "affected_occurrence",
+   "source_record": "AST node with op=horus.wire and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: never produced as a value; Janus is reached only by a Lovelace review decision"
+   ]
+  },
+  {
+   "route": "R083",
+   "source_port": "S05.O03",
+   "target_port": "S33.I01",
+   "source": "megistus.testgen.convergence_frame",
+   "target": "horus.intervene.convergence_frame",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision"
+   ]
+  },
+  {
+   "route": "R086",
+   "source_port": "S06.O03",
+   "target_port": "S33.I01",
+   "source": "megistus.test_gate.convergence_frame",
+   "target": "horus.intervene.convergence_frame",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision"
+   ]
+  },
+  {
+   "route": "R089",
+   "source_port": "S07.O03",
+   "target_port": "S33.I01",
+   "source": "megistus.plan.convergence_frame",
+   "target": "horus.intervene.convergence_frame",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.plan and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision"
+   ]
+  },
+  {
+   "route": "R092",
+   "source_port": "S08.O03",
+   "target_port": "S33.I01",
+   "source": "megistus.code.convergence_frame",
+   "target": "horus.intervene.convergence_frame",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.code and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision"
+   ]
+  },
+  {
+   "route": "R095",
+   "source_port": "S28.O03",
+   "target_port": "S33.I01",
+   "source": "megistus.root_integration_testgen.convergence_frame",
+   "target": "horus.intervene.convergence_frame",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.root_integration_testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision"
+   ]
+  },
+  {
+   "route": "R098",
+   "source_port": "S32.O04",
+   "target_port": "S33.I01",
+   "source": "megistus.wire_gate.convergence_frame",
+   "target": "horus.intervene.convergence_frame",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.wire_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision"
+   ]
+  },
+  {
+   "route": "R099",
+   "source_port": "S14.O01",
+   "target_port": "S33.I02",
+   "source": "ada.checkpoint.continuation_decision",
+   "target": "horus.intervene.continuation_decision",
+   "guard": "recovery_selected",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=ada.checkpoint and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it",
+    "Lovelace steps write no AST node, so there is no source revision to bind"
+   ]
+  },
+  {
+   "route": "R100",
+   "source_port": "S33.O02",
+   "target_port": "S19.I02",
+   "source": "horus.intervene.blocker",
+   "target": "horus.defer.blocker",
+   "guard": "recovery_blocked",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=horus.intervene and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  },
+  {
+   "route": "R101",
+   "source_port": "S33.O03",
+   "target_port": "S18.I01",
+   "source": "horus.intervene.changed_premise",
+   "target": "horus.reopen.changed_premise",
+   "guard": "recovery_changed",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=horus.intervene and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  },
+  {
+   "route": "R102",
+   "source_port": "S29.O01",
+   "target_port": "S04.I01",
+   "source": "horus.swarm_dispatch.epoch_dispatch",
+   "target": "hecate.enumerate.epoch",
+   "guard": "actual_slot_dispatched",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=horus.swarm_dispatch and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_in_frame: no captured frame of hecate.enumerate names a result of horus.swarm_dispatch, directly or through earlier steps"
+   ]
+  },
+  {
+   "route": "R103",
+   "source_port": "S04.O01",
+   "target_port": "S05.I03",
+   "source": "hecate.enumerate.case_list",
+   "target": "megistus.testgen.case_list",
+   "guard": "candidate_returned",
+   "scope": "same_epoch",
+   "source_record": "AST node with op=hecate.enumerate and its out[0] revision (SESSION/ast)",
+   "frame_field": "inputs",
+   "ready_to_pipe": true,
+   "hold_if": []
+  },
+  {
+   "route": "R104",
+   "source_port": "S04.O02",
+   "target_port": "S25.I02",
+   "source": "hecate.enumerate.defect",
+   "target": "horus.settle.defects",
+   "guard": "defect_returned",
+   "scope": "affected_cut",
+   "source_record": "AST node with op=hecate.enumerate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: no reply field of this name is asked for or read; faults reach horus.settle as gate_failures and residuals"
+   ]
+  }
+ ]
+}

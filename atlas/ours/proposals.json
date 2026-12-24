@@ -1,0 +1,369 @@
+{
+ "status": "PROPOSALS ONLY; nothing decided or built",
+ "dynamic": [
+  {
+   "id": "DY01",
+   "source": "horus.reopen.resume_frame",
+   "proposal": "Resolve from the AST: the first rerun node after horus.reopen; hold until a reopen frame names a stable rail ID."
+  },
+  {
+   "id": "DY02",
+   "source": "horus.resume.resume_frame",
+   "proposal": "Resolve from the continuation saved by horus.defer (address + attempt); hold if absent. No capture has one."
+  },
+  {
+   "id": "DY03",
+   "source": "any applicable invocation.terminal_node_receipt",
+   "proposal": "Do not add a port. Derive one receipt per terminal disposition from AST nodes plus deferred[], typed TerminalReceipt at the target only (see untyped_receipt)."
+  },
+  {
+   "id": "DY04",
+   "source": "horus.defer.saved_continuation",
+   "proposal": "Keep as a fixed pair S19.O01 -> S20.I01, released only on a matched changed prerequisite."
+  },
+  {
+   "id": "DY05",
+   "source": "horus.reproduce.descendant_artifact",
+   "proposal": "Leave unbound until reproduction is commissioned; no code path has produced a descendant."
+  },
+  {
+   "id": "DY06",
+   "source": "horus.intervene.recovery_effect",
+   "proposal": "Return to the saved Megistus caller from the frame; hold while nothing emits a convergence frame."
+  }
+ ],
+ "unconsumed": [
+  {
+   "port": "S16.O02",
+   "name": "reaper.inquire.unresolved",
+   "proposal": "Wire to the owner: it is what set-aside and open rulings already mean (state[\"mail\"] to \"owner\")."
+  },
+  {
+   "port": "S23.O02",
+   "name": "horus.deliver.report",
+   "proposal": "Terminal: delivery report goes to the person."
+  },
+  {
+   "port": "S23.O03",
+   "name": "horus.deliver.continuation",
+   "proposal": "Terminal: continuation is the resumable session folder."
+  },
+  {
+   "port": "S24.O02",
+   "name": "horus.reproduce.lineage_report",
+   "proposal": "Terminal: lineage report goes to the person."
+  },
+  {
+   "port": "S26.O01",
+   "name": "horus.partial.artifact",
+   "proposal": "Terminal: partial artifact goes to the person."
+  },
+  {
+   "port": "S26.O02",
+   "name": "horus.partial.report",
+   "proposal": "Terminal: residual report goes to the person."
+  },
+  {
+   "port": "S26.O03",
+   "name": "horus.partial.continuation",
+   "proposal": "Terminal: continuation is the resumable session folder."
+  }
+ ],
+ "context_only": [
+  {
+   "port": "S01.I01",
+   "name": "chiron.install.package",
+   "today": "filled",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S02.I02",
+   "name": "horus.admit.user.go",
+   "today": "declared_never_filled",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S02.I03",
+   "name": "horus.admit.uberspec",
+   "today": "partial",
+   "field": "slice",
+   "proposal": "bind to frame field \"slice\""
+  },
+  {
+   "port": "S04.I02",
+   "name": "hecate.enumerate.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S05.I01",
+   "name": "megistus.testgen.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S05.I02",
+   "name": "megistus.testgen.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S06.I01",
+   "name": "megistus.test_gate.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S06.I02",
+   "name": "megistus.test_gate.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S07.I01",
+   "name": "megistus.plan.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S07.I02",
+   "name": "megistus.plan.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S08.I01",
+   "name": "megistus.code.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S08.I02",
+   "name": "megistus.code.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S09.I01",
+   "name": "horus.epoch_join.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S09.I02",
+   "name": "horus.epoch_join.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S10.I01",
+   "name": "horus.epoch_qualify.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S10.I02",
+   "name": "horus.epoch_qualify.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S11.I01",
+   "name": "canary.expected.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S11.I02",
+   "name": "canary.expected.frame",
+   "today": "filled",
+   "field": "address",
+   "proposal": "bind to frame field \"address\""
+  },
+  {
+   "port": "S12.I02",
+   "name": "canary.actual.actual_read",
+   "today": "partial",
+   "field": "fault",
+   "proposal": "bind to frame field \"fault\""
+  },
+  {
+   "port": "S15.I01",
+   "name": "janus.compare.authority",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S15.I03",
+   "name": "janus.compare.current_evidence",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S16.I01",
+   "name": "reaper.inquire.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S17.I01",
+   "name": "horus.flash.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S17.I03",
+   "name": "horus.flash.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S17.I04",
+   "name": "horus.flash.repair_grant",
+   "today": "filled",
+   "field": "finding",
+   "proposal": "bind to frame field \"finding\""
+  },
+  {
+   "port": "S18.I02",
+   "name": "horus.reopen.epoch",
+   "today": "filled",
+   "field": "scope",
+   "proposal": "bind to frame field \"scope\""
+  },
+  {
+   "port": "S18.I03",
+   "name": "horus.reopen.current_evidence",
+   "today": "partial",
+   "field": "admitted_inputs",
+   "proposal": "bind to frame field \"admitted_inputs\""
+  },
+  {
+   "port": "S19.I01",
+   "name": "horus.defer.frame",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S19.I03",
+   "name": "horus.defer.current_evidence",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S20.I02",
+   "name": "horus.resume.changed_prerequisite_or_reconciled_effect",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S21.I01",
+   "name": "horus.root_join.root",
+   "today": "partial",
+   "field": "entry",
+   "proposal": "bind to frame field \"entry\""
+  },
+  {
+   "port": "S21.I02",
+   "name": "horus.root_join.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S23.I01",
+   "name": "horus.deliver.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S23.I03",
+   "name": "horus.deliver.current_evidence",
+   "today": "partial",
+   "field": "admitted_inputs",
+   "proposal": "bind to frame field \"admitted_inputs\""
+  },
+  {
+   "port": "S24.I02",
+   "name": "horus.reproduce.authority",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S24.I03",
+   "name": "horus.reproduce.reproduction_commission",
+   "today": "unknown",
+   "field": null,
+   "proposal": "host-owned; leave as a named slot until a real source exists"
+  },
+  {
+   "port": "S25.I03",
+   "name": "horus.settle.current_evidence",
+   "today": "partial",
+   "field": "suites",
+   "proposal": "bind to frame field \"suites\""
+  },
+  {
+   "port": "S30.I04",
+   "name": "horus.swarm_collect.current_evidence",
+   "today": "partial",
+   "field": "admitted_inputs",
+   "proposal": "bind to frame field \"admitted_inputs\""
+  },
+  {
+   "port": "S31.I01",
+   "name": "horus.wire.root",
+   "today": "partial",
+   "field": "entry",
+   "proposal": "bind to frame field \"entry\""
+  },
+  {
+   "port": "S31.I02",
+   "name": "horus.wire.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S32.I01",
+   "name": "megistus.wire_gate.authority",
+   "today": "filled",
+   "field": "revision",
+   "proposal": "bind to frame field \"revision\""
+  },
+  {
+   "port": "S32.I06",
+   "name": "megistus.wire_gate.current_evidence",
+   "today": "partial",
+   "field": "admitted_inputs",
+   "proposal": "bind to frame field \"admitted_inputs\""
+  }
+ ],
+ "untyped_receipt": "Give terminal_node_receipt the type TerminalReceipt in the producer too, so DY03 is identity and A02 stays unused. It is a rail change, so it needs a new manifest revision."
+}

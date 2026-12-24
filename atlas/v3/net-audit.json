@@ -1,0 +1,353 @@
+{
+  "schema": "atlas.net-audit/v1",
+  "rail_schema": "chiron-agent-rail/v1",
+  "scope": "Static contracts only. Feedback groups use fixed routes. Runtime guard outcomes and deliveries are unverified.",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "Dynamic rule 3 emits virtual terminal_node_receipt without an explicit port type"
+  ],
+  "counts": {
+    "nodes": 33,
+    "routes": 104,
+    "typed_ports": 66,
+    "inputs": 110,
+    "outputs": 75,
+    "adapted_routes": 14,
+    "dynamic_rules": 6,
+    "feedback_groups": 2
+  },
+  "adapted_routes": [
+    {
+      "route": 44,
+      "source_type": "JanusRuling",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 45,
+      "source_type": "JanusRuling",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 81,
+      "source_type": "ConvergenceFrame",
+      "target_type": "ExecutionFrame"
+    },
+    {
+      "route": 82,
+      "source_type": "ConvergenceFrame",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 84,
+      "source_type": "ConvergenceFrame",
+      "target_type": "ExecutionFrame"
+    },
+    {
+      "route": 85,
+      "source_type": "ConvergenceFrame",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 87,
+      "source_type": "ConvergenceFrame",
+      "target_type": "ExecutionFrame"
+    },
+    {
+      "route": 88,
+      "source_type": "ConvergenceFrame",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 90,
+      "source_type": "ConvergenceFrame",
+      "target_type": "ExecutionFrame"
+    },
+    {
+      "route": 91,
+      "source_type": "ConvergenceFrame",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 93,
+      "source_type": "ConvergenceFrame",
+      "target_type": "ExecutionFrame"
+    },
+    {
+      "route": 94,
+      "source_type": "ConvergenceFrame",
+      "target_type": "Evidence"
+    },
+    {
+      "route": 96,
+      "source_type": "ConvergenceFrame",
+      "target_type": "ExecutionFrame"
+    },
+    {
+      "route": 97,
+      "source_type": "ConvergenceFrame",
+      "target_type": "Evidence"
+    }
+  ],
+  "feedback_groups": [
+    [
+      "canary.settle",
+      "horus.flash",
+      "horus.settle",
+      "janus.compare",
+      "reaper.inquire"
+    ],
+    [
+      "horus.epoch_join",
+      "horus.epoch_qualify"
+    ]
+  ],
+  "dynamic_rules": [
+    {
+      "rule": 1,
+      "source": "horus.reopen",
+      "output": "resume_frame",
+      "target": "The earliest invalidated rail node explicitly recorded by stable ID in the frame",
+      "needs_runtime_target": true
+    },
+    {
+      "rule": 2,
+      "source": "horus.resume",
+      "output": "resume_frame",
+      "target": "The exact saved rail node ID and attempt occurrence in the continuation",
+      "needs_runtime_target": true
+    },
+    {
+      "rule": 3,
+      "source": "any applicable invocation",
+      "output": "terminal_node_receipt",
+      "target": "horus.settle.terminal_node_receipts",
+      "needs_runtime_target": false
+    },
+    {
+      "rule": 4,
+      "source": "horus.defer",
+      "output": "saved_continuation",
+      "target": "horus.resume.saved_continuation",
+      "needs_runtime_target": false
+    },
+    {
+      "rule": 5,
+      "source": "horus.reproduce",
+      "output": "descendant_artifact",
+      "target": "horus.reproduce.artifact",
+      "needs_runtime_target": false
+    },
+    {
+      "rule": 6,
+      "source": "horus.intervene",
+      "output": "recovery_effect",
+      "target": "Saved Megistus node and caller in the original frame",
+      "needs_runtime_target": true
+    }
+  ],
+  "inputs_without_fixed_route_from_context": [
+    [
+      "chiron.install",
+      "package"
+    ],
+    [
+      "horus.admit",
+      "user.go"
+    ],
+    [
+      "horus.admit",
+      "uberspec"
+    ],
+    [
+      "hecate.enumerate",
+      "authority"
+    ],
+    [
+      "megistus.testgen",
+      "epoch"
+    ],
+    [
+      "megistus.testgen",
+      "authority"
+    ],
+    [
+      "megistus.test_gate",
+      "epoch"
+    ],
+    [
+      "megistus.test_gate",
+      "authority"
+    ],
+    [
+      "megistus.plan",
+      "epoch"
+    ],
+    [
+      "megistus.plan",
+      "authority"
+    ],
+    [
+      "megistus.code",
+      "epoch"
+    ],
+    [
+      "megistus.code",
+      "authority"
+    ],
+    [
+      "horus.epoch_join",
+      "epoch"
+    ],
+    [
+      "horus.epoch_join",
+      "authority"
+    ],
+    [
+      "horus.epoch_qualify",
+      "epoch"
+    ],
+    [
+      "horus.epoch_qualify",
+      "authority"
+    ],
+    [
+      "canary.expected",
+      "authority"
+    ],
+    [
+      "canary.expected",
+      "frame"
+    ],
+    [
+      "canary.actual",
+      "actual_read"
+    ],
+    [
+      "janus.compare",
+      "authority"
+    ],
+    [
+      "janus.compare",
+      "current_evidence"
+    ],
+    [
+      "reaper.inquire",
+      "authority"
+    ],
+    [
+      "horus.flash",
+      "authority"
+    ],
+    [
+      "horus.flash",
+      "epoch"
+    ],
+    [
+      "horus.flash",
+      "repair_grant"
+    ],
+    [
+      "horus.reopen",
+      "epoch"
+    ],
+    [
+      "horus.reopen",
+      "current_evidence"
+    ],
+    [
+      "horus.defer",
+      "frame"
+    ],
+    [
+      "horus.defer",
+      "current_evidence"
+    ],
+    [
+      "horus.resume",
+      "changed_prerequisite_or_reconciled_effect"
+    ],
+    [
+      "horus.root_join",
+      "root"
+    ],
+    [
+      "horus.root_join",
+      "authority"
+    ],
+    [
+      "horus.deliver",
+      "authority"
+    ],
+    [
+      "horus.deliver",
+      "current_evidence"
+    ],
+    [
+      "horus.reproduce",
+      "authority"
+    ],
+    [
+      "horus.reproduce",
+      "reproduction_commission"
+    ],
+    [
+      "horus.settle",
+      "terminal_node_receipts"
+    ],
+    [
+      "horus.settle",
+      "current_evidence"
+    ],
+    [
+      "horus.swarm_collect",
+      "current_evidence"
+    ],
+    [
+      "horus.wire",
+      "root"
+    ],
+    [
+      "horus.wire",
+      "authority"
+    ],
+    [
+      "megistus.wire_gate",
+      "authority"
+    ],
+    [
+      "megistus.wire_gate",
+      "current_evidence"
+    ]
+  ],
+  "outputs_without_declared_consumer": [
+    [
+      "reaper.inquire",
+      "unresolved"
+    ],
+    [
+      "horus.deliver",
+      "report"
+    ],
+    [
+      "horus.deliver",
+      "continuation"
+    ],
+    [
+      "horus.reproduce",
+      "lineage_report"
+    ],
+    [
+      "horus.partial",
+      "artifact"
+    ],
+    [
+      "horus.partial",
+      "report"
+    ],
+    [
+      "horus.partial",
+      "continuation"
+    ]
+  ]
+}

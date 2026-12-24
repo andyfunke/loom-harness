@@ -1,0 +1,145 @@
+[
+ {
+  "id": "model.claude-host",
+  "goes_in": "{id, actor, code, frame}; frame fields as in overlay.json",
+  "comes_back": "{id, reply:{ticket (same), evidence, consumed:true, output, value, current, revision, actor}, records:{name: body}}",
+  "format": "JSON lines, one object per line with an id: chiron scripts/dispatch.py",
+  "errors": "{id, limit:{retry_after, sent}} on provider limit; {id, busy:true} if not started; a reply missing ticket, evidence or consumed holds the lane",
+  "timeouts": "{id, activity:\"token\"|\"tool\"}; 30 s silence stalls; tool steps 600 s; silent mark 900 s",
+  "usage": "reply.usage {input, output} integers, else \"unknown\"",
+  "port": "Loom M02/M12; Via make/host.js",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "model.lmstudio",
+  "goes_in": "{system, messages, maxTokens, schema, thinking:\"on\"|\"off\"|unset}",
+  "comes_back": "{usage:{input,output,reasoning}|null, cut, endpointTps} + streamed text and thought",
+  "format": "LM Studio /api/v1/chat (thinking set, no schema) else OpenAI-compatible /v1; default http://127.0.0.1:1234",
+  "errors": "\"Could not reach <origin>...\"; \"<status>: <body>\"; \"stream ended early\"; refuses thinking off with a schema",
+  "timeouts": "caller supplies abort signal; Via limits.stallMs and perCallMs",
+  "usage": "result.stats input_tokens, total_output_tokens, reasoning_output_tokens",
+  "port": "Via make/adapter.js; Loom M02",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "model.ollama",
+  "goes_in": "same port request",
+  "comes_back": "same port reply",
+  "format": "/api/chat with think and format",
+  "errors": "as above; e.error from the stream",
+  "timeouts": "as above",
+  "usage": "prompt_eval_count, eval_count; reasoning not reported",
+  "port": "Via make/adapter.js; Loom M02",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "model.openai-compatible",
+  "goes_in": "same port request",
+  "comes_back": "same port reply",
+  "format": "OpenAI streaming",
+  "errors": "as above; cannot switch thinking",
+  "timeouts": "as above",
+  "usage": "endpoint usage, else not reported",
+  "port": "Via providers.js; Loom M02",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "model.cloud-providers",
+  "goes_in": "same port request plus a saved key held by the app",
+  "comes_back": "same port reply",
+  "format": "Anthropic, OpenAI, Gemini streaming",
+  "errors": "provider status and body; key never in records",
+  "timeouts": "as above",
+  "usage": "provider usage",
+  "port": "Via providers.js + keys.js; Loom M02 (D-14)",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "examiner",
+  "goes_in": "frame for examiner.independent: admitted_inputs, producers",
+  "comes_back": "reply.independent_witness = record {kind:\"witness\", ticket, revision, gate:null, verdict:\"PASS\", actor not in producers}",
+  "format": "JSON lines, one object per line with an id: chiron scripts/dispatch.py",
+  "errors": "missing or producer-authored witness is refused",
+  "timeouts": "as model.claude-host",
+  "usage": "as model",
+  "port": "Loom M08 (says \"examiner not run\")",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "tools-and-host",
+  "goes_in": "{id, tools_for: actor, code}",
+  "comes_back": "{id, tools:[names]}; only Bash/shell and Read/Write/Edit pass, shell only on shell operators",
+  "format": "JSON lines, one object per line with an id: chiron scripts/dispatch.py",
+  "errors": "no answer or an extra tool holds the step",
+  "timeouts": "tools answer within stall seconds",
+  "usage": "none",
+  "port": "Loom M12, M17",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "tools.suite-runner",
+  "goes_in": "horus.run_suite frame: suite, blank, blank_scope; born frame: born{tests,witness,scope,mode}, script{key,path}",
+  "comes_back": "cases[{id, result}], suite sha, actor; born: value naming the stored born report",
+  "format": "Legis run_suite.py, born.py, report.py",
+  "errors": "suite failed, nothing passed, or blank run still passes: held",
+  "timeouts": "binding deadline",
+  "usage": "none",
+  "port": "Loom M17; Via make/sandbox.js",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "sessions-and-files",
+  "goes_in": "manifest{commission, authority, execution, cards, crossings}, session folder, slices folder",
+  "comes_back": "CanaryBox.json, ast/, refs/, records/; writer replies files:[absolute paths]",
+  "format": "JSON files; references {address, sha256}",
+  "errors": "\"existing session: reconcile before restarting\"; changed reference; missing file",
+  "timeouts": "none",
+  "usage": "none",
+  "port": "Loom M04, M08",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "telemetry",
+  "goes_in": "one record per model call",
+  "comes_back": "nothing (append only)",
+  "format": "Via telemetry.js FIELDS; atlas.adapter-event/v1 for route events; chiron.atlas.snapshot/v1 from collect.py",
+  "errors": "a bad line is counted, never skipped silently",
+  "timeouts": "none",
+  "usage": "input, output, thinking, total tokens, ms, tokens/s",
+  "port": "Loom M05, M09",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "canary-box",
+  "goes_in": "canary_box folder on the ROOT run_suite frame (--canary-box)",
+  "comes_back": "box.json, study.jsonl, runs/",
+  "format": "Legis report.py and flow.py",
+  "errors": "a canary problem is data and never holds a run",
+  "timeouts": "none",
+  "usage": "counts: laid, fired, never fired, red, not run, changed tests",
+  "port": "Loom M09",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "mcp",
+  "goes_in": "unknown",
+  "comes_back": "unknown",
+  "format": "MCP",
+  "errors": "unknown",
+  "timeouts": "unknown",
+  "usage": "unknown",
+  "port": "Loom M11 (1.1); no MCP exists in Horus, Legis or Chiron today",
+  "adapter_instructions": ""
+ },
+ {
+  "id": "delivery",
+  "goes_in": "horus.deliver frame: admitted_inputs, findings",
+  "comes_back": "reply.recipient_effect = record {kind:\"effect\", ticket, revision, gate:null, verdict:\"PASS\", actor}",
+  "format": "JSON lines, one object per line with an id: chiron scripts/dispatch.py",
+  "errors": "open findings refuse delivery; missing effect refused",
+  "timeouts": "as model.claude-host",
+  "usage": "as model",
+  "port": "Loom M08 (save app to a folder)",
+  "adapter_instructions": ""
+ }
+]

@@ -1,0 +1,3875 @@
+{
+  "schema": "atlas.io/v1",
+  "revision": "bb295b5",
+  "ports": [
+    {
+      "id": "S01.I01",
+      "station": "chiron.install",
+      "direction": "input",
+      "name": "package",
+      "type": "UniversePackage",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S01.O01",
+      "station": "chiron.install",
+      "direction": "output",
+      "name": "universe",
+      "type": "UniverseBinding",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R001"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S02.I01",
+      "station": "horus.admit",
+      "direction": "input",
+      "name": "universe",
+      "type": "UniverseBinding",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R001"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S02.I02",
+      "station": "horus.admit",
+      "direction": "input",
+      "name": "user.go",
+      "type": "CommissionInstruction",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S02.I03",
+      "station": "horus.admit",
+      "direction": "input",
+      "name": "uberspec",
+      "type": "SourceBytes",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S02.O01",
+      "station": "horus.admit",
+      "direction": "output",
+      "name": "commission",
+      "type": "Commission",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R002",
+        "R047",
+        "R056"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S02.O02",
+      "station": "horus.admit",
+      "direction": "output",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R003",
+        "R048",
+        "R053"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S02.O03",
+      "station": "horus.admit",
+      "direction": "output",
+      "name": "root",
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R004",
+        "R049",
+        "R052"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S03.I01",
+      "station": "horus.epochs",
+      "direction": "input",
+      "name": "commission",
+      "type": "Commission",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R002"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S03.I02",
+      "station": "horus.epochs",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R003"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S03.I03",
+      "station": "horus.epochs",
+      "direction": "input",
+      "name": "root",
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R004"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S03.I04",
+      "station": "horus.epochs",
+      "direction": "input",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R050"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S03.O01",
+      "station": "horus.epochs",
+      "direction": "output",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R054"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S04.I01",
+      "station": "hecate.enumerate",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R102"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S04.I02",
+      "station": "hecate.enumerate",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S04.O01",
+      "station": "hecate.enumerate",
+      "direction": "output",
+      "name": "case_list",
+      "type": "CaseTree",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R103"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S04.O02",
+      "station": "hecate.enumerate",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R104"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S05.I01",
+      "station": "megistus.testgen",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S05.I02",
+      "station": "megistus.testgen",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S05.I03",
+      "station": "megistus.testgen",
+      "direction": "input",
+      "name": "case_list",
+      "type": "CaseTree",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R103"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S05.O01",
+      "station": "megistus.testgen",
+      "direction": "output",
+      "name": "test_candidate",
+      "type": "TestCandidate",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R005"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S05.O02",
+      "station": "megistus.testgen",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R027"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S05.O03",
+      "station": "megistus.testgen",
+      "direction": "output",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R081",
+        "R082",
+        "R083"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S06.I01",
+      "station": "megistus.test_gate",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S06.I02",
+      "station": "megistus.test_gate",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S06.I03",
+      "station": "megistus.test_gate",
+      "direction": "input",
+      "name": "test_candidate",
+      "type": "TestCandidate",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R005"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S06.O01",
+      "station": "megistus.test_gate",
+      "direction": "output",
+      "name": "frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R006",
+        "R007",
+        "R008",
+        "R009",
+        "R010",
+        "R063"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S06.O02",
+      "station": "megistus.test_gate",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R028"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S06.O03",
+      "station": "megistus.test_gate",
+      "direction": "output",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R084",
+        "R085",
+        "R086"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S07.I01",
+      "station": "megistus.plan",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S07.I02",
+      "station": "megistus.plan",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S07.I03",
+      "station": "megistus.plan",
+      "direction": "input",
+      "name": "frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R006"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S07.O01",
+      "station": "megistus.plan",
+      "direction": "output",
+      "name": "qualified_plan",
+      "type": "QualifiedPlan",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R011"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S07.O02",
+      "station": "megistus.plan",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R029"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S07.O03",
+      "station": "megistus.plan",
+      "direction": "output",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R087",
+        "R088",
+        "R089"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S08.I01",
+      "station": "megistus.code",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S08.I02",
+      "station": "megistus.code",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S08.I03",
+      "station": "megistus.code",
+      "direction": "input",
+      "name": "frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R007"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S08.I04",
+      "station": "megistus.code",
+      "direction": "input",
+      "name": "qualified_plan",
+      "type": "QualifiedPlan",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R011"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S08.O01",
+      "station": "megistus.code",
+      "direction": "output",
+      "name": "candidate_code",
+      "type": "ImplementationCandidate",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R012"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S08.O02",
+      "station": "megistus.code",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R030"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S08.O03",
+      "station": "megistus.code",
+      "direction": "output",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R090",
+        "R091",
+        "R092"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S09.I01",
+      "station": "horus.epoch_join",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S09.I02",
+      "station": "horus.epoch_join",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S09.I03",
+      "station": "horus.epoch_join",
+      "direction": "input",
+      "name": "frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R008"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S09.I04",
+      "station": "horus.epoch_join",
+      "direction": "input",
+      "name": "candidate_code",
+      "type": "ImplementationCandidate",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R012"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S09.I05",
+      "station": "horus.epoch_join",
+      "direction": "input",
+      "name": "child_qualified_if_applicable",
+      "type": "QualifiedEpoch",
+      "scope": "parent_epoch",
+      "cardinality": "collection_if_applicable",
+      "context": true,
+      "routes": [
+        "R013"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S09.O01",
+      "station": "horus.epoch_join",
+      "direction": "output",
+      "name": "epoch_candidate",
+      "type": "EpochArtifact",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R014"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S09.O02",
+      "station": "horus.epoch_join",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R031"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S09.O03",
+      "station": "horus.epoch_join",
+      "direction": "output",
+      "name": "rivals",
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R042"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S10.I01",
+      "station": "horus.epoch_qualify",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S10.I02",
+      "station": "horus.epoch_qualify",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S10.I03",
+      "station": "horus.epoch_qualify",
+      "direction": "input",
+      "name": "frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R009"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S10.I04",
+      "station": "horus.epoch_qualify",
+      "direction": "input",
+      "name": "epoch_candidate",
+      "type": "EpochArtifact",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R014"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S10.O01",
+      "station": "horus.epoch_qualify",
+      "direction": "output",
+      "name": "epoch_qualified",
+      "type": "QualifiedEpoch",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R013",
+        "R015",
+        "R046",
+        "R064"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S10.O02",
+      "station": "horus.epoch_qualify",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R032"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S10.O03",
+      "station": "horus.epoch_qualify",
+      "direction": "output",
+      "name": "epoch_delivery",
+      "type": "EpochDelivery",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R058"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S11.I01",
+      "station": "canary.expected",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S11.I02",
+      "station": "canary.expected",
+      "direction": "input",
+      "name": "frame",
+      "type": "ExecutionFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S11.O01",
+      "station": "canary.expected",
+      "direction": "output",
+      "name": "placement_roster",
+      "type": "ExpectedObservationRoster",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R016",
+        "R017"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S12.I01",
+      "station": "canary.actual",
+      "direction": "input",
+      "name": "placement_roster",
+      "type": "ExpectedObservationRoster",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R016"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S12.I02",
+      "station": "canary.actual",
+      "direction": "input",
+      "name": "actual_read",
+      "type": "ActualConsumption",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S12.O01",
+      "station": "canary.actual",
+      "direction": "output",
+      "name": "read_receipt",
+      "type": "CanaryReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R018"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S13.I01",
+      "station": "canary.settle",
+      "direction": "input",
+      "name": "placement_roster",
+      "type": "ExpectedObservationRoster",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R017"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S13.I02",
+      "station": "canary.settle",
+      "direction": "input",
+      "name": "settled_cut",
+      "type": "SettledPopulation",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R036"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S13.I03",
+      "station": "canary.settle",
+      "direction": "input",
+      "name": "read_receipts",
+      "type": "CanaryReceipt",
+      "scope": "cut",
+      "cardinality": "collection",
+      "context": true,
+      "routes": [
+        "R018"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S13.O01",
+      "station": "canary.settle",
+      "direction": "output",
+      "name": "matrix",
+      "type": "CanaryMatrix",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R019"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S14.I01",
+      "station": "ada.checkpoint",
+      "direction": "input",
+      "name": "frame",
+      "type": "ExecutionFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R081",
+        "R084",
+        "R087",
+        "R090",
+        "R093",
+        "R096"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S14.I02",
+      "station": "ada.checkpoint",
+      "direction": "input",
+      "name": "current_observations",
+      "type": "Evidence",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R044",
+        "R082",
+        "R085",
+        "R088",
+        "R091",
+        "R094",
+        "R097"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S14.O01",
+      "station": "ada.checkpoint",
+      "direction": "output",
+      "name": "continuation_decision",
+      "type": "ContinuationDecision",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R099"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S15.I01",
+      "station": "janus.compare",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S15.I02",
+      "station": "janus.compare",
+      "direction": "input",
+      "name": "rivals",
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R042",
+        "R043",
+        "R078",
+        "R079",
+        "R080"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S15.I03",
+      "station": "janus.compare",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S15.O01",
+      "station": "janus.compare",
+      "direction": "output",
+      "name": "rival_ruling",
+      "type": "JanusRuling",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R023",
+        "R044",
+        "R045"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S15.O02",
+      "station": "janus.compare",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R033"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S16.I01",
+      "station": "reaper.inquire",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S16.I02",
+      "station": "reaper.inquire",
+      "direction": "input",
+      "name": "matrix",
+      "type": "CanaryMatrix",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R019"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S16.I03",
+      "station": "reaper.inquire",
+      "direction": "input",
+      "name": "settled_cut",
+      "type": "SettledPopulation",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R037"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S16.I04",
+      "station": "reaper.inquire",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R038",
+        "R045"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S16.O01",
+      "station": "reaper.inquire",
+      "direction": "output",
+      "name": "finding",
+      "type": "CausalFinding",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R020"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S16.O02",
+      "station": "reaper.inquire",
+      "direction": "output",
+      "name": "unresolved",
+      "type": "OpenResidual",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S16.O03",
+      "station": "reaper.inquire",
+      "direction": "output",
+      "name": "rivals",
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R043"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S17.I01",
+      "station": "horus.flash",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S17.I02",
+      "station": "horus.flash",
+      "direction": "input",
+      "name": "finding",
+      "type": "CausalFinding",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R020"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S17.I03",
+      "station": "horus.flash",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S17.I04",
+      "station": "horus.flash",
+      "direction": "input",
+      "name": "repair_grant",
+      "type": "RepairAuthorization",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S17.O01",
+      "station": "horus.flash",
+      "direction": "output",
+      "name": "changed_premise",
+      "type": "QualifiedCorrection",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R021"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S17.O02",
+      "station": "horus.flash",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R034"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S18.I01",
+      "station": "horus.reopen",
+      "direction": "input",
+      "name": "changed_premise",
+      "type": "QualifiedCorrection",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R021",
+        "R101"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S18.I02",
+      "station": "horus.reopen",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S18.I03",
+      "station": "horus.reopen",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S18.O01",
+      "station": "horus.reopen",
+      "direction": "output",
+      "name": "resume_frame",
+      "type": "ContinuationFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": [
+        "DY01"
+      ]
+    },
+    {
+      "id": "S19.I01",
+      "station": "horus.defer",
+      "direction": "input",
+      "name": "frame",
+      "type": "ExecutionFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S19.I02",
+      "station": "horus.defer",
+      "direction": "input",
+      "name": "blocker",
+      "type": "BlockedObligation",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R100"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S19.I03",
+      "station": "horus.defer",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S19.O01",
+      "station": "horus.defer",
+      "direction": "output",
+      "name": "saved_continuation",
+      "type": "SavedContinuation",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R022",
+        "R041"
+      ],
+      "dynamic": [
+        "DY04"
+      ]
+    },
+    {
+      "id": "S20.I01",
+      "station": "horus.resume",
+      "direction": "input",
+      "name": "saved_continuation",
+      "type": "SavedContinuation",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R022"
+      ],
+      "dynamic": [
+        "DY04"
+      ]
+    },
+    {
+      "id": "S20.I02",
+      "station": "horus.resume",
+      "direction": "input",
+      "name": "changed_prerequisite_or_reconciled_effect",
+      "type": "ReopeningEvidence",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S20.O01",
+      "station": "horus.resume",
+      "direction": "output",
+      "name": "resume_frame",
+      "type": "ContinuationFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": [
+        "DY02"
+      ]
+    },
+    {
+      "id": "S21.I01",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "root",
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S21.I02",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S21.I03",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "root_frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R010"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S21.I04",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "all_required_epoch_qualified",
+      "type": "QualifiedEpoch",
+      "scope": "root",
+      "cardinality": "complete_required_collection",
+      "context": true,
+      "routes": [
+        "R015"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S21.I05",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "root_integration_if_applicable",
+      "type": "QualifiedEpoch",
+      "scope": "root",
+      "cardinality": "if_applicable",
+      "context": true,
+      "routes": [
+        "R046"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S21.I06",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "qualified_wiring",
+      "type": "QualifiedWiring",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R069"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S21.I07",
+      "station": "horus.root_join",
+      "direction": "input",
+      "name": "qualified_wire_matrix",
+      "type": "QualifiedWireMatrix",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R070"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S21.O01",
+      "station": "horus.root_join",
+      "direction": "output",
+      "name": "root_qualified",
+      "type": "QualifiedRoot",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R024"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S21.O02",
+      "station": "horus.root_join",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R035"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S22.I01",
+      "station": "horus.reduce",
+      "direction": "input",
+      "name": "root_qualified",
+      "type": "QualifiedRoot",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R024"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S22.I02",
+      "station": "horus.reduce",
+      "direction": "input",
+      "name": "rival_rulings_if_applicable",
+      "type": "JanusRuling",
+      "scope": "run",
+      "cardinality": "collection_if_applicable",
+      "context": true,
+      "routes": [
+        "R023"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S22.O01",
+      "station": "horus.reduce",
+      "direction": "output",
+      "name": "release_snapshot",
+      "type": "ReleasedSnapshot",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R025"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S23.I01",
+      "station": "horus.deliver",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S23.I02",
+      "station": "horus.deliver",
+      "direction": "input",
+      "name": "release_snapshot",
+      "type": "ReleasedSnapshot",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R025"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S23.I03",
+      "station": "horus.deliver",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S23.I04",
+      "station": "horus.deliver",
+      "direction": "input",
+      "name": "qualified_wire_matrix",
+      "type": "QualifiedWireMatrix",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R071"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S23.O01",
+      "station": "horus.deliver",
+      "direction": "output",
+      "name": "artifact",
+      "type": "ArtifactDelivery",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R026"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S23.O02",
+      "station": "horus.deliver",
+      "direction": "output",
+      "name": "report",
+      "type": "RunReport",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S23.O03",
+      "station": "horus.deliver",
+      "direction": "output",
+      "name": "continuation",
+      "type": "ReturnAddress",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S24.I01",
+      "station": "horus.reproduce",
+      "direction": "input",
+      "name": "artifact",
+      "type": "ArtifactDelivery",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R026"
+      ],
+      "dynamic": [
+        "DY05"
+      ]
+    },
+    {
+      "id": "S24.I02",
+      "station": "horus.reproduce",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S24.I03",
+      "station": "horus.reproduce",
+      "direction": "input",
+      "name": "reproduction_commission",
+      "type": "NativeReproductionMandate",
+      "scope": "lineage",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S24.O01",
+      "station": "horus.reproduce",
+      "direction": "output",
+      "name": "descendant_artifact",
+      "type": "ArtifactDelivery",
+      "scope": "lineage",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": [
+        "DY05"
+      ]
+    },
+    {
+      "id": "S24.O02",
+      "station": "horus.reproduce",
+      "direction": "output",
+      "name": "lineage_report",
+      "type": "NativeLineageReport",
+      "scope": "lineage",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S25.I01",
+      "station": "horus.settle",
+      "direction": "input",
+      "name": "terminal_node_receipts",
+      "type": "TerminalReceipt",
+      "scope": "cut",
+      "cardinality": "collection",
+      "context": true,
+      "routes": [],
+      "dynamic": [
+        "DY03"
+      ]
+    },
+    {
+      "id": "S25.I02",
+      "station": "horus.settle",
+      "direction": "input",
+      "name": "defects",
+      "type": "DefectReceipt",
+      "scope": "cut",
+      "cardinality": "collection",
+      "context": false,
+      "routes": [
+        "R027",
+        "R028",
+        "R029",
+        "R030",
+        "R031",
+        "R032",
+        "R033",
+        "R034",
+        "R035",
+        "R072",
+        "R073",
+        "R074",
+        "R075",
+        "R076",
+        "R077",
+        "R104"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S25.I03",
+      "station": "horus.settle",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S25.O01",
+      "station": "horus.settle",
+      "direction": "output",
+      "name": "settled_cut",
+      "type": "SettledPopulation",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R036",
+        "R037",
+        "R039"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S25.O02",
+      "station": "horus.settle",
+      "direction": "output",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R038",
+        "R040"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S26.I01",
+      "station": "horus.partial",
+      "direction": "input",
+      "name": "settled_cut",
+      "type": "SettledPopulation",
+      "scope": "cut",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R039"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S26.I02",
+      "station": "horus.partial",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R040"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S26.I03",
+      "station": "horus.partial",
+      "direction": "input",
+      "name": "saved_continuations_if_applicable",
+      "type": "SavedContinuation",
+      "scope": "run",
+      "cardinality": "collection_if_applicable",
+      "context": true,
+      "routes": [
+        "R041"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S26.O01",
+      "station": "horus.partial",
+      "direction": "output",
+      "name": "artifact",
+      "type": "ArtifactDelivery",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S26.O02",
+      "station": "horus.partial",
+      "direction": "output",
+      "name": "report",
+      "type": "RunReport",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S26.O03",
+      "station": "horus.partial",
+      "direction": "output",
+      "name": "continuation",
+      "type": "ReturnAddress",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S27.I01",
+      "station": "horus.port_contract",
+      "direction": "input",
+      "name": "commission",
+      "type": "Commission",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R047"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S27.I02",
+      "station": "horus.port_contract",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R048"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S27.I03",
+      "station": "horus.port_contract",
+      "direction": "input",
+      "name": "root",
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R049"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S27.O01",
+      "station": "horus.port_contract",
+      "direction": "output",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R050",
+        "R051",
+        "R055",
+        "R059",
+        "R061",
+        "R067"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S27.O02",
+      "station": "horus.port_contract",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R072"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S27.O03",
+      "station": "horus.port_contract",
+      "direction": "output",
+      "name": "rivals",
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R078"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S28.I01",
+      "station": "megistus.root_integration_testgen",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R053"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S28.I02",
+      "station": "megistus.root_integration_testgen",
+      "direction": "input",
+      "name": "root",
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R052"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S28.I03",
+      "station": "megistus.root_integration_testgen",
+      "direction": "input",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R051"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S28.O01",
+      "station": "megistus.root_integration_testgen",
+      "direction": "output",
+      "name": "integration_tests",
+      "type": "QualifiedIntegrationTests",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R062",
+        "R068"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S28.O02",
+      "station": "megistus.root_integration_testgen",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R073"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S28.O03",
+      "station": "megistus.root_integration_testgen",
+      "direction": "output",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R093",
+        "R094",
+        "R095"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S29.I01",
+      "station": "horus.swarm_dispatch",
+      "direction": "input",
+      "name": "epoch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R054"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S29.I02",
+      "station": "horus.swarm_dispatch",
+      "direction": "input",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R055"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S29.I03",
+      "station": "horus.swarm_dispatch",
+      "direction": "input",
+      "name": "commission",
+      "type": "Commission",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R056"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S29.O01",
+      "station": "horus.swarm_dispatch",
+      "direction": "output",
+      "name": "epoch_dispatch",
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R102"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S29.O02",
+      "station": "horus.swarm_dispatch",
+      "direction": "output",
+      "name": "swarm_roster",
+      "type": "SwarmRoster",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R057"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S29.O03",
+      "station": "horus.swarm_dispatch",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R074"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S30.I01",
+      "station": "horus.swarm_collect",
+      "direction": "input",
+      "name": "epoch_deliveries",
+      "type": "EpochDelivery",
+      "scope": "root",
+      "cardinality": "complete_required_collection",
+      "context": true,
+      "routes": [
+        "R058"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S30.I02",
+      "station": "horus.swarm_collect",
+      "direction": "input",
+      "name": "swarm_rosters",
+      "type": "SwarmRoster",
+      "scope": "run",
+      "cardinality": "collection",
+      "context": true,
+      "routes": [
+        "R057"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S30.I03",
+      "station": "horus.swarm_collect",
+      "direction": "input",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R059"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S30.I04",
+      "station": "horus.swarm_collect",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S30.O01",
+      "station": "horus.swarm_collect",
+      "direction": "output",
+      "name": "swarm_deliveries",
+      "type": "QualifiedSwarmDeliverySet",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R060"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S30.O02",
+      "station": "horus.swarm_collect",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R075"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S30.O03",
+      "station": "horus.swarm_collect",
+      "direction": "output",
+      "name": "rivals",
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R079"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I01",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "root",
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I02",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I03",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R061"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I04",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "integration_tests",
+      "type": "QualifiedIntegrationTests",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R062"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I05",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "swarm_deliveries",
+      "type": "QualifiedSwarmDeliverySet",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R060"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I06",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "root_frozen_tests",
+      "type": "QualifiedTests",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R063"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.I07",
+      "station": "horus.wire",
+      "direction": "input",
+      "name": "root_integration_if_applicable",
+      "type": "QualifiedEpoch",
+      "scope": "root",
+      "cardinality": "if_applicable",
+      "context": true,
+      "routes": [
+        "R064"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.O01",
+      "station": "horus.wire",
+      "direction": "output",
+      "name": "wired_candidate",
+      "type": "WiredRootCandidate",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R065"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.O02",
+      "station": "horus.wire",
+      "direction": "output",
+      "name": "wire_matrix",
+      "type": "WireMatrix",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R066"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.O03",
+      "station": "horus.wire",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R076"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S31.O04",
+      "station": "horus.wire",
+      "direction": "output",
+      "name": "rivals",
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R080"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.I01",
+      "station": "megistus.wire_gate",
+      "direction": "input",
+      "name": "authority",
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S32.I02",
+      "station": "megistus.wire_gate",
+      "direction": "input",
+      "name": "expected_ports",
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one",
+      "context": true,
+      "routes": [
+        "R067"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.I03",
+      "station": "megistus.wire_gate",
+      "direction": "input",
+      "name": "integration_tests",
+      "type": "QualifiedIntegrationTests",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R068"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.I04",
+      "station": "megistus.wire_gate",
+      "direction": "input",
+      "name": "wired_candidate",
+      "type": "WiredRootCandidate",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R065"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.I05",
+      "station": "megistus.wire_gate",
+      "direction": "input",
+      "name": "wire_matrix",
+      "type": "WireMatrix",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R066"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.I06",
+      "station": "megistus.wire_gate",
+      "direction": "input",
+      "name": "current_evidence",
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one",
+      "context": true,
+      "routes": [],
+      "dynamic": []
+    },
+    {
+      "id": "S32.O01",
+      "station": "megistus.wire_gate",
+      "direction": "output",
+      "name": "qualified_wiring",
+      "type": "QualifiedWiring",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R069"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.O02",
+      "station": "megistus.wire_gate",
+      "direction": "output",
+      "name": "qualified_wire_matrix",
+      "type": "QualifiedWireMatrix",
+      "scope": "root",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R070",
+        "R071"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.O03",
+      "station": "megistus.wire_gate",
+      "direction": "output",
+      "name": "defect",
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R077"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S32.O04",
+      "station": "megistus.wire_gate",
+      "direction": "output",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R096",
+        "R097",
+        "R098"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S33.I01",
+      "station": "horus.intervene",
+      "direction": "input",
+      "name": "convergence_frame",
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R083",
+        "R086",
+        "R089",
+        "R092",
+        "R095",
+        "R098"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S33.I02",
+      "station": "horus.intervene",
+      "direction": "input",
+      "name": "continuation_decision",
+      "type": "ContinuationDecision",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R099"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S33.O01",
+      "station": "horus.intervene",
+      "direction": "output",
+      "name": "recovery_effect",
+      "type": "RecoveryEffect",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [],
+      "dynamic": [
+        "DY06"
+      ]
+    },
+    {
+      "id": "S33.O02",
+      "station": "horus.intervene",
+      "direction": "output",
+      "name": "blocker",
+      "type": "BlockedObligation",
+      "scope": "occurrence",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R100"
+      ],
+      "dynamic": []
+    },
+    {
+      "id": "S33.O03",
+      "station": "horus.intervene",
+      "direction": "output",
+      "name": "changed_premise",
+      "type": "QualifiedCorrection",
+      "scope": "epoch",
+      "cardinality": "one",
+      "context": false,
+      "routes": [
+        "R101"
+      ],
+      "dynamic": []
+    }
+  ],
+  "links": [
+    {
+      "id": "R001",
+      "source": "S01.O01",
+      "target": "S02.I01",
+      "draft": false,
+      "from": "chiron.install",
+      "emit": "universe",
+      "to": "horus.admit",
+      "consume": "universe",
+      "guard": "go_authorized",
+      "scope": "run"
+    },
+    {
+      "id": "R002",
+      "source": "S02.O01",
+      "target": "S03.I01",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "commission",
+      "to": "horus.epochs",
+      "consume": "commission",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R003",
+      "source": "S02.O02",
+      "target": "S03.I02",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "authority",
+      "to": "horus.epochs",
+      "consume": "authority",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R004",
+      "source": "S02.O03",
+      "target": "S03.I03",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "root",
+      "to": "horus.epochs",
+      "consume": "root",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R005",
+      "source": "S05.O01",
+      "target": "S06.I03",
+      "draft": false,
+      "from": "megistus.testgen",
+      "emit": "test_candidate",
+      "to": "megistus.test_gate",
+      "consume": "test_candidate",
+      "guard": "candidate_returned",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R006",
+      "source": "S06.O01",
+      "target": "S07.I03",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "megistus.plan",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R007",
+      "source": "S06.O01",
+      "target": "S08.I03",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "megistus.code",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R008",
+      "source": "S06.O01",
+      "target": "S09.I03",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.epoch_join",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R009",
+      "source": "S06.O01",
+      "target": "S10.I03",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.epoch_qualify",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R010",
+      "source": "S06.O01",
+      "target": "S21.I03",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.root_join",
+      "consume": "root_frozen_tests",
+      "guard": "root_testgen",
+      "scope": "parent_root"
+    },
+    {
+      "id": "R011",
+      "source": "S07.O01",
+      "target": "S08.I04",
+      "draft": false,
+      "from": "megistus.plan",
+      "emit": "qualified_plan",
+      "to": "megistus.code",
+      "consume": "qualified_plan",
+      "guard": "qualified_crossing",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R012",
+      "source": "S08.O01",
+      "target": "S09.I04",
+      "draft": false,
+      "from": "megistus.code",
+      "emit": "candidate_code",
+      "to": "horus.epoch_join",
+      "consume": "candidate_code",
+      "guard": "qualified_crossing",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R013",
+      "source": "S10.O01",
+      "target": "S09.I05",
+      "draft": false,
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.epoch_join",
+      "consume": "child_qualified_if_applicable",
+      "guard": "required_child",
+      "scope": "parent_epoch"
+    },
+    {
+      "id": "R014",
+      "source": "S09.O01",
+      "target": "S10.I04",
+      "draft": false,
+      "from": "horus.epoch_join",
+      "emit": "epoch_candidate",
+      "to": "horus.epoch_qualify",
+      "consume": "epoch_candidate",
+      "guard": "current_composition",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R015",
+      "source": "S10.O01",
+      "target": "S21.I04",
+      "draft": false,
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.root_join",
+      "consume": "all_required_epoch_qualified",
+      "guard": "all_required_children",
+      "scope": "parent_root"
+    },
+    {
+      "id": "R016",
+      "source": "S11.O01",
+      "target": "S12.I01",
+      "draft": false,
+      "from": "canary.expected",
+      "emit": "placement_roster",
+      "to": "canary.actual",
+      "consume": "placement_roster",
+      "guard": "actual_read",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R017",
+      "source": "S11.O01",
+      "target": "S13.I01",
+      "draft": false,
+      "from": "canary.expected",
+      "emit": "placement_roster",
+      "to": "canary.settle",
+      "consume": "placement_roster",
+      "guard": "settled_cut",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R018",
+      "source": "S12.O01",
+      "target": "S13.I03",
+      "draft": false,
+      "from": "canary.actual",
+      "emit": "read_receipt",
+      "to": "canary.settle",
+      "consume": "read_receipts",
+      "guard": "settled_cut",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R019",
+      "source": "S13.O01",
+      "target": "S16.I02",
+      "draft": false,
+      "from": "canary.settle",
+      "emit": "matrix",
+      "to": "reaper.inquire",
+      "consume": "matrix",
+      "guard": "material_defect_or_gap",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R020",
+      "source": "S16.O01",
+      "target": "S17.I02",
+      "draft": false,
+      "from": "reaper.inquire",
+      "emit": "finding",
+      "to": "horus.flash",
+      "consume": "finding",
+      "guard": "qualified_cause_and_repair_grant",
+      "scope": "responsible_epoch"
+    },
+    {
+      "id": "R021",
+      "source": "S17.O01",
+      "target": "S18.I01",
+      "draft": false,
+      "from": "horus.flash",
+      "emit": "changed_premise",
+      "to": "horus.reopen",
+      "consume": "changed_premise",
+      "guard": "qualified_changed_premise",
+      "scope": "responsible_epoch"
+    },
+    {
+      "id": "R022",
+      "source": "S19.O01",
+      "target": "S20.I01",
+      "draft": false,
+      "from": "horus.defer",
+      "emit": "saved_continuation",
+      "to": "horus.resume",
+      "consume": "saved_continuation",
+      "guard": "changed_prerequisite_or_reconciled_effect",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R023",
+      "source": "S15.O01",
+      "target": "S22.I02",
+      "draft": false,
+      "from": "janus.compare",
+      "emit": "rival_ruling",
+      "to": "horus.reduce",
+      "consume": "rival_rulings_if_applicable",
+      "guard": "qualified_root",
+      "scope": "run"
+    },
+    {
+      "id": "R024",
+      "source": "S21.O01",
+      "target": "S22.I01",
+      "draft": false,
+      "from": "horus.root_join",
+      "emit": "root_qualified",
+      "to": "horus.reduce",
+      "consume": "root_qualified",
+      "guard": "qualified_root",
+      "scope": "run"
+    },
+    {
+      "id": "R025",
+      "source": "S22.O01",
+      "target": "S23.I02",
+      "draft": false,
+      "from": "horus.reduce",
+      "emit": "release_snapshot",
+      "to": "horus.deliver",
+      "consume": "release_snapshot",
+      "guard": "release_authorized",
+      "scope": "run"
+    },
+    {
+      "id": "R026",
+      "source": "S23.O01",
+      "target": "S24.I01",
+      "draft": false,
+      "from": "horus.deliver",
+      "emit": "artifact",
+      "to": "horus.reproduce",
+      "consume": "artifact",
+      "guard": "reproduction_required",
+      "scope": "native_lineage"
+    },
+    {
+      "id": "R027",
+      "source": "S05.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "megistus.testgen",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R028",
+      "source": "S06.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R029",
+      "source": "S07.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "megistus.plan",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R030",
+      "source": "S08.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "megistus.code",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R031",
+      "source": "S09.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.epoch_join",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R032",
+      "source": "S10.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.epoch_qualify",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R033",
+      "source": "S15.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "janus.compare",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R034",
+      "source": "S17.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.flash",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R035",
+      "source": "S21.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.root_join",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R036",
+      "source": "S25.O01",
+      "target": "S13.I02",
+      "draft": false,
+      "from": "horus.settle",
+      "emit": "settled_cut",
+      "to": "canary.settle",
+      "consume": "settled_cut",
+      "guard": "settled_cut",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R037",
+      "source": "S25.O01",
+      "target": "S16.I03",
+      "draft": false,
+      "from": "horus.settle",
+      "emit": "settled_cut",
+      "to": "reaper.inquire",
+      "consume": "settled_cut",
+      "guard": "material_defect_or_gap",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R038",
+      "source": "S25.O02",
+      "target": "S16.I04",
+      "draft": false,
+      "from": "horus.settle",
+      "emit": "current_evidence",
+      "to": "reaper.inquire",
+      "consume": "current_evidence",
+      "guard": "material_defect_or_gap",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R039",
+      "source": "S25.O01",
+      "target": "S26.I01",
+      "draft": false,
+      "from": "horus.settle",
+      "emit": "settled_cut",
+      "to": "horus.partial",
+      "consume": "settled_cut",
+      "guard": "terminal_hold",
+      "scope": "run"
+    },
+    {
+      "id": "R040",
+      "source": "S25.O02",
+      "target": "S26.I02",
+      "draft": false,
+      "from": "horus.settle",
+      "emit": "current_evidence",
+      "to": "horus.partial",
+      "consume": "current_evidence",
+      "guard": "terminal_hold",
+      "scope": "run"
+    },
+    {
+      "id": "R041",
+      "source": "S19.O01",
+      "target": "S26.I03",
+      "draft": false,
+      "from": "horus.defer",
+      "emit": "saved_continuation",
+      "to": "horus.partial",
+      "consume": "saved_continuations_if_applicable",
+      "guard": "terminal_hold",
+      "scope": "run"
+    },
+    {
+      "id": "R042",
+      "source": "S09.O03",
+      "target": "S15.I02",
+      "draft": false,
+      "from": "horus.epoch_join",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "id": "R043",
+      "source": "S16.O03",
+      "target": "S15.I02",
+      "draft": false,
+      "from": "reaper.inquire",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "id": "R044",
+      "source": "S15.O01",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "janus.compare",
+      "emit": "rival_ruling",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "material_ruling",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R045",
+      "source": "S15.O01",
+      "target": "S16.I04",
+      "draft": false,
+      "from": "janus.compare",
+      "emit": "rival_ruling",
+      "to": "reaper.inquire",
+      "consume": "current_evidence",
+      "guard": "changed_diagnostic_evidence",
+      "scope": "same_cut"
+    },
+    {
+      "id": "R046",
+      "source": "S10.O01",
+      "target": "S21.I05",
+      "draft": false,
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.root_join",
+      "consume": "root_integration_if_applicable",
+      "guard": "root_epoch_candidate",
+      "scope": "root"
+    },
+    {
+      "id": "R047",
+      "source": "S02.O01",
+      "target": "S27.I01",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "commission",
+      "to": "horus.port_contract",
+      "consume": "commission",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R048",
+      "source": "S02.O02",
+      "target": "S27.I02",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "authority",
+      "to": "horus.port_contract",
+      "consume": "authority",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R049",
+      "source": "S02.O03",
+      "target": "S27.I03",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "root",
+      "to": "horus.port_contract",
+      "consume": "root",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R050",
+      "source": "S27.O01",
+      "target": "S03.I04",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.epochs",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "run"
+    },
+    {
+      "id": "R051",
+      "source": "S27.O01",
+      "target": "S28.I03",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "megistus.root_integration_testgen",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "root"
+    },
+    {
+      "id": "R052",
+      "source": "S02.O03",
+      "target": "S28.I02",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "root",
+      "to": "megistus.root_integration_testgen",
+      "consume": "root",
+      "guard": "construction_endpoint",
+      "scope": "root"
+    },
+    {
+      "id": "R053",
+      "source": "S02.O02",
+      "target": "S28.I01",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "authority",
+      "to": "megistus.root_integration_testgen",
+      "consume": "authority",
+      "guard": "construction_endpoint",
+      "scope": "root"
+    },
+    {
+      "id": "R054",
+      "source": "S03.O01",
+      "target": "S29.I01",
+      "draft": false,
+      "from": "horus.epochs",
+      "emit": "epoch",
+      "to": "horus.swarm_dispatch",
+      "consume": "epoch",
+      "guard": "epoch_eligible",
+      "scope": "each_epoch"
+    },
+    {
+      "id": "R055",
+      "source": "S27.O01",
+      "target": "S29.I02",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.swarm_dispatch",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "each_epoch"
+    },
+    {
+      "id": "R056",
+      "source": "S02.O01",
+      "target": "S29.I03",
+      "draft": false,
+      "from": "horus.admit",
+      "emit": "commission",
+      "to": "horus.swarm_dispatch",
+      "consume": "commission",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "id": "R057",
+      "source": "S29.O02",
+      "target": "S30.I02",
+      "draft": false,
+      "from": "horus.swarm_dispatch",
+      "emit": "swarm_roster",
+      "to": "horus.swarm_collect",
+      "consume": "swarm_rosters",
+      "guard": "roster_registered",
+      "scope": "run"
+    },
+    {
+      "id": "R058",
+      "source": "S10.O03",
+      "target": "S30.I01",
+      "draft": false,
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_delivery",
+      "to": "horus.swarm_collect",
+      "consume": "epoch_deliveries",
+      "guard": "actual_epoch_delivery",
+      "scope": "run"
+    },
+    {
+      "id": "R059",
+      "source": "S27.O01",
+      "target": "S30.I03",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.swarm_collect",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "run"
+    },
+    {
+      "id": "R060",
+      "source": "S30.O01",
+      "target": "S31.I05",
+      "draft": false,
+      "from": "horus.swarm_collect",
+      "emit": "swarm_deliveries",
+      "to": "horus.wire",
+      "consume": "swarm_deliveries",
+      "guard": "all_required_deliveries",
+      "scope": "root"
+    },
+    {
+      "id": "R061",
+      "source": "S27.O01",
+      "target": "S31.I03",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.wire",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "root"
+    },
+    {
+      "id": "R062",
+      "source": "S28.O01",
+      "target": "S31.I04",
+      "draft": false,
+      "from": "megistus.root_integration_testgen",
+      "emit": "integration_tests",
+      "to": "horus.wire",
+      "consume": "integration_tests",
+      "guard": "integration_tests_frozen",
+      "scope": "root"
+    },
+    {
+      "id": "R063",
+      "source": "S06.O01",
+      "target": "S31.I06",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.wire",
+      "consume": "root_frozen_tests",
+      "guard": "root_testgen",
+      "scope": "parent_root"
+    },
+    {
+      "id": "R064",
+      "source": "S10.O01",
+      "target": "S31.I07",
+      "draft": false,
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.wire",
+      "consume": "root_integration_if_applicable",
+      "guard": "root_epoch_candidate",
+      "scope": "root"
+    },
+    {
+      "id": "R065",
+      "source": "S31.O01",
+      "target": "S32.I04",
+      "draft": false,
+      "from": "horus.wire",
+      "emit": "wired_candidate",
+      "to": "megistus.wire_gate",
+      "consume": "wired_candidate",
+      "guard": "wire_candidate_returned",
+      "scope": "root"
+    },
+    {
+      "id": "R066",
+      "source": "S31.O02",
+      "target": "S32.I05",
+      "draft": false,
+      "from": "horus.wire",
+      "emit": "wire_matrix",
+      "to": "megistus.wire_gate",
+      "consume": "wire_matrix",
+      "guard": "wire_candidate_returned",
+      "scope": "root"
+    },
+    {
+      "id": "R067",
+      "source": "S27.O01",
+      "target": "S32.I02",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "megistus.wire_gate",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "root"
+    },
+    {
+      "id": "R068",
+      "source": "S28.O01",
+      "target": "S32.I03",
+      "draft": false,
+      "from": "megistus.root_integration_testgen",
+      "emit": "integration_tests",
+      "to": "megistus.wire_gate",
+      "consume": "integration_tests",
+      "guard": "integration_tests_frozen",
+      "scope": "root"
+    },
+    {
+      "id": "R069",
+      "source": "S32.O01",
+      "target": "S21.I06",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "qualified_wiring",
+      "to": "horus.root_join",
+      "consume": "qualified_wiring",
+      "guard": "all_required_wiring_qualified",
+      "scope": "root"
+    },
+    {
+      "id": "R070",
+      "source": "S32.O02",
+      "target": "S21.I07",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "qualified_wire_matrix",
+      "to": "horus.root_join",
+      "consume": "qualified_wire_matrix",
+      "guard": "all_required_wiring_qualified",
+      "scope": "root"
+    },
+    {
+      "id": "R071",
+      "source": "S32.O02",
+      "target": "S23.I04",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "qualified_wire_matrix",
+      "to": "horus.deliver",
+      "consume": "qualified_wire_matrix",
+      "guard": "qualified_root",
+      "scope": "run"
+    },
+    {
+      "id": "R072",
+      "source": "S27.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R073",
+      "source": "S28.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "megistus.root_integration_testgen",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R074",
+      "source": "S29.O03",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.swarm_dispatch",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R075",
+      "source": "S30.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.swarm_collect",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R076",
+      "source": "S31.O03",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "horus.wire",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R077",
+      "source": "S32.O03",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "id": "R078",
+      "source": "S27.O03",
+      "target": "S15.I02",
+      "draft": false,
+      "from": "horus.port_contract",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "id": "R079",
+      "source": "S30.O03",
+      "target": "S15.I02",
+      "draft": false,
+      "from": "horus.swarm_collect",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "id": "R080",
+      "source": "S31.O04",
+      "target": "S15.I02",
+      "draft": false,
+      "from": "horus.wire",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "id": "R081",
+      "source": "S05.O03",
+      "target": "S14.I01",
+      "draft": false,
+      "from": "megistus.testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R082",
+      "source": "S05.O03",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "megistus.testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R083",
+      "source": "S05.O03",
+      "target": "S33.I01",
+      "draft": false,
+      "from": "megistus.testgen",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R084",
+      "source": "S06.O03",
+      "target": "S14.I01",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R085",
+      "source": "S06.O03",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R086",
+      "source": "S06.O03",
+      "target": "S33.I01",
+      "draft": false,
+      "from": "megistus.test_gate",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R087",
+      "source": "S07.O03",
+      "target": "S14.I01",
+      "draft": false,
+      "from": "megistus.plan",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R088",
+      "source": "S07.O03",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "megistus.plan",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R089",
+      "source": "S07.O03",
+      "target": "S33.I01",
+      "draft": false,
+      "from": "megistus.plan",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R090",
+      "source": "S08.O03",
+      "target": "S14.I01",
+      "draft": false,
+      "from": "megistus.code",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R091",
+      "source": "S08.O03",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "megistus.code",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R092",
+      "source": "S08.O03",
+      "target": "S33.I01",
+      "draft": false,
+      "from": "megistus.code",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R093",
+      "source": "S28.O03",
+      "target": "S14.I01",
+      "draft": false,
+      "from": "megistus.root_integration_testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R094",
+      "source": "S28.O03",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "megistus.root_integration_testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R095",
+      "source": "S28.O03",
+      "target": "S33.I01",
+      "draft": false,
+      "from": "megistus.root_integration_testgen",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R096",
+      "source": "S32.O04",
+      "target": "S14.I01",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R097",
+      "source": "S32.O04",
+      "target": "S14.I02",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R098",
+      "source": "S32.O04",
+      "target": "S33.I01",
+      "draft": false,
+      "from": "megistus.wire_gate",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R099",
+      "source": "S14.O01",
+      "target": "S33.I02",
+      "draft": false,
+      "from": "ada.checkpoint",
+      "emit": "continuation_decision",
+      "to": "horus.intervene",
+      "consume": "continuation_decision",
+      "guard": "recovery_selected",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R100",
+      "source": "S33.O02",
+      "target": "S19.I02",
+      "draft": false,
+      "from": "horus.intervene",
+      "emit": "blocker",
+      "to": "horus.defer",
+      "consume": "blocker",
+      "guard": "recovery_blocked",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R101",
+      "source": "S33.O03",
+      "target": "S18.I01",
+      "draft": false,
+      "from": "horus.intervene",
+      "emit": "changed_premise",
+      "to": "horus.reopen",
+      "consume": "changed_premise",
+      "guard": "recovery_changed",
+      "scope": "same_occurrence"
+    },
+    {
+      "id": "R102",
+      "source": "S29.O01",
+      "target": "S04.I01",
+      "draft": false,
+      "from": "horus.swarm_dispatch",
+      "emit": "epoch_dispatch",
+      "to": "hecate.enumerate",
+      "consume": "epoch",
+      "guard": "actual_slot_dispatched",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R103",
+      "source": "S04.O01",
+      "target": "S05.I03",
+      "draft": false,
+      "from": "hecate.enumerate",
+      "emit": "case_list",
+      "to": "megistus.testgen",
+      "consume": "case_list",
+      "guard": "candidate_returned",
+      "scope": "same_epoch"
+    },
+    {
+      "id": "R104",
+      "source": "S04.O02",
+      "target": "S25.I02",
+      "draft": false,
+      "from": "hecate.enumerate",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    }
+  ],
+  "dynamic": [
+    {
+      "id": "DY01",
+      "source": "horus.reopen",
+      "output": "resume_frame",
+      "target": "The earliest invalidated rail node explicitly recorded by stable ID in the frame",
+      "condition": "Current qualified changed premise, no unknown prior effect."
+    },
+    {
+      "id": "DY02",
+      "source": "horus.resume",
+      "output": "resume_frame",
+      "target": "The exact saved rail node ID and attempt occurrence in the continuation",
+      "condition": "Matched prerequisite or reconciled actual effect."
+    },
+    {
+      "id": "DY03",
+      "source": "any applicable invocation",
+      "output": "terminal_node_receipt",
+      "target": "horus.settle.terminal_node_receipts",
+      "condition": "Actual result, error, unknown, excluded or deferred disposition; preserve each occurrence once."
+    },
+    {
+      "id": "DY04",
+      "source": "horus.defer",
+      "output": "saved_continuation",
+      "target": "horus.resume.saved_continuation",
+      "condition": "Only upon matching changed prerequisite or reconciled effect."
+    },
+    {
+      "id": "DY05",
+      "source": "horus.reproduce",
+      "output": "descendant_artifact",
+      "target": "horus.reproduce.artifact",
+      "condition": "Exactly two commissioned native reproduction edges, each consumes the immediately preceding qualified installed artifact and identical source; stop after grandchild."
+    },
+    {
+      "id": "DY06",
+      "source": "horus.intervene",
+      "output": "recovery_effect",
+      "target": "Saved Megistus node and caller in the original frame",
+      "condition": "Observed ordinary effect with current matching claim and program. Deliver once and re-examine. Changed premises and deferrals take their own routes."
+    }
+  ]
+}
