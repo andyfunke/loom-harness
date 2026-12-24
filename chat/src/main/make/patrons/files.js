@@ -70,7 +70,8 @@ const born = {
     const cardSrc = path.join(buildDir(ctx, ctx.cards[0]), 'src');
     const to = ctx.to || ((p) => p);
     const feature = { name: e, mode: 'new', tests: to(path.join(d, 'tests')), source: [to(root ? cardSrc : path.join(d, 'src'))], modules: [moduleOf(ctx)],
-      cases: leavesOf(ctx.cases[f.scope]).slice(0, 40) };
+      // A newer Horus names the cases itself in the frame's born record; the enumerated leaves are the older way.
+      cases: f.born && Array.isArray(f.born.cases) ? f.born.cases : leavesOf(ctx.cases[f.scope]).slice(0, 40) };
     const featureFile = path.join(d, 'feature.json');
     fs.writeFileSync(featureFile, JSON.stringify(feature));
     const out = path.join(d, 'born-out');

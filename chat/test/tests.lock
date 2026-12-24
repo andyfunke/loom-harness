@@ -55,6 +55,7 @@ f9d73ad8912ad6404735f818061927e3e08d46748074d73302ee717adec2dde3  test/unit/make
 fda66efad90dfb940d023e33c099bdbd0d9ca1c702c83cdbd586682a73e3da71  test/unit/pin-engine.test.js
 c78838edf85dd329bdf071e0cb3e6c87c18ec013c9303a01854e053299b9207f  test/unit/project.test.js
 0a7c28415748ee5ef146f6f93d18ad9ae1dd9d7a633e6ed9cb9e445781556003  test/unit/providers.test.js
+fcf359c7343e06b4d04011169d6205fd4a7a6b15919c019feb3689cf60d45a2e  test/unit/run-born-cases.test.js
 bd791c746a80c360d5e9882206bfa4bb6795f66172126f550e7de7e918e0c4f4  test/unit/run-commands.test.js
 8914c463caf4bbb0e8ebef524f378e565163d65c2aa04c6c9a9f1392ea08b388  test/unit/run-hooks.test.js
 c1c4b0f71a47ab78277d915333283b8e2263f1b366e3139fd7962c14e8591a83  test/unit/run-manager.test.js
