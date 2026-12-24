@@ -1,0 +1,57 @@
+{
+ "id": "A01",
+ "from_type": "JanusRuling",
+ "to_type": "Evidence",
+ "meaning": "A pinned ruling is raw evidence; never a grant.",
+ "manifest_revision": "268f0c4",
+ "projection": {
+  "source_revision": "out[0] of the producing AST node (the value key)",
+  "payload": "referenced, never copied or transformed",
+  "preserve": [
+   "revision",
+   "run",
+   "scope",
+   "step",
+   "attempt"
+  ],
+  "rule": "hold on any missing value; never fill one in"
+ },
+ "field_mapping": "sources/ast-store.json",
+ "counts": {
+  "routes": 2,
+  "ready": 0
+ },
+ "routes": [
+  {
+   "route": "R044",
+   "source_port": "S15.O01",
+   "target_port": "S14.I02",
+   "source": "janus.compare.rival_ruling",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "material_ruling",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=janus.compare and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it",
+    "Lovelace steps write no AST node, so there is no source revision to bind"
+   ]
+  },
+  {
+   "route": "R045",
+   "source_port": "S15.O01",
+   "target_port": "S16.I04",
+   "source": "janus.compare.rival_ruling",
+   "target": "reaper.inquire.current_evidence",
+   "guard": "changed_diagnostic_evidence",
+   "scope": "same_cut",
+   "source_record": "AST node with op=janus.compare and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "not_exercised: one end is reached only on a Lovelace branch decision; no capture took it"
+   ]
+  }
+ ]
+}

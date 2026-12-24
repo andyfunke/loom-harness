@@ -1,0 +1,186 @@
+{
+  "schema": "chiron.atlas.snapshot/v1",
+  "captured_at": "2026-12-24T04:33:43.084832+00:00",
+  "sources": {
+    "adapter": {
+      "state": "ok",
+      "records": 4
+    }
+  },
+  "records": [
+    {
+      "source": "adapter",
+      "location": "1",
+      "kind": "atlas.route",
+      "node": "chiron.install",
+      "run": "example",
+      "phase": "return",
+      "status": "returned",
+      "record": {
+        "schema": "atlas.adapter-event/v1",
+        "revision": "bb295b5",
+        "event_id": "example-R001",
+        "route": "R001",
+        "source_port": "S01.O01",
+        "target_port": "S02.I01",
+        "adapter": "identity",
+        "guard": "go_authorized",
+        "guard_result": "pass",
+        "source_revision": "example/S01.O01@1",
+        "record": {
+          "run": "example",
+          "authority_revision": "authority@1",
+          "epoch": "epoch-1",
+          "node_id": "chiron.install",
+          "module": "SKILL.md",
+          "procedure": "Install the pinned universe",
+          "occurrence": "example/S01",
+          "attempt": 1,
+          "actor": "chiron-constellation",
+          "phase": "return",
+          "input_revision_refs": [],
+          "output_revision_refs": [
+            "example/S01.O01@1"
+          ],
+          "evidence_refs": [
+            "observation@1"
+          ],
+          "recipient": "horus.admit",
+          "status": "returned"
+        }
+      }
+    },
+    {
+      "source": "adapter",
+      "location": "2",
+      "kind": "atlas.route",
+      "node": "janus.compare",
+      "run": "example",
+      "phase": "return",
+      "status": "returned",
+      "record": {
+        "schema": "atlas.adapter-event/v1",
+        "revision": "bb295b5",
+        "event_id": "example-R044",
+        "route": "R044",
+        "source_port": "S15.O01",
+        "target_port": "S14.I02",
+        "adapter": "A01",
+        "guard": "material_ruling",
+        "guard_result": "pass",
+        "source_revision": "example/S15.O01@1",
+        "record": {
+          "run": "example",
+          "authority_revision": "authority@1",
+          "epoch": "epoch-1",
+          "node_id": "janus.compare",
+          "module": "references/patrons/janus/PROCEDURE.md",
+          "procedure": "Frame, fork, project, contest, reconcile, intersect, probe or reopen as applicable",
+          "occurrence": "example/S15",
+          "attempt": 1,
+          "actor": "janus",
+          "phase": "return",
+          "input_revision_refs": [],
+          "output_revision_refs": [
+            "example/S15.O01@1"
+          ],
+          "evidence_refs": [
+            "observation@1"
+          ],
+          "recipient": "ada.checkpoint",
+          "status": "returned"
+        }
+      }
+    },
+    {
+      "source": "adapter",
+      "location": "3",
+      "kind": "atlas.route",
+      "node": "megistus.testgen",
+      "run": "example",
+      "phase": "return",
+      "status": "returned",
+      "record": {
+        "schema": "atlas.adapter-event/v1",
+        "revision": "bb295b5",
+        "event_id": "example-R081",
+        "route": "R081",
+        "source_port": "S05.O03",
+        "target_port": "S14.I01",
+        "adapter": "A03",
+        "guard": "convergence_stalled",
+        "guard_result": "pass",
+        "source_revision": "example/S05.O03@1",
+        "record": {
+          "run": "example",
+          "authority_revision": "authority@1",
+          "epoch": "epoch-1",
+          "node_id": "megistus.testgen",
+          "module": "references/patrons/trismegistus/PROCEDURE.md",
+          "procedure": "Testgen, upward and downward checking",
+          "occurrence": "example/S05",
+          "attempt": 1,
+          "actor": "trismegistus",
+          "phase": "return",
+          "input_revision_refs": [],
+          "output_revision_refs": [
+            "example/S05.O03@1"
+          ],
+          "evidence_refs": [
+            "observation@1"
+          ],
+          "recipient": "ada.checkpoint",
+          "status": "returned"
+        },
+        "caller": "example/caller",
+        "evidence_revision": "observation@1"
+      }
+    },
+    {
+      "source": "adapter",
+      "location": "4",
+      "kind": "atlas.route",
+      "node": "megistus.testgen",
+      "run": "example",
+      "phase": "return",
+      "status": "returned",
+      "record": {
+        "schema": "atlas.adapter-event/v1",
+        "revision": "bb295b5",
+        "event_id": "example-R082",
+        "route": "R082",
+        "source_port": "S05.O03",
+        "target_port": "S14.I02",
+        "adapter": "A04",
+        "guard": "convergence_stalled",
+        "guard_result": "pass",
+        "source_revision": "example/S05.O03@1",
+        "record": {
+          "run": "example",
+          "authority_revision": "authority@1",
+          "epoch": "epoch-1",
+          "node_id": "megistus.testgen",
+          "module": "references/patrons/trismegistus/PROCEDURE.md",
+          "procedure": "Testgen, upward and downward checking",
+          "occurrence": "example/S05",
+          "attempt": 1,
+          "actor": "trismegistus",
+          "phase": "return",
+          "input_revision_refs": [],
+          "output_revision_refs": [
+            "example/S05.O03@1"
+          ],
+          "evidence_refs": [
+            "observation@1"
+          ],
+          "recipient": "ada.checkpoint",
+          "status": "returned"
+        },
+        "caller": "example/caller",
+        "evidence_revision": "observation@1"
+      }
+    }
+  ],
+  "issues": [],
+  "demo": true
+}

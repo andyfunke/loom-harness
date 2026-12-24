@@ -1,0 +1,323 @@
+{
+  "schema": "chiron.atlas.snapshot/v1",
+  "demo": true,
+  "captured_at": "sample data",
+  "sources": {
+    "matrix": {
+      "records": 2,
+      "state": "sample"
+    },
+    "host": {
+      "records": 6,
+      "state": "sample"
+    },
+    "ledger": {
+      "records": 6,
+      "state": "sample"
+    },
+    "diagnostics": {
+      "records": 2,
+      "state": "sample"
+    }
+  },
+  "records": [
+    {
+      "run": "demo",
+      "source": "host",
+      "kind": "ast.node",
+      "record": {
+        "step": "demo/gate#1",
+        "op": "megistus.test_gate",
+        "ref": "example-gate",
+        "status": "settled",
+        "from": [],
+        "in": [],
+        "out": []
+      },
+      "location": "1"
+    },
+    {
+      "run": "demo",
+      "source": "host",
+      "kind": "ast.node",
+      "record": {
+        "step": "demo/plan#1",
+        "op": "megistus.plan",
+        "ref": "example-plan",
+        "status": "settled",
+        "from": [
+          {
+            "step": "demo/gate#1",
+            "node": "example-gate"
+          }
+        ],
+        "in": [],
+        "out": []
+      },
+      "location": "2"
+    },
+    {
+      "run": "demo",
+      "source": "host",
+      "kind": "ast.node",
+      "record": {
+        "step": "demo/code#1",
+        "op": "megistus.code",
+        "ref": "example-code",
+        "status": "failed",
+        "from": [
+          {
+            "step": "demo/plan#1",
+            "node": "example-plan"
+          }
+        ],
+        "in": [],
+        "out": []
+      },
+      "location": "3"
+    },
+    {
+      "run": "demo",
+      "source": "host",
+      "kind": "ast.node",
+      "record": {
+        "step": "demo/tests#1",
+        "op": "megistus.root_integration_testgen",
+        "ref": "example-tests",
+        "status": "failed",
+        "from": [
+          {
+            "step": "demo/gate#1",
+            "node": "example-gate"
+          }
+        ],
+        "in": [],
+        "out": []
+      },
+      "location": "4"
+    },
+    {
+      "run": "demo",
+      "source": "host",
+      "kind": "ast.node",
+      "record": {
+        "step": "demo/wire#1",
+        "op": "horus.wire",
+        "ref": "example-wire",
+        "status": "blocked",
+        "from": [
+          {
+            "step": "demo/tests#1",
+            "node": "example-tests"
+          },
+          {
+            "step": "demo/code#1",
+            "node": "example-code"
+          }
+        ],
+        "in": [],
+        "out": []
+      },
+      "location": "5"
+    },
+    {
+      "run": "demo",
+      "source": "host",
+      "kind": "ast.node",
+      "record": {
+        "step": "demo/check#1",
+        "op": "megistus.wire_gate",
+        "ref": "example-check",
+        "status": "blocked",
+        "from": [
+          {
+            "step": "demo/wire#1",
+            "node": "example-wire"
+          }
+        ],
+        "in": [],
+        "out": []
+      },
+      "location": "6"
+    },
+    {
+      "run": "demo",
+      "source": "diagnostics",
+      "kind": "compiler.diagnostic",
+      "record": {
+        "code": "TS2322",
+        "step": "demo/code#1",
+        "file": "src/reader.ts",
+        "line": 41,
+        "column": 9,
+        "message": "Type string is not assignable to type number."
+      },
+      "location": "7"
+    },
+    {
+      "run": "demo",
+      "source": "diagnostics",
+      "kind": "compiler.diagnostic",
+      "record": {
+        "code": "TS2322",
+        "step": "demo/tests#1",
+        "file": "tests/reader.ts",
+        "line": 18,
+        "column": 9,
+        "message": "Type string is not assignable to type number."
+      },
+      "location": "8"
+    },
+    {
+      "run": "demo",
+      "source": "ledger",
+      "kind": "inference",
+      "record": {
+        "run_id": "demo",
+        "occurrence": "call-0",
+        "phase": "finished",
+        "data": {
+          "stage": "compile",
+          "model": "fixture",
+          "step": "demo/code#1",
+          "elapsed_ns": 5000000000,
+          "input_text": "Verify the input type at the consumer boundary 0",
+          "status": "finished"
+        }
+      },
+      "location": "9"
+    },
+    {
+      "run": "demo",
+      "source": "matrix",
+      "kind": "canary.matrix",
+      "record": {
+        "consumer": "demo/code#1",
+        "producer": "demo/gate#1",
+        "site": "input",
+        "attempt": 1,
+        "disposition": "missing",
+        "metadata": {
+          "call_id": "call-0"
+        },
+        "expected_count": 1,
+        "actual_count": 0
+      },
+      "location": "10"
+    },
+    {
+      "run": "demo",
+      "source": "ledger",
+      "kind": "inference",
+      "record": {
+        "run_id": "demo",
+        "occurrence": "call-1",
+        "phase": "finished",
+        "data": {
+          "stage": "compile",
+          "model": "fixture",
+          "step": "demo/tests#1",
+          "elapsed_ns": 5000000000,
+          "input_text": "Verify the input type at the consumer boundary 1",
+          "status": "finished"
+        }
+      },
+      "location": "11"
+    },
+    {
+      "run": "demo",
+      "source": "matrix",
+      "kind": "canary.matrix",
+      "record": {
+        "consumer": "demo/tests#1",
+        "producer": "demo/gate#1",
+        "site": "input",
+        "attempt": 1,
+        "disposition": "missing",
+        "metadata": {
+          "call_id": "call-1"
+        },
+        "expected_count": 1,
+        "actual_count": 0
+      },
+      "location": "12"
+    },
+    {
+      "run": "demo",
+      "source": "ledger",
+      "kind": "inference",
+      "record": {
+        "run_id": "demo",
+        "occurrence": "call-2",
+        "phase": "finished",
+        "data": {
+          "stage": "compile",
+          "model": "fixture",
+          "step": "demo/wire#1",
+          "elapsed_ns": 5000000000,
+          "input_text": "Verify the input type at the consumer boundary 2",
+          "status": "finished"
+        }
+      },
+      "location": "13"
+    },
+    {
+      "run": "demo",
+      "source": "ledger",
+      "kind": "inference",
+      "record": {
+        "run_id": "demo",
+        "occurrence": "call-3",
+        "phase": "finished",
+        "data": {
+          "stage": "review",
+          "model": "fixture",
+          "step": "demo/gate#1",
+          "elapsed_ns": 1000000000,
+          "input_text": "Check gate",
+          "status": "finished"
+        }
+      },
+      "location": "14"
+    },
+    {
+      "run": "demo",
+      "source": "ledger",
+      "kind": "inference",
+      "record": {
+        "run_id": "demo",
+        "occurrence": "call-4",
+        "phase": "finished",
+        "data": {
+          "stage": "review",
+          "model": "fixture",
+          "step": "demo/plan#1",
+          "elapsed_ns": 1000000000,
+          "input_text": "Check plan",
+          "status": "finished"
+        }
+      },
+      "location": "15"
+    },
+    {
+      "run": "demo",
+      "source": "ledger",
+      "kind": "inference",
+      "record": {
+        "run_id": "demo",
+        "occurrence": "call-5",
+        "phase": "finished",
+        "data": {
+          "stage": "review",
+          "model": "fixture",
+          "step": "demo/check#1",
+          "elapsed_ns": 1000000000,
+          "input_text": "Check check",
+          "status": "finished"
+        }
+      },
+      "location": "16"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,134 @@
+{
+ "id": "A04",
+ "from_type": "ConvergenceFrame",
+ "to_type": "Evidence",
+ "meaning": "Project current_observations from the same current stalled occurrence without dropping caller identity.",
+ "manifest_revision": "268f0c4",
+ "projection": {
+  "source_revision": "out[0] of the producing AST node (the value key)",
+  "payload": "referenced, never copied or transformed",
+  "preserve": [
+   "revision",
+   "run",
+   "scope",
+   "step",
+   "attempt"
+  ],
+  "rule": "hold on any missing value; never fill one in"
+ },
+ "field_mapping": "sources/ast-store.json",
+ "counts": {
+  "routes": 6,
+  "ready": 0
+ },
+ "routes": [
+  {
+   "route": "R082",
+   "source_port": "S05.O03",
+   "target_port": "S14.I02",
+   "source": "megistus.testgen.convergence_frame",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision",
+    "Lovelace steps write no AST node, so there is no source revision to bind",
+    "2 routes share one step result; the host cannot say which part is current_observations",
+    "needs caller and evidence_revision; no convergence frame exists"
+   ]
+  },
+  {
+   "route": "R085",
+   "source_port": "S06.O03",
+   "target_port": "S14.I02",
+   "source": "megistus.test_gate.convergence_frame",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.test_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision",
+    "Lovelace steps write no AST node, so there is no source revision to bind",
+    "2 routes share one step result; the host cannot say which part is current_observations",
+    "needs caller and evidence_revision; no convergence frame exists"
+   ]
+  },
+  {
+   "route": "R088",
+   "source_port": "S07.O03",
+   "target_port": "S14.I02",
+   "source": "megistus.plan.convergence_frame",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.plan and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision",
+    "Lovelace steps write no AST node, so there is no source revision to bind",
+    "2 routes share one step result; the host cannot say which part is current_observations",
+    "needs caller and evidence_revision; no convergence frame exists"
+   ]
+  },
+  {
+   "route": "R091",
+   "source_port": "S08.O03",
+   "target_port": "S14.I02",
+   "source": "megistus.code.convergence_frame",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.code and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision",
+    "Lovelace steps write no AST node, so there is no source revision to bind",
+    "2 routes share one step result; the host cannot say which part is current_observations",
+    "needs caller and evidence_revision; no convergence frame exists"
+   ]
+  },
+  {
+   "route": "R094",
+   "source_port": "S28.O03",
+   "target_port": "S14.I02",
+   "source": "megistus.root_integration_testgen.convergence_frame",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.root_integration_testgen and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision",
+    "Lovelace steps write no AST node, so there is no source revision to bind",
+    "2 routes share one step result; the host cannot say which part is current_observations",
+    "needs caller and evidence_revision; no convergence frame exists"
+   ]
+  },
+  {
+   "route": "R097",
+   "source_port": "S32.O04",
+   "target_port": "S14.I02",
+   "source": "megistus.wire_gate.convergence_frame",
+   "target": "ada.checkpoint.current_observations",
+   "guard": "convergence_stalled",
+   "scope": "same_occurrence",
+   "source_record": "AST node with op=megistus.wire_gate and its out[0] revision (SESSION/ast)",
+   "frame_field": null,
+   "ready_to_pipe": false,
+   "hold_if": [
+    "never_produced: nothing emits it; horus.intervene is reached only by a Lovelace \"stall\" decision",
+    "Lovelace steps write no AST node, so there is no source revision to bind",
+    "2 routes share one step result; the host cannot say which part is current_observations",
+    "needs caller and evidence_revision; no convergence frame exists"
+   ]
+  }
+ ]
+}
