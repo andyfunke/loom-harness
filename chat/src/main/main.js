@@ -18,6 +18,7 @@ app.whenReady().then(async () => {
   }
   // The default menu offers reload and developer tools. The Mac keeps its menu: copy and paste depend on it.
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
+  const { createAtlasHost } = require('./throughway/window');
   const { openStore } = require('./store');
   const { makeKeys } = require('./keys');
   const { createApi } = require('./api');
@@ -40,16 +41,51 @@ app.whenReady().then(async () => {
   const emit = (value) => { if (!win.isDestroyed()) win.webContents.send('via-event', value); };
   const keys = makeKeys(safeStorage);
   const runs = createRuns({ store, keys, dataDir, emit });
+  const atlas = createAtlasHost({ dataDir, runs });
   const api = createApi({ store, keys, dialog, clipboard, applyTheme, problems, emit, runs });
   ipcMain.handle('via', async (event, method, args) => {
     try {
       await ready; // extensions are in place before the window's first answer
+      if (event.sender !== win.webContents) throw new Error('untrusted sender');
       if (!Object.hasOwn(api, method)) throw new Error('unknown method ' + method);
       return { ok: true, data: await api[method](args || {}) };
     } catch (error) {
       return { ok: false, error: String(error.message || error) };
     }
   });
+  const inspect = async () => {
+    const id = runs.lastRunId();
+    await atlas.openAtlas({ runId: id, allowExport: false });
+  };
+  const openRecording = async () => {
+    const picked = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'Throughway', extensions: ['throughway'] }] });
+    if (picked.canceled || !picked.filePaths[0]) return;
+    await atlas.openRecording(picked.filePaths[0]);
+  };
+  ipcMain.handle('throughway-host', async (event, method) => {
+    try {
+      if (event.sender !== win.webContents) throw new Error('untrusted sender');
+      if (method === 'inspect') return { ok: true, data: await inspect() };
+      if (method === 'recording') { await openRecording(); return { ok: true, data: true }; }
+      throw new Error('unknown method');
+    } catch (error) {
+      return { ok: false, error: String(error.message || error) };
+    }
+  });
+  if (process.platform === 'darwin') {
+    const menu = Menu.getApplicationMenu();
+    const inspectMenu = Menu.buildFromTemplate([{
+      label: 'Inspect',
+      submenu: [
+        { label: 'Inspect in Atlas', click: () => { inspect().catch(() => {}); } },
+        { label: 'Open Atlas recording', click: () => { openRecording().catch(() => {}); } },
+      ],
+    }]);
+    if (menu) {
+      menu.append(inspectMenu.items[0]);
+      Menu.setApplicationMenu(menu);
+    } else Menu.setApplicationMenu(inspectMenu);
+  }
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.loadFile(path.join(__dirname, '..', 'ui', 'index.html'));
