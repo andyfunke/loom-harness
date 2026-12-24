@@ -136,6 +136,7 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   } catch { /* the job result still carries it */ }
   const out = { status: 'engine-ended', positions: seen, model_calls: host.log, run_report, events, ignored: end.ignored, stopped: end.stopped, error: end.error, exit: end.exit, engine_result: end.result, stderr_tail: (end.stderr || '').slice(-1500) };
   try { fs.writeFileSync(path.join(jobDir, 'engine-result.json'), JSON.stringify(out, null, 2)); } catch { /* the job result still carries it */ }
+  try { out.ship = await require('./ship').ship({ ask: async (req) => { const r = await (deps.call ? call : withStream)({ conn, system: req.system, user: req.user, maxTokens: req.maxTokens, stallMs: limits.stallMs, wallMs: limits.perCallMs, signal: undefined }); return r.text; },  jobDir, specText: spec, module: meta.module, engineResult: { headline: out.status, ...(end.result || {}) }, python: py }); } catch (e) { out.ship = { error: String(e.message || e) }; }
   return out;
 }
 

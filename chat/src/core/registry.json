@@ -293,7 +293,7 @@
    "kind": "part",
    "slug": "src/main/make/job.js",
    "owner": "via.rails",
-   "revision": "c4bf6fc88d5d9839127efd5538bc8bc709e06e12eeeae3a661c1dff7bfbcd7b4"
+   "revision": "dd0e04c81bb9f4a4bf01a4e1f29d7d82b38e6445de07c803fe7aece7ac16459c"
   },
   {
    "key": "via:283d0b05e879285f862e",
@@ -441,6 +441,13 @@
    "slug": "src/main/make/sandbox.js",
    "owner": "via.rails",
    "revision": "07b3ebc635871484677c59dfc8d617cb688ecdd9babaa45ce49a50a6f1aa1aab"
+  },
+  {
+   "key": "via:d8054c359b4681a08536",
+   "kind": "part",
+   "slug": "src/main/make/ship.js",
+   "owner": "via.rails",
+   "revision": "037de7d912cab125a458847ca616469d5332ee87c7476db90f33aa3161adca09"
   },
   {
    "key": "via:0c67a09db67ad994ae95",
