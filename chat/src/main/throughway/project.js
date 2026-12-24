@@ -91,8 +91,13 @@ function project(journalSnap, { lag = 2, idleMs = 100, nowMs = Date.now(), grant
   }).slice(0, 256);
 
   const issues = [...(journalSnap.issues || [])];
-  const gaps = replay.missing();
-  const coverage = journalSnap.coverage || (journalSnap.complete === false ? 'degraded' : 'complete');
+  // A recorded integrity.gap is a place the observer could not see. It is shown as a gap and the run is not complete.
+  const integrity = visible
+    .filter((e) => e.kind === 'integrity.gap')
+    .map((e) => ({ kind: 'integrity.gap', event_id: e.event_id, seq: e.seq, producer: e.producer }));
+  const gaps = [...replay.missing(), ...integrity];
+  const journalCoverage = journalSnap.coverage || (journalSnap.complete === false ? 'degraded' : 'complete');
+  const coverage = integrity.length && journalCoverage === 'complete' ? 'degraded' : journalCoverage;
 
   const construction = {
     schema: 'chiron.atlas.snapshot/v1',
@@ -120,7 +125,7 @@ function project(journalSnap, { lag = 2, idleMs = 100, nowMs = Date.now(), grant
     displayed,
     status: journalSnap.status,
     coverage,
-    complete: journalSnap.complete !== false && issues.every((i) => i.kind !== 'conflict'),
+    complete: journalSnap.complete !== false && integrity.length === 0 && issues.every((i) => i.kind !== 'conflict'),
     construction,
     artifact,
     tree: [...files.values()].map((f) => f.path).sort(),
