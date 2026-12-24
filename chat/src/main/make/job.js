@@ -88,16 +88,38 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   let handlerMs = 0;
   const legisScripts = path.join(pkgDir, 'references', 'patrons', 'legis', 'scripts');
   const host = makeHost({ work: jobDir, bornDoc, run, python: py, to, bornScript: to(path.join(legisScripts, 'born.py')), runSuite: to(path.join(legisScripts, 'run_suite.py')), reportScript: to(path.join(legisScripts, 'report.py')), rawDir: path.join(tdir, 'raw'), conn, call: deps.call ? call : withStream, specText: spec, cards: [meta.module], direction: (c) => directions[c] || '', emit: (e) => events.push(e), limits,
-    contextLength: job.contextLength || (deps.conn ? null : await contextOf(baseUrl)), library: positions });
+    contextLength: job.contextLength || (deps.conn ? null : await contextOf(baseUrl)), library: positions, observer: deps.observer || null });
   const seen = [];
   const tell = (o) => { if (deps.onPosition) { try { deps.onPosition(o); } catch { /* a viewer must not stop a run */ } } };
+  const observe = deps.observer || null;
   const handler = async (info) => {
-    if (info.kind === 'tools') return host(info);
+    if (info.kind === 'tools') {
+      const reply = await host(info);
+      if (observe && reply && Array.isArray(reply.tools) && reply.tools.length) {
+        try { observe.gap('tools'); } catch { /* observer must not stop a run */ }
+      }
+      return reply;
+    }
+    const invocationId = observe ? observe.nextInvocation() : null;
+    if (observe) { try { observe.positionStarted(info, invocationId); } catch { /* observer must not stop a run */ } }
     const entry = { code: info.code, by: positions[info.code] ? positions[info.code].kind === 'model' ? 'model' : 'code' : 'nobody' };
     seen.push(entry);
     tell({ code: entry.code, by: entry.by, outcome: 'working' });
     const h0 = Date.now();
-    try { const out = await host(info); handlerMs += Date.now() - h0; entry.outcome = 'answered'; tell({ ...entry }); return out; } catch (e) { entry.outcome = 'stopped: ' + e.message; handlerMs += Date.now() - h0; tell({ ...entry }); throw e; }
+    try {
+      const out = await host({ ...info, invocationId });
+      handlerMs += Date.now() - h0;
+      entry.outcome = 'answered';
+      if (observe) { try { observe.positionFinished(info, invocationId, 'answered'); } catch { /* observer must not stop a run */ } }
+      tell({ ...entry });
+      return out;
+    } catch (e) {
+      entry.outcome = 'stopped: ' + e.message;
+      handlerMs += Date.now() - h0;
+      if (observe) { try { observe.positionFinished(info, invocationId, 'failed'); } catch { /* observer must not stop a run */ } }
+      tell({ ...entry });
+      throw e;
+    }
   };
   const eng = (deps.startEngine || startEngine)({ ...launch, handler });
   if (deps.onEngine) deps.onEngine(eng);

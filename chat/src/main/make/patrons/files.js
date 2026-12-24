@@ -3,6 +3,28 @@
 const fs = require('fs');
 const path = require('path');
 const { parseReply, writeInside } = require('../files');
+const { hashFile } = require('../../throughway/paths');
+
+function noteWrites(ctx, written, f) {
+  if (!ctx.observer) return;
+  for (const abs of written) {
+    try { ctx.observer.fileWritten({ root: ctx.work, abs, invocation: ctx.invocationId, epoch: f && (f.scope || ''), occurrence: f && f.address }); }
+    catch { /* a viewer must not stop a write */ }
+  }
+}
+function writeAll(root, files, ctx, f) {
+  const written = [];
+  try {
+    for (const x of files) {
+      written.push(writeInside(root, x.path, x.text));
+      noteWrites(ctx, [written[written.length - 1]], f);
+    }
+  } catch (err) {
+    noteWrites(ctx, [], f);
+    throw err;
+  }
+  return written;
+}
 
 const epochOf = (f, ctx) => {
   const [kind, , name] = String(f.scope || '').split(/(:)/);
@@ -22,7 +44,7 @@ const rootTestgen = {
   parse: (...a) => testgen.parse(...a),
   fill: (files, f, ctx) => {
     const d = buildDir(ctx, 'ROOT');
-    const written = files.map((x) => writeInside(d, x.path, x.text));
+    const written = writeAll(d, files, ctx, f);
     ctx.rootWritten = true;
     return { value: 'tests written', files: written.map(ctx.to || ((p) => p)) };
   },
@@ -62,7 +84,7 @@ const testgen = {
   fill: (files, f, ctx) => {
     if (f.scope === 'ROOT') return rootTestgen.fill(files, f, ctx);
     const d = buildDir(ctx, epochOf(f, ctx));
-    const written = files.map((x) => writeInside(d, x.path, x.text));
+    const written = writeAll(d, files, ctx, f);
     return { value: 'tests written', files: written.map(ctx.to || ((p) => p)) };
   },
 };
@@ -112,7 +134,7 @@ const lowerPlan = {
     const p = parseReply(text, { kind: 'files', allowedPaths: [/^plan\.md$/], openEnd: true });
     return p.ok ? { ok: true, value: p.files } : { ok: false, reason: p.reason, kind: 'shape' };
   },
-  fill: (files, f, ctx) => { const d = buildDir(ctx, epochOf(f, ctx)); files.forEach((x) => writeInside(d, x.path, x.text)); return { value: 'plan written' }; },
+  fill: (files, f, ctx) => { const d = buildDir(ctx, epochOf(f, ctx)); writeAll(d, files, ctx, f); return { value: 'plan written' }; },
 };
 
 const lowerCode = {
@@ -134,7 +156,7 @@ const lowerCode = {
   },
   fill: (files, f, ctx) => {
     const d = buildDir(ctx, epochOf(f, ctx));
-    const written = files.map((x) => writeInside(path.join(d, 'src'), x.path, x.text));
+    const written = writeAll(path.join(d, 'src'), files, ctx, f);
     return { value: { files: srcFiles(d) }, files: written.map(ctx.to || ((p) => p)) };
   },
 };
@@ -142,7 +164,14 @@ const lowerCode = {
 const swarmCollect = { kind: 'code', run: (f, ctx) => ({ value: Object.fromEntries(ctx.cards.map((c) => [c, srcFiles(buildDir(ctx, c))])), evidence: 'collected' }) };
 
 const epochJoin = { kind: 'code', run: (f, ctx) => {
-  const fs_ = srcFiles(buildDir(ctx, epochOf(f, ctx)));
+  const d = buildDir(ctx, epochOf(f, ctx));
+  const fs_ = srcFiles(d);
+  if (ctx.observer) {
+    for (const n of fs_) {
+      try { ctx.observer.fileChecked({ root: ctx.work, abs: require('path').join(d, 'src', n), invocation: ctx.invocationId, epoch: epochOf(f, ctx), verified: false }); }
+      catch { /* listing is not a digest */ }
+    }
+  }
   const out = { value: { src: fs_ }, evidence: `${fs_.length} src files`, coverage: 'files' };
   if (!fs_.length) out.counterexample = 'no source files';
   return out;
@@ -153,7 +182,9 @@ const epochQualify = { kind: 'code', run: async (f, ctx) => {
   const to = ctx.to || ((p) => p);
   const bad = [];
   for (const n of srcFiles(d)) {
-    const r = await ctx.run([ctx.python || 'python3', '-B', '-c', 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")', to(path.join(d, 'src', n))]);
+    const abs = path.join(d, 'src', n);
+    try { hashFile(abs); if (ctx.observer) ctx.observer.fileChecked({ root: ctx.work, abs, invocation: ctx.invocationId, epoch: epochOf(f, ctx), verified: true }); } catch { /* unverified content stays unmarked */ }
+    const r = await ctx.run([ctx.python || 'python3', '-B', '-c', 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")', to(abs)]);
     if (r.exit !== 0) bad.push(`${n}: ${(r.stderr || r.stdout || '').trim().split('\n').slice(-2).join(' ').slice(0, 300)}`);
   }
   const out = { value: { syntax_errors: bad }, evidence: 'syntax check ' + (bad.length ? 'FAILED' : 'clean') };
