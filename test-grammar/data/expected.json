@@ -1,0 +1,702 @@
+{
+ "cells": 252,
+ "form_ids": [
+  "G.lift_example",
+  "K1.boundary_numeric",
+  "K1.class_membership",
+  "K1.default_arg",
+  "K1.enum_coverage",
+  "K1.field_corruption",
+  "K1.idempotence",
+  "K1.invariance_twin",
+  "K1.lossy_conversion",
+  "K1.never_raises",
+  "K1.order_rule",
+  "K1.purity",
+  "K1.roundtrip",
+  "K1.size_bound",
+  "K1.type_shape",
+  "K10.data_dirs_apart",
+  "K10.error_contained",
+  "K10.listener_address",
+  "K10.no_residue",
+  "K11.counts_add_up",
+  "K11.evidence_required",
+  "K11.source_of_observation",
+  "K12.bound_at_scale",
+  "K12.cumulative_cap",
+  "K12.limit_value",
+  "K12.no_overlap_at_size",
+  "K13.clock_zone_dst",
+  "K13.expiry_boundary",
+  "K13.floating_vs_absolute",
+  "K13.no_current_time_default",
+  "K14.cross_principal",
+  "K14.least_privilege",
+  "K14.missing_auth_each_route",
+  "K15.entry_exit_effects",
+  "K15.legal_transitions",
+  "K15.terminal_state",
+  "K16.egress_probe",
+  "K16.execution_probe",
+  "K16.isolation_reach",
+  "K17.schema_compat",
+  "K17.unicode_normalisation",
+  "K18.money_sum",
+  "K18.numeric_precision",
+  "K19.file_edge",
+  "K2.each_refusal_reason",
+  "K2.exclude_own_address",
+  "K2.interface_whitelist",
+  "K2.no_side_effect_on_refusal",
+  "K2.refusal_names_reason",
+  "K2.stated_format",
+  "K2.total_over_record",
+  "K20.cli_contract",
+  "K21.cache_staleness",
+  "K21.pagination_edges",
+  "K22.degraded_dependency",
+  "K22.partial_failure_visible",
+  "K23.accessibility",
+  "K24.search_ranking",
+  "K25.nondeterministic_output",
+  "K26.observability",
+  "K27.pipeline_drift",
+  "K3.benign_kept",
+  "K3.log_and_file_scan",
+  "K3.nested_and_encoded",
+  "K3.output_scan",
+  "K3.seed_forbidden",
+  "K4.concurrent_calls",
+  "K4.delivery_guarantees",
+  "K4.disabled_never",
+  "K4.effects_only_as_intents",
+  "K4.first_arrival_gate",
+  "K4.once_after_restart",
+  "K4.once_only",
+  "K4.order_by_priority",
+  "K4.retry_after_unknown",
+  "K4.stable_identity_across_resend",
+  "K5.deleted_not_found",
+  "K5.lost_update",
+  "K5.overlay_not_base",
+  "K5.rebuild_equals_live",
+  "K5.record_before_effect",
+  "K5.roundtrip_restart",
+  "K5.torn_write",
+  "K6.dropped_after_commit",
+  "K6.fault_injected",
+  "K7.conservation",
+  "K7.count_once",
+  "K7.no_false_merge",
+  "K7.no_false_split",
+  "K7.order_preserved",
+  "K7.reachability",
+  "K7.revision_monotone",
+  "K7.terminates",
+  "K7.unique_id",
+  "K9.dangling_reference",
+  "K9.dependency_loss",
+  "K9.failure_visible",
+  "K9.feature_reachable_by_pointer",
+  "K9.input_mode",
+  "K9.no_hidden_item",
+  "K9.row_recycling",
+  "K9.selection_kept",
+  "K9.stale_response",
+  "K9.target_binding",
+  "K9.text_not_lost"
+ ],
+ "form_records": 105,
+ "forms": 240,
+ "impossible": 12,
+ "rule_ids": [
+  "actor_clock_skew_pair",
+  "adverse_invariant_cross",
+  "algebraic_law",
+  "alias_probe",
+  "alternate_route_bypass",
+  "ambient_postcondition_shadow",
+  "boundary_lattice",
+  "capability_parity",
+  "chain_state",
+  "characterize_unresolved",
+  "clock_jump",
+  "clone_divergence",
+  "commute_steps",
+  "concatenate_homomorphism",
+  "concurrent_duplicate",
+  "conjunct_split",
+  "contention_fairness_bound",
+  "contract_lift",
+  "corrupt_input",
+  "cost_trace_equal",
+  "coverage_gap_target",
+  "cumulative_cap",
+  "decoy_check",
+  "delay_between",
+  "dependency_misbehave",
+  "derived_state_vs_recompute",
+  "determinism_repeat",
+  "dirty_start_environment",
+  "distractor_add",
+  "distribution_fit",
+  "dither_around_edge",
+  "do_undo_chain",
+  "drain_by_continuation",
+  "drop_one",
+  "dual_instance_shared_store",
+  "enum_cross",
+  "epoch_supersession_diff",
+  "equivalence_agreement",
+  "fail_pair_interaction",
+  "fault_at_each_step",
+  "fault_pair",
+  "fault_then_retry",
+  "first_divergence_pin",
+  "fold_across_port",
+  "frame_diff",
+  "goal_reach_from_every_state",
+  "grammar_production_cover",
+  "growth_ratio",
+  "history_independence_probe",
+  "hold_fixed_vary_effect",
+  "idempotence",
+  "independent_oracle",
+  "inductive_step_from_synthetic_state",
+  "interleave_chains",
+  "interleave_streams",
+  "intermediate_state_observation",
+  "interval_relation_lattice",
+  "inventory_reconcile",
+  "inverse_pair",
+  "kill_matrix_cover",
+  "kind_substitute",
+  "leak_baseline",
+  "lockstep_reference",
+  "loop_invariant",
+  "mcdc_flip",
+  "metamorphic_relation",
+  "model_walk",
+  "monotone_step_relation",
+  "mutate_passing",
+  "n_version_vote",
+  "offline_mutation_resume",
+  "operator_replaced_by_product",
+  "output_channel_agreement",
+  "overlap_conflict_probe",
+  "pairwise_cross",
+  "parallel_clone",
+  "permute_inputs",
+  "poison_pill_containment",
+  "principal_split",
+  "rate_over_runs",
+  "reading_consistency",
+  "reenter_at_each_hook",
+  "regression_pin_from_history",
+  "replay_log",
+  "replicate",
+  "restart_midway",
+  "return_shape_uniform",
+  "scale_up",
+  "schedule_perturbed_parallel_run",
+  "seam_domain_inclusion",
+  "self_claim_execution",
+  "self_embed_depth",
+  "self_relation_binding",
+  "separator_split",
+  "sham_control",
+  "shrink_failing",
+  "split_merge",
+  "stale_artifact_replay",
+  "starve_resource",
+  "step_ablation_slice",
+  "swap_fields",
+  "taint_marker_trace",
+  "terminal_outcome_accounting",
+  "test_order_shuffle",
+  "threshold_bisect",
+  "trace_invariant_mining",
+  "truncate_prefixes",
+  "twin_pair",
+  "types_table_closure",
+  "union",
+  "unresolved_either_or",
+  "vary_one_hold_rest",
+  "version_delta_window",
+  "versioned_fixture_bridge",
+  "weaken_to_property",
+  "window_straddle_burst"
+ ],
+ "rules": 116,
+ "toy_results": {
+  "actor_clock_skew_pair": [
+   true,
+   true
+  ],
+  "adverse_invariant_cross": [
+   true,
+   true
+  ],
+  "algebraic_law": [
+   true,
+   true
+  ],
+  "alias_probe": [
+   true,
+   true
+  ],
+  "alternate_route_bypass": [
+   true,
+   true
+  ],
+  "ambient_postcondition_shadow": [
+   true,
+   true
+  ],
+  "boundary_lattice": [
+   true,
+   true
+  ],
+  "capability_parity": [
+   true,
+   true
+  ],
+  "chain_state": [
+   true,
+   true
+  ],
+  "characterize_unresolved": [
+   true,
+   true
+  ],
+  "clock_jump": [
+   true,
+   true
+  ],
+  "clone_divergence": [
+   true,
+   true
+  ],
+  "commute_steps": [
+   true,
+   true
+  ],
+  "concatenate_homomorphism": [
+   true,
+   true
+  ],
+  "concurrent_duplicate": [
+   true,
+   true
+  ],
+  "conjunct_split": [
+   true,
+   true
+  ],
+  "contention_fairness_bound": [
+   true,
+   true
+  ],
+  "contract_lift": [
+   true,
+   true
+  ],
+  "corrupt_input": [
+   true,
+   true
+  ],
+  "cost_trace_equal": [
+   true,
+   true
+  ],
+  "coverage_gap_target": [
+   true,
+   true
+  ],
+  "cumulative_cap": [
+   true,
+   true
+  ],
+  "decoy_check": [
+   true,
+   true
+  ],
+  "decoy_check (weak test flagged)": [
+   true,
+   true
+  ],
+  "delay_between": [
+   true,
+   true
+  ],
+  "dependency_misbehave": [
+   true,
+   true
+  ],
+  "derived_state_vs_recompute": [
+   true,
+   true
+  ],
+  "determinism_repeat": [
+   true,
+   true
+  ],
+  "dirty_start_environment": [
+   true,
+   true
+  ],
+  "distractor_add": [
+   true,
+   true
+  ],
+  "distribution_fit": [
+   true,
+   true
+  ],
+  "dither_around_edge": [
+   true,
+   true
+  ],
+  "do_undo_chain": [
+   true,
+   true
+  ],
+  "drain_by_continuation": [
+   true,
+   true
+  ],
+  "drop_one": [
+   true,
+   true
+  ],
+  "dual_instance_shared_store": [
+   true,
+   true
+  ],
+  "enum_cross": [
+   true,
+   true
+  ],
+  "epoch_supersession_diff": [
+   true,
+   true
+  ],
+  "equivalence_agreement": [
+   true,
+   true
+  ],
+  "fail_pair_interaction": [
+   true,
+   true
+  ],
+  "fault_at_each_step": [
+   true,
+   true
+  ],
+  "fault_pair": [
+   true,
+   true
+  ],
+  "fault_then_retry": [
+   true,
+   true
+  ],
+  "first_divergence_pin": [
+   true,
+   true
+  ],
+  "fold_across_port": [
+   true,
+   true
+  ],
+  "frame_diff": [
+   true,
+   true
+  ],
+  "goal_reach_from_every_state": [
+   true,
+   true
+  ],
+  "grammar_production_cover": [
+   true,
+   true
+  ],
+  "growth_ratio": [
+   true,
+   true
+  ],
+  "history_independence_probe": [
+   true,
+   true
+  ],
+  "hold_fixed_vary_effect": [
+   true,
+   true
+  ],
+  "idempotence": [
+   true,
+   true
+  ],
+  "independent_oracle": [
+   true,
+   true
+  ],
+  "inductive_step_from_synthetic_state": [
+   true,
+   true
+  ],
+  "interleave_chains": [
+   true,
+   true
+  ],
+  "interleave_streams": [
+   true,
+   true
+  ],
+  "intermediate_state_observation": [
+   true,
+   true
+  ],
+  "interval_relation_lattice": [
+   true,
+   true
+  ],
+  "inventory_reconcile": [
+   true,
+   true
+  ],
+  "inverse_pair": [
+   true,
+   true
+  ],
+  "kill_matrix_cover": [
+   true,
+   true
+  ],
+  "kind_substitute": [
+   true,
+   true
+  ],
+  "leak_baseline": [
+   true,
+   true
+  ],
+  "lockstep_reference": [
+   true,
+   true
+  ],
+  "loop_invariant": [
+   true,
+   true
+  ],
+  "mcdc_flip": [
+   true,
+   true
+  ],
+  "metamorphic_relation": [
+   true,
+   true
+  ],
+  "model_walk": [
+   true,
+   true
+  ],
+  "monotone_step_relation": [
+   true,
+   true
+  ],
+  "mutate_passing": [
+   true,
+   true
+  ],
+  "n_version_vote": [
+   true,
+   true
+  ],
+  "offline_mutation_resume": [
+   true,
+   true
+  ],
+  "operator_replaced_by_product": [
+   true,
+   true
+  ],
+  "output_channel_agreement": [
+   true,
+   true
+  ],
+  "overlap_conflict_probe": [
+   true,
+   true
+  ],
+  "pairwise_cross": [
+   true,
+   true
+  ],
+  "parallel_clone": [
+   true,
+   true
+  ],
+  "permute_inputs": [
+   true,
+   true
+  ],
+  "poison_pill_containment": [
+   true,
+   true
+  ],
+  "principal_split": [
+   true,
+   true
+  ],
+  "rate_over_runs": [
+   true,
+   true
+  ],
+  "reading_consistency": [
+   true,
+   true
+  ],
+  "reenter_at_each_hook": [
+   true,
+   true
+  ],
+  "regression_pin_from_history": [
+   true,
+   true
+  ],
+  "replay_log": [
+   true,
+   true
+  ],
+  "replicate": [
+   true,
+   true
+  ],
+  "restart_midway": [
+   true,
+   true
+  ],
+  "return_shape_uniform": [
+   true,
+   true
+  ],
+  "scale_up": [
+   true,
+   true
+  ],
+  "schedule_perturbed_parallel_run": [
+   true,
+   true
+  ],
+  "seam_domain_inclusion": [
+   true,
+   true
+  ],
+  "self_claim_execution": [
+   true,
+   true
+  ],
+  "self_embed_depth": [
+   true,
+   true
+  ],
+  "self_relation_binding": [
+   true,
+   true
+  ],
+  "separator_split": [
+   true,
+   true
+  ],
+  "sham_control": [
+   true,
+   true
+  ],
+  "shrink_failing": [
+   true,
+   true
+  ],
+  "split_merge": [
+   true,
+   true
+  ],
+  "stale_artifact_replay": [
+   true,
+   true
+  ],
+  "starve_resource": [
+   true,
+   true
+  ],
+  "step_ablation_slice": [
+   true,
+   true
+  ],
+  "swap_fields": [
+   true,
+   true
+  ],
+  "taint_marker_trace": [
+   true,
+   true
+  ],
+  "terminal_outcome_accounting": [
+   true,
+   true
+  ],
+  "test_order_shuffle": [
+   true,
+   true
+  ],
+  "threshold_bisect": [
+   true,
+   true
+  ],
+  "trace_invariant_mining": [
+   true,
+   true
+  ],
+  "truncate_prefixes": [
+   true,
+   true
+  ],
+  "twin_pair": [
+   true,
+   true
+  ],
+  "types_table_closure": [
+   true,
+   true
+  ],
+  "union": [
+   true,
+   true
+  ],
+  "unresolved_either_or": [
+   true,
+   true
+  ],
+  "vary_one_hold_rest": [
+   true,
+   true
+  ],
+  "version_delta_window": [
+   true,
+   true
+  ],
+  "versioned_fixture_bridge": [
+   true,
+   true
+  ],
+  "weaken_to_property": [
+   true,
+   true
+  ],
+  "window_straddle_burst": [
+   true,
+   true
+  ]
+ }
+}
