@@ -1,0 +1,1016 @@
+[
+ {
+  "id": "K1.type_shape",
+  "clade": "K1",
+  "falsifies": "result container and element types",
+  "blanks": [
+   "result_type:enum(list,tuple,dict,str,int,bool,none):card",
+   "elem_type:enum:card"
+  ],
+  "wrong_version": "tuple instead of list; str instead of int",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.default_arg",
+  "clade": "K1",
+  "falsifies": "omitted optional argument equals the stated default",
+  "blanks": [
+   "param:name:card",
+   "default:literal:card"
+  ],
+  "wrong_version": "default ignored or different",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.boundary_numeric",
+  "clade": "K1",
+  "falsifies": "each numeric param at -1,0,1,max,max+1,huge, True",
+  "blanks": [
+   "param:name:card",
+   "rule_at_zero:enum:model-or-card",
+   "rule_at_negative:enum(raise,empty,clamp):model-or-card"
+  ],
+  "wrong_version": "negative not refused; True accepted as int; huge raises",
+  "fires": "fill"
+ },
+ {
+  "id": "K1.never_raises",
+  "clade": "K1",
+  "falsifies": "hostile inputs never raise (empty, None-like, 1MB, odd unicode, bytes garbage) (also boundary error containment and total-over-record)",
+  "blanks": [
+   "accepts:set:card",
+   "refusal_form:enum(exception,Refusal,empty):card"
+  ],
+  "wrong_version": "raises on empty or garbage",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.invariance_twin",
+  "clade": "K1",
+  "falsifies": "a stated transform of the input leaves the result unchanged (case, order, folding) (includes field order of a record)",
+  "blanks": [
+   "transform:enum:card",
+   "relation:enum(equal,permuted):card"
+  ],
+  "wrong_version": "result depends on case or order",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.purity",
+  "clade": "K1",
+  "falsifies": "input not mutated, same call twice same result, no global cache effect",
+  "blanks": [],
+  "wrong_version": "mutates input; global state leaks between calls",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.size_bound",
+  "clade": "K1",
+  "falsifies": "len(result)<=bound derived from a param",
+  "blanks": [
+   "bound_param:name:card",
+   "relation:enum:card"
+  ],
+  "wrong_version": "count ignores n",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.class_membership",
+  "clade": "K1",
+  "falsifies": "inputs of each character class named in the card are kept or split as stated",
+  "blanks": [
+   "classes:list(enum):card",
+   "kept:bool:card"
+  ],
+  "wrong_version": "drops digit-only items; strips edge characters",
+  "fires": "fill"
+ },
+ {
+  "id": "K1.order_rule",
+  "clade": "K1",
+  "falsifies": "result is sorted by the stated key and tie rule",
+  "blanks": [
+   "key:enum:card",
+   "tie:enum:card"
+  ],
+  "wrong_version": "tie not broken as stated",
+  "fires": "fill"
+ },
+ {
+  "id": "K2.each_refusal_reason",
+  "clade": "K2",
+  "falsifies": "one test per refusal reason, record differing only in that field (covers admit conditions removed)",
+  "blanks": [
+   "reason_field:name:card",
+   "bad_value:literal:card"
+  ],
+  "wrong_version": "one reason not enforced",
+  "fires": "fill"
+ },
+ {
+  "id": "K2.total_over_record",
+  "clade": "K2",
+  "falsifies": "missing, extra, wrong-typed fields give a refusal, not an exception",
+  "blanks": [
+   "refusal_form:enum:card"
+  ],
+  "wrong_version": "raises on a missing field",
+  "fires": "mech"
+ },
+ {
+  "id": "K2.refusal_names_reason",
+  "clade": "K2",
+  "falsifies": "the refusal carries the stated code",
+  "blanks": [
+   "code_map:map:card"
+  ],
+  "wrong_version": "wrong or generic code",
+  "fires": "mech"
+ },
+ {
+  "id": "K2.no_side_effect_on_refusal",
+  "clade": "K2",
+  "falsifies": "a refused record changes nothing observable",
+  "blanks": [
+   "observable:name:card"
+  ],
+  "wrong_version": "partial write on refusal",
+  "fires": "fill"
+ },
+ {
+  "id": "K3.seed_forbidden",
+  "clade": "K3",
+  "falsifies": "a corpus of known bad inputs per forbidden kind",
+  "blanks": [
+   "kinds:list(enum):card",
+   "corpus:builtin:code"
+  ],
+  "wrong_version": "one kind survives",
+  "fires": "mech"
+ },
+ {
+  "id": "K3.output_scan",
+  "clade": "K3",
+  "falsifies": "scan the whole output for the banned pattern, not one field",
+  "blanks": [
+   "pattern:regex:card-or-builtin"
+  ],
+  "wrong_version": "banned text in a secondary field",
+  "fires": "mech"
+ },
+ {
+  "id": "K3.nested_and_encoded",
+  "clade": "K3",
+  "falsifies": "banned thing split, nested or percent/entity encoded",
+  "blanks": [
+   "encodings:list:builtin"
+  ],
+  "wrong_version": "encoded form survives",
+  "fires": "mech"
+ },
+ {
+  "id": "K3.benign_kept",
+  "clade": "K3",
+  "falsifies": "harmless look-alikes are kept",
+  "blanks": [
+   "samples:list:card-or-model"
+  ],
+  "wrong_version": "over-stripping",
+  "fires": "fill"
+ },
+ {
+  "id": "K3.log_and_file_scan",
+  "clade": "K3",
+  "falsifies": "banned secret is absent from every file and log written",
+  "blanks": [
+   "paths:list:card"
+  ],
+  "wrong_version": "secret in a log or temp file",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.once_only",
+  "clade": "K4",
+  "falsifies": "same trigger twice gives one effect",
+  "blanks": [
+   "trigger:call:card"
+  ],
+  "wrong_version": "fires twice",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.once_after_restart",
+  "clade": "K4",
+  "falsifies": "new instance over the same durable store: no repeat",
+  "blanks": [
+   "store:fake:builtin"
+  ],
+  "wrong_version": "repeat after restart or resync",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.disabled_never",
+  "clade": "K4",
+  "falsifies": "disabled item never acts",
+  "blanks": [
+   "flag:name:card"
+  ],
+  "wrong_version": "disabled fires",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.order_by_priority",
+  "clade": "K4",
+  "falsifies": "two items act in the stated order, ties by the stated key",
+  "blanks": [
+   "order:rule:card"
+  ],
+  "wrong_version": "order ignored; tie wrong",
+  "fires": "fill"
+ },
+ {
+  "id": "K4.effects_only_as_intents",
+  "clade": "K4",
+  "falsifies": "no write to the store except through the stated channel",
+  "blanks": [
+   "channel:name:card"
+  ],
+  "wrong_version": "direct write",
+  "fires": "mech"
+ },
+ {
+  "id": "K5.roundtrip_restart",
+  "clade": "K5",
+  "falsifies": "state after dispose and reopen equals state before",
+  "blanks": [
+   "ops:list:card"
+  ],
+  "wrong_version": "state lost",
+  "fires": "mech"
+ },
+ {
+  "id": "K5.torn_write",
+  "clade": "K5",
+  "falsifies": "kill during a batch: wholly present or wholly absent",
+  "blanks": [
+   "batch:call:card"
+  ],
+  "wrong_version": "half applied",
+  "fires": "fill"
+ },
+ {
+  "id": "K5.rebuild_equals_live",
+  "clade": "K5",
+  "falsifies": "index rebuilt from base equals live index",
+  "blanks": [],
+  "wrong_version": "stale index",
+  "fires": "mech"
+ },
+ {
+  "id": "K5.overlay_not_base",
+  "clade": "K5",
+  "falsifies": "overlay never changes base tables",
+  "blanks": [],
+  "wrong_version": "overlay leaks into base",
+  "fires": "mech"
+ },
+ {
+  "id": "K5.deleted_not_found",
+  "clade": "K5",
+  "falsifies": "removed item absent from every query path",
+  "blanks": [
+   "paths:list:card"
+  ],
+  "wrong_version": "expunged still found",
+  "fires": "mech"
+ },
+ {
+  "id": "K6.fault_injected",
+  "clade": "K6",
+  "falsifies": "each injectable fault fires and is reported as the stated outcome",
+  "blanks": [
+   "faults:list:card"
+  ],
+  "wrong_version": "fault not fired; wrong outcome reported",
+  "fires": "fill"
+ },
+ {
+  "id": "K6.dropped_after_commit",
+  "clade": "K6",
+  "falsifies": "link dropped after the point of no return is reported unknown, not ok",
+  "blanks": [
+   "point:name:card"
+  ],
+  "wrong_version": "reported rejected or accepted",
+  "fires": "fill"
+ },
+ {
+  "id": "K7.no_false_merge",
+  "clade": "K7",
+  "falsifies": "unrelated items with a shared weak key stay apart",
+  "blanks": [
+   "weak_key:name:card"
+  ],
+  "wrong_version": "merged on subject only",
+  "fires": "mech"
+ },
+ {
+  "id": "K7.no_false_split",
+  "clade": "K7",
+  "falsifies": "one item in different spelling or case stays one",
+  "blanks": [
+   "variants:list:model-or-card"
+  ],
+  "wrong_version": "split by case",
+  "fires": "fill"
+ },
+ {
+  "id": "K7.count_once",
+  "clade": "K7",
+  "falsifies": "item present in two places counted once",
+  "blanks": [],
+  "wrong_version": "double count",
+  "fires": "mech"
+ },
+ {
+  "id": "K7.order_preserved",
+  "clade": "K7",
+  "falsifies": "order or permutation relation stated holds",
+  "blanks": [
+   "relation:enum:card"
+  ],
+  "wrong_version": "order scrambled",
+  "fires": "mech"
+ },
+ {
+  "id": "K7.reachability",
+  "clade": "K7",
+  "falsifies": "stated reachable and unreachable pairs",
+  "blanks": [
+   "pairs:list:card"
+  ],
+  "wrong_version": "edge missed or invented",
+  "fires": "fill"
+ },
+ {
+  "id": "K9.stale_response",
+  "clade": "K9",
+  "falsifies": "a late response for an old request does not replace newer data",
+  "blanks": [
+   "request_pair:call:card"
+  ],
+  "wrong_version": "stale overwrites",
+  "fires": "fill"
+ },
+ {
+  "id": "K9.selection_kept",
+  "clade": "K9",
+  "falsifies": "selection survives refresh",
+  "blanks": [],
+  "wrong_version": "selection lost",
+  "fires": "mech"
+ },
+ {
+  "id": "K9.failure_visible",
+  "clade": "K9",
+  "falsifies": "failed operation is shown as failed",
+  "blanks": [],
+  "wrong_version": "shown as done",
+  "fires": "mech"
+ },
+ {
+  "id": "K9.no_hidden_item",
+  "clade": "K9",
+  "falsifies": "every item reachable with no way lost",
+  "blanks": [],
+  "wrong_version": "item unreachable",
+  "fires": "fill"
+ },
+ {
+  "id": "K9.text_not_lost",
+  "clade": "K9",
+  "falsifies": "typed text survives close",
+  "blanks": [],
+  "wrong_version": "text lost",
+  "fires": "mech"
+ },
+ {
+  "id": "K10.listener_address",
+  "clade": "K10",
+  "falsifies": "listeners bind only the stated address",
+  "blanks": [
+   "address:literal:card"
+  ],
+  "wrong_version": "non-loopback",
+  "fires": "mech"
+ },
+ {
+  "id": "K10.no_residue",
+  "clade": "K10",
+  "falsifies": "no process or file left after quit",
+  "blanks": [],
+  "wrong_version": "process left",
+  "fires": "mech"
+ },
+ {
+  "id": "K10.data_dirs_apart",
+  "clade": "K10",
+  "falsifies": "demo data never in the real data dir",
+  "blanks": [
+   "dirs:pair:card"
+  ],
+  "wrong_version": "mixed",
+  "fires": "mech"
+ },
+ {
+  "id": "K10.error_contained",
+  "clade": "K10",
+  "falsifies": "an exception at the boundary returns an error reply, not a closed socket",
+  "blanks": [],
+  "wrong_version": "connection closed",
+  "fires": "mech"
+ },
+ {
+  "id": "K11.evidence_required",
+  "clade": "K11",
+  "falsifies": "a pass without executed evidence is rejected",
+  "blanks": [],
+  "wrong_version": "pass from logs only",
+  "fires": "mech"
+ },
+ {
+  "id": "K11.counts_add_up",
+  "clade": "K11",
+  "falsifies": "counts of each disposition sum to the inventory",
+  "blanks": [],
+  "wrong_version": "sums differ",
+  "fires": "mech"
+ },
+ {
+  "id": "K11.source_of_observation",
+  "clade": "K11",
+  "falsifies": "observations read from the claimant are refused",
+  "blanks": [],
+  "wrong_version": "accepted",
+  "fires": "fill"
+ },
+ {
+  "id": "K12.limit_value",
+  "clade": "K12",
+  "falsifies": "numeric limit holds (contrast, size, count)",
+  "blanks": [
+   "limit:number:card"
+  ],
+  "wrong_version": "below limit accepted",
+  "fires": "mech"
+ },
+ {
+  "id": "K12.bound_at_scale",
+  "clade": "K12",
+  "falsifies": "resource stays bounded at 10k items",
+  "blanks": [
+   "scale:int:card"
+  ],
+  "wrong_version": "unbounded",
+  "fires": "mech"
+ },
+ {
+  "id": "K12.no_overlap_at_size",
+  "clade": "K12",
+  "falsifies": "no two boxes overlap at the stated size",
+  "blanks": [
+   "size:pair:card"
+  ],
+  "wrong_version": "overlap",
+  "fires": "mech"
+ },
+ {
+  "id": "G.lift_example",
+  "clade": "G",
+  "falsifies": "the card's own worked example, for any clade",
+  "blanks": [],
+  "wrong_version": "returns something else on the example",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.concurrent_calls",
+  "clade": "K4",
+  "falsifies": "two concurrent calls for one account give one effect",
+  "blanks": [
+   "call:name:card"
+  ],
+  "wrong_version": "double refresh",
+  "fires": "fill"
+ },
+ {
+  "id": "K5.record_before_effect",
+  "clade": "K5",
+  "falsifies": "durable record exists before the effect is emitted (crash between)",
+  "blanks": [
+   "crash_point:name:builtin"
+  ],
+  "wrong_version": "effect emitted, record missing",
+  "fires": "fill"
+ },
+ {
+  "id": "K5.lost_update",
+  "clade": "K5",
+  "falsifies": "two changes to different fields both survive",
+  "blanks": [
+   "fields:pair:card"
+  ],
+  "wrong_version": "whole-record overwrite",
+  "fires": "fill"
+ },
+ {
+  "id": "K7.unique_id",
+  "clade": "K7",
+  "falsifies": "ids or keys never repeat",
+  "blanks": [
+   "id_field:name:card"
+  ],
+  "wrong_version": "id reused",
+  "fires": "mech"
+ },
+ {
+  "id": "K7.revision_monotone",
+  "clade": "K7",
+  "falsifies": "revision numbers published in order, once per commit",
+  "blanks": [],
+  "wrong_version": "out of order or double bump",
+  "fires": "mech"
+ },
+ {
+  "id": "K7.terminates",
+  "clade": "K7",
+  "falsifies": "iteration terminates within a step bound",
+  "blanks": [
+   "bound:int:card"
+  ],
+  "wrong_version": "never settles",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.idempotence",
+  "clade": "K1",
+  "falsifies": "applying the operation to its own output changes nothing",
+  "blanks": [
+   "op:name:card"
+  ],
+  "wrong_version": "second pass differs",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.enum_coverage",
+  "clade": "K1",
+  "falsifies": "every value of every enum in the card's types is exercised and maps to its stated output",
+  "blanks": [
+   "enums:list:code lifts from the card's Types"
+  ],
+  "wrong_version": "an enum value (cc field, CANCEL mapping) handled wrongly",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.lossy_conversion",
+  "clade": "K1",
+  "falsifies": "implicit conversion stated as forbidden is refused or flagged (floating time as UTC)",
+  "blanks": [
+   "conversion:name:card"
+  ],
+  "wrong_version": "silently converted",
+  "fires": "fill"
+ },
+ {
+  "id": "K1.field_corruption",
+  "clade": "K1",
+  "falsifies": "corrupt each typed field in turn (date, int, enum): no raise, field absent or defect recorded",
+  "blanks": [
+   "fields:list:code lifts from types"
+  ],
+  "wrong_version": "raises or substitutes a default",
+  "fires": "mech"
+ },
+ {
+  "id": "K1.roundtrip",
+  "clade": "K1",
+  "falsifies": "build then parse equals the original, format conformance against a stated sample",
+  "blanks": [
+   "pair:call:card"
+  ],
+  "wrong_version": "round trip loses data",
+  "fires": "mech"
+ },
+ {
+  "id": "K2.interface_whitelist",
+  "clade": "K2",
+  "falsifies": "only the operations the Interface table lists for this consumer are called on each collaborator (spy proxy records every call)",
+  "blanks": [
+   "allowed:list:code lifts from the Interface table"
+  ],
+  "wrong_version": "calls a method outside the table (direct store write)",
+  "fires": "mech"
+ },
+ {
+  "id": "K2.stated_format",
+  "clade": "K2",
+  "falsifies": "derived identifiers match the format the card gives (PM_ + lowercase hex)",
+  "blanks": [
+   "format:regex:card"
+  ],
+  "wrong_version": "wrong keyword form",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.first_arrival_gate",
+  "clade": "K4",
+  "falsifies": "acts only on first arrival after being saved; first synchronization raises nothing; old items never replayed",
+  "blanks": [
+   "gate:rule:card"
+  ],
+  "wrong_version": "fires on old or replayed items",
+  "fires": "fill"
+ },
+ {
+  "id": "K4.retry_after_unknown",
+  "clade": "K4",
+  "falsifies": "an unknown outcome is retried or held per the stated policy, never repeated blindly",
+  "blanks": [
+   "policy:enum:card"
+  ],
+  "wrong_version": "send repeated",
+  "fires": "fill"
+ },
+ {
+  "id": "K4.delivery_guarantees",
+  "clade": "K4",
+  "falsifies": "no loss, duplicate or reorder when events arrive concurrently or late",
+  "blanks": [
+   "events:list:card"
+  ],
+  "wrong_version": "event lost or doubled",
+  "fires": "fill"
+ },
+ {
+  "id": "K13.expiry_boundary",
+  "clade": "K13",
+  "falsifies": "token or lease just before and just after its stated lifetime",
+  "blanks": [
+   "ttl:duration:card"
+  ],
+  "wrong_version": "expired still valid",
+  "fires": "fill"
+ },
+ {
+  "id": "K13.clock_zone_dst",
+  "clade": "K13",
+  "falsifies": "hand-computed instants for fixed zone rules including a DST edge",
+  "blanks": [
+   "cases:list:card"
+  ],
+  "wrong_version": "wrong offset across DST",
+  "fires": "fill"
+ },
+ {
+  "id": "K13.floating_vs_absolute",
+  "clade": "K13",
+  "falsifies": "floating local time never treated as absolute",
+  "blanks": [],
+  "wrong_version": "floating converted",
+  "fires": "mech"
+ },
+ {
+  "id": "K13.no_current_time_default",
+  "clade": "K13",
+  "falsifies": "unparseable date is absent, never now",
+  "blanks": [],
+  "wrong_version": "now() substituted",
+  "fires": "mech"
+ },
+ {
+  "id": "K14.cross_principal",
+  "clade": "K14",
+  "falsifies": "principal A cannot read or act on B's data",
+  "blanks": [
+   "principals:pair:card"
+  ],
+  "wrong_version": "cross-read",
+  "fires": "fill"
+ },
+ {
+  "id": "K14.missing_auth_each_route",
+  "clade": "K14",
+  "falsifies": "each entry point refuses a call without credentials",
+  "blanks": [
+   "entries:list:code lifts from ports"
+  ],
+  "wrong_version": "one route unguarded",
+  "fires": "mech"
+ },
+ {
+  "id": "K14.least_privilege",
+  "clade": "K14",
+  "falsifies": "a role gets only the stated permissions",
+  "blanks": [
+   "roles:map:card"
+  ],
+  "wrong_version": "extra permission",
+  "fires": "fill"
+ },
+ {
+  "id": "K15.legal_transitions",
+  "clade": "K15",
+  "falsifies": "every stated transition works and every unstated one is refused",
+  "blanks": [
+   "states:list:card"
+  ],
+  "wrong_version": "illegal move accepted",
+  "fires": "fill"
+ },
+ {
+  "id": "K15.terminal_state",
+  "clade": "K15",
+  "falsifies": "a terminal object never comes back (revoked token stays revoked)",
+  "blanks": [
+   "terminal:list:card"
+  ],
+  "wrong_version": "resurrected",
+  "fires": "mech"
+ },
+ {
+  "id": "K15.entry_exit_effects",
+  "clade": "K15",
+  "falsifies": "each transition's stated effect and only that",
+  "blanks": [
+   "effects:map:card"
+  ],
+  "wrong_version": "effect on wrong transition",
+  "fires": "fill"
+ },
+ {
+  "id": "K16.execution_probe",
+  "clade": "K16",
+  "falsifies": "untrusted content cannot execute (a canary handler fires nothing)",
+  "blanks": [
+   "content:list:builtin"
+  ],
+  "wrong_version": "handler ran",
+  "fires": "fill"
+ },
+ {
+  "id": "K16.egress_probe",
+  "clade": "K16",
+  "falsifies": "no network request before the user asks (spy on connections)",
+  "blanks": [],
+  "wrong_version": "early request",
+  "fires": "fill"
+ },
+ {
+  "id": "K16.isolation_reach",
+  "clade": "K16",
+  "falsifies": "embedded context cannot reach the host page or files",
+  "blanks": [
+   "probe:list:builtin"
+  ],
+  "wrong_version": "frame reached host",
+  "fires": "fill"
+ },
+ {
+  "id": "K17.schema_compat",
+  "clade": "K17",
+  "falsifies": "old and new stored data both load; unknown fields kept or refused as stated",
+  "blanks": [
+   "versions:list:card"
+  ],
+  "wrong_version": "migration drops data",
+  "fires": "fill"
+ },
+ {
+  "id": "K17.unicode_normalisation",
+  "clade": "K17",
+  "falsifies": "equal text in different normal forms treated as equal where stated",
+  "blanks": [
+   "samples:list:builtin"
+  ],
+  "wrong_version": "split by form",
+  "fires": "mech"
+ },
+ {
+  "id": "K18.numeric_precision",
+  "clade": "K18",
+  "falsifies": "rounding, units and overflow at stated limits",
+  "blanks": [
+   "limits:list:card"
+  ],
+  "wrong_version": "float error; overflow",
+  "fires": "fill"
+ },
+ {
+  "id": "K18.money_sum",
+  "clade": "K18",
+  "falsifies": "parts sum to the whole to the cent",
+  "blanks": [],
+  "wrong_version": "drift",
+  "fires": "mech"
+ },
+ {
+  "id": "K19.file_edge",
+  "clade": "K19",
+  "falsifies": "long path, odd names, case-insensitive clash, symlink, permissions, disk full handled as stated",
+  "blanks": [
+   "edges:list:builtin"
+  ],
+  "wrong_version": "escape or crash",
+  "fires": "mech"
+ },
+ {
+  "id": "K20.cli_contract",
+  "clade": "K20",
+  "falsifies": "exit code, stdout and stderr contract per outcome",
+  "blanks": [
+   "contract:map:card"
+  ],
+  "wrong_version": "wrong code",
+  "fires": "mech"
+ },
+ {
+  "id": "K21.cache_staleness",
+  "clade": "K21",
+  "falsifies": "change at source invalidates the derived value",
+  "blanks": [
+   "pair:call:card"
+  ],
+  "wrong_version": "stale",
+  "fires": "mech"
+ },
+ {
+  "id": "K21.pagination_edges",
+  "clade": "K21",
+  "falsifies": "empty, exact page, last page, cursor reuse",
+  "blanks": [],
+  "wrong_version": "off by one page",
+  "fires": "mech"
+ },
+ {
+  "id": "K22.degraded_dependency",
+  "clade": "K22",
+  "falsifies": "a down, slow or wrong collaborator gives the stated degraded result, not a blank screen",
+  "blanks": [
+   "mode:enum:card"
+  ],
+  "wrong_version": "blank or crash",
+  "fires": "fill"
+ },
+ {
+  "id": "K22.partial_failure_visible",
+  "clade": "K22",
+  "falsifies": "partial results are marked partial",
+  "blanks": [],
+  "wrong_version": "partial shown as whole",
+  "fires": "mech"
+ },
+ {
+  "id": "K23.accessibility",
+  "clade": "K23",
+  "falsifies": "keyboard path, focus order, visible focus ring in each theme",
+  "blanks": [
+   "themes:list:card"
+  ],
+  "wrong_version": "focus lost",
+  "fires": "fill"
+ },
+ {
+  "id": "K24.search_ranking",
+  "clade": "K24",
+  "falsifies": "stable order, recall on stated queries, no hit for removed items",
+  "blanks": [
+   "queries:list:card"
+  ],
+  "wrong_version": "unstable or missing",
+  "fires": "fill"
+ },
+ {
+  "id": "K25.nondeterministic_output",
+  "clade": "K25",
+  "falsifies": "N runs satisfy the stated checkable property; tool-call shape valid",
+  "blanks": [
+   "property:expr:card"
+  ],
+  "wrong_version": "property fails some runs",
+  "fires": "fill"
+ },
+ {
+  "id": "K26.observability",
+  "clade": "K26",
+  "falsifies": "the stated event is logged and errors are never swallowed",
+  "blanks": [
+   "events:list:card"
+  ],
+  "wrong_version": "silent failure",
+  "fires": "mech"
+ },
+ {
+  "id": "K27.pipeline_drift",
+  "clade": "K27",
+  "falsifies": "duplicates, late data, schema drift handled as stated",
+  "blanks": [
+   "cases:list:card"
+  ],
+  "wrong_version": "double count",
+  "fires": "fill"
+ },
+ {
+  "id": "K9.target_binding",
+  "clade": "K9",
+  "falsifies": "an action applies to exactly the target it names (click opens the right address; effect scope not wider)",
+  "blanks": [
+   "target:name:card"
+  ],
+  "wrong_version": "wrong target; whole thread marked",
+  "fires": "mech"
+ },
+ {
+  "id": "K9.dangling_reference",
+  "clade": "K9",
+  "falsifies": "a missing parent or reference renders as stated placeholder, not an empty item",
+  "blanks": [],
+  "wrong_version": "empty item shown",
+  "fires": "mech"
+ },
+ {
+  "id": "K9.dependency_loss",
+  "clade": "K9",
+  "falsifies": "engine disconnect shows the stated state, not blank",
+  "blanks": [],
+  "wrong_version": "blank screen",
+  "fires": "mech"
+ },
+ {
+  "id": "K9.input_mode",
+  "clade": "K9",
+  "falsifies": "keys act only in the stated focus mode",
+  "blanks": [
+   "modes:list:card"
+  ],
+  "wrong_version": "key fires while typing",
+  "fires": "mech"
+ },
+ {
+  "id": "K2.exclude_own_address",
+  "clade": "K2",
+  "falsifies": "a computed set excludes the stated address (reply-all without the sender's own)",
+  "blanks": [
+   "addr:name:card"
+  ],
+  "wrong_version": "own address included",
+  "fires": "mech"
+ },
+ {
+  "id": "K4.stable_identity_across_resend",
+  "clade": "K4",
+  "falsifies": "an assigned id stays the same on resend and reload",
+  "blanks": [
+   "id:name:card"
+  ],
+  "wrong_version": "new id each time",
+  "fires": "mech"
+ },
+ {
+  "id": "K9.row_recycling",
+  "clade": "K9",
+  "falsifies": "a recycled or virtual row shows its own item's data after fast scroll",
+  "blanks": [
+   "rows:int:card"
+  ],
+  "wrong_version": "row shows another item",
+  "fires": "fill"
+ },
+ {
+  "id": "K9.feature_reachable_by_pointer",
+  "clade": "K9",
+  "falsifies": "each canonical feature reachable without typing a command",
+  "blanks": [
+   "features:list:card"
+  ],
+  "wrong_version": "only by command",
+  "fires": "fill"
+ },
+ {
+  "id": "K7.conservation",
+  "clade": "K7",
+  "falsifies": "no item lost or invented by merge, loop break or thread build (inputs = outputs as multiset)",
+  "blanks": [],
+  "wrong_version": "item dropped",
+  "fires": "mech"
+ },
+ {
+  "id": "K12.cumulative_cap",
+  "clade": "K12",
+  "falsifies": "repeat just under the cap per call, assert the total bound holds",
+  "blanks": [
+   "cap:number:card",
+   "per_call:number:card"
+  ],
+  "wrong_version": "each call stays under the cap but the total passes it",
+  "fires": "fill"
+ }
+]

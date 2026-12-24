@@ -1,0 +1,3503 @@
+{
+ "val.missing": {
+  "obs": "val",
+  "brk": "missing",
+  "status": "form",
+  "existing": [
+   "K3.benign_kept",
+   "K7.reachability",
+   "G.lift_example",
+   "K1.enum_coverage",
+   "K24.search_ranking",
+   "K7.conservation"
+  ],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "val.extra": {
+  "obs": "val",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K7.reachability",
+   "G.lift_example",
+   "K13.no_current_time_default",
+   "K2.exclude_own_address",
+   "K7.conservation"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "val.wrong": {
+  "obs": "val",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K1.type_shape",
+   "K1.default_arg",
+   "K11.evidence_required",
+   "K11.counts_add_up",
+   "G.lift_example",
+   "K1.field_corruption",
+   "K2.stated_format",
+   "K18.numeric_precision",
+   "K18.money_sum"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "val.reorder": {
+  "obs": "val",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "val.dup": {
+  "obs": "val",
+  "brk": "dup",
+  "status": "form",
+  "existing": [
+   "K7.count_once",
+   "K7.unique_id",
+   "K7.revision_monotone",
+   "K21.pagination_edges",
+   "K27.pipeline_drift"
+  ],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "val.stale": {
+  "obs": "val",
+  "brk": "stale",
+  "status": "form",
+  "existing": [
+   "K5.deleted_not_found",
+   "K21.cache_staleness",
+   "K27.pipeline_drift",
+   "K4.stable_identity_across_resend"
+  ],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "val.partial": {
+  "obs": "val",
+  "brk": "partial",
+  "status": "form",
+  "existing": [
+   "K1.class_membership",
+   "K11.counts_add_up",
+   "K1.enum_coverage",
+   "K22.partial_failure_visible"
+  ],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "val.leak": {
+  "obs": "val",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K14.cross_principal",
+   "K16.isolation_reach"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "val.race": {
+  "obs": "val",
+  "brk": "race",
+  "status": "form",
+  "existing": [
+   "K1.invariance_twin"
+  ],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "val.silent": {
+  "obs": "val",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "val.nondet": {
+  "obs": "val",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [
+   "K1.invariance_twin",
+   "K1.purity",
+   "K25.nondeterministic_output"
+  ],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "val.unbound": {
+  "obs": "val",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [
+   "K1.size_bound"
+  ],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "val.identity": {
+  "obs": "val",
+  "brk": "identity",
+  "status": "form",
+  "existing": [
+   "K7.no_false_merge",
+   "K7.no_false_split",
+   "K7.unique_id",
+   "K17.unicode_normalisation",
+   "K4.stable_identity_across_resend"
+  ],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "val.lossy": {
+  "obs": "val",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [
+   "K1.lossy_conversion",
+   "K1.roundtrip"
+  ],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "val.nonidem": {
+  "obs": "val",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [
+   "K1.idempotence"
+  ],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "val.boundary": {
+  "obs": "val",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [
+   "K1.boundary_numeric",
+   "K1.class_membership",
+   "K12.limit_value",
+   "K18.numeric_precision",
+   "K21.pagination_edges"
+  ],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "val.orphan": {
+  "obs": "val",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "val.overreach": {
+  "obs": "val",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "sig.missing": {
+  "obs": "sig",
+  "brk": "missing",
+  "status": "form",
+  "existing": [
+   "K2.each_refusal_reason",
+   "K6.fault_injected",
+   "K11.evidence_required",
+   "K11.source_of_observation",
+   "K14.missing_auth_each_route",
+   "K15.legal_transitions"
+  ],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "sig.extra": {
+  "obs": "sig",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K1.never_raises"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "sig.wrong": {
+  "obs": "sig",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K2.each_refusal_reason",
+   "K2.total_over_record",
+   "K2.refusal_names_reason",
+   "K6.dropped_after_commit",
+   "K10.error_contained",
+   "K20.cli_contract",
+   "K22.degraded_dependency"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "sig.reorder": {
+  "obs": "sig",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "sig.dup": {
+  "obs": "sig",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "sig.stale": {
+  "obs": "sig",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "sig.partial": {
+  "obs": "sig",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "sig.leak": {
+  "obs": "sig",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "sig.race": {
+  "obs": "sig",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "sig.silent": {
+  "obs": "sig",
+  "brk": "silent",
+  "status": "form",
+  "existing": [
+   "K1.never_raises",
+   "K2.total_over_record",
+   "K6.dropped_after_commit",
+   "K1.field_corruption"
+  ],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "sig.nondet": {
+  "obs": "sig",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "sig.unbound": {
+  "obs": "sig",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "sig.identity": {
+  "obs": "sig",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "sig.lossy": {
+  "obs": "sig",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "sig.nonidem": {
+  "obs": "sig",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "sig.boundary": {
+  "obs": "sig",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [
+   "K1.boundary_numeric"
+  ],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "sig.orphan": {
+  "obs": "sig",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "sig.overreach": {
+  "obs": "sig",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [
+   "K14.least_privilege"
+  ],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "state.missing": {
+  "obs": "state",
+  "brk": "missing",
+  "status": "form",
+  "existing": [
+   "K5.roundtrip_restart",
+   "K9.text_not_lost"
+  ],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "state.extra": {
+  "obs": "state",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K1.purity",
+   "K2.no_side_effect_on_refusal"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "state.wrong": {
+  "obs": "state",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K15.legal_transitions"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "state.reorder": {
+  "obs": "state",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "state.dup": {
+  "obs": "state",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "state.stale": {
+  "obs": "state",
+  "brk": "stale",
+  "status": "form",
+  "existing": [
+   "K5.rebuild_equals_live",
+   "K5.deleted_not_found",
+   "K5.record_before_effect",
+   "K15.terminal_state"
+  ],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "state.partial": {
+  "obs": "state",
+  "brk": "partial",
+  "status": "form",
+  "existing": [
+   "K2.no_side_effect_on_refusal",
+   "K5.torn_write",
+   "K5.record_before_effect",
+   "K5.lost_update"
+  ],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "state.leak": {
+  "obs": "state",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K4.effects_only_as_intents",
+   "K5.overlay_not_base",
+   "K14.least_privilege"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "state.race": {
+  "obs": "state",
+  "brk": "race",
+  "status": "form",
+  "existing": [
+   "K5.lost_update"
+  ],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "state.silent": {
+  "obs": "state",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "state.nondet": {
+  "obs": "state",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "state.unbound": {
+  "obs": "state",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "state.identity": {
+  "obs": "state",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "state.lossy": {
+  "obs": "state",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [
+   "K5.roundtrip_restart",
+   "K17.schema_compat"
+  ],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "state.nonidem": {
+  "obs": "state",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "state.boundary": {
+  "obs": "state",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "state.orphan": {
+  "obs": "state",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [
+   "K10.no_residue"
+  ],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "state.overreach": {
+  "obs": "state",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "order.missing": {
+  "obs": "order",
+  "brk": "missing",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "order.extra": {
+  "obs": "order",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "order.reorder": {
+  "obs": "order",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [
+   "K1.order_rule",
+   "K4.order_by_priority",
+   "K7.order_preserved",
+   "K7.revision_monotone",
+   "K4.delivery_guarantees"
+  ],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "order.dup": {
+  "obs": "order",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "order.stale": {
+  "obs": "order",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "order.partial": {
+  "obs": "order",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "order.leak": {
+  "obs": "order",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "order.race": {
+  "obs": "order",
+  "brk": "race",
+  "status": "form",
+  "existing": [
+   "K7.order_preserved"
+  ],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "order.silent": {
+  "obs": "order",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "order.nondet": {
+  "obs": "order",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [
+   "K24.search_ranking"
+  ],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "order.unbound": {
+  "obs": "order",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "order.identity": {
+  "obs": "order",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "order.lossy": {
+  "obs": "order",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "order.nonidem": {
+  "obs": "order",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "order.boundary": {
+  "obs": "order",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "order.orphan": {
+  "obs": "order",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "order.overreach": {
+  "obs": "order",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "time.missing": {
+  "obs": "time",
+  "brk": "missing",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "time.extra": {
+  "obs": "time",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "time.wrong": {
+  "obs": "time",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K13.clock_zone_dst",
+   "K13.floating_vs_absolute"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "time.reorder": {
+  "obs": "time",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "time.dup": {
+  "obs": "time",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "time.stale": {
+  "obs": "time",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "time.partial": {
+  "obs": "time",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "time.leak": {
+  "obs": "time",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "time.race": {
+  "obs": "time",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "time.silent": {
+  "obs": "time",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "time.nondet": {
+  "obs": "time",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "time.unbound": {
+  "obs": "time",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [
+   "K7.terminates"
+  ],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "time.identity": {
+  "obs": "time",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "time.lossy": {
+  "obs": "time",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "time.nonidem": {
+  "obs": "time",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "time.boundary": {
+  "obs": "time",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [
+   "K13.expiry_boundary"
+  ],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "time.orphan": {
+  "obs": "time",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "time.overreach": {
+  "obs": "time",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "file.missing": {
+  "obs": "file",
+  "brk": "missing",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "file.extra": {
+  "obs": "file",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "file.wrong": {
+  "obs": "file",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "file.reorder": {
+  "obs": "file",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "file.dup": {
+  "obs": "file",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "file.stale": {
+  "obs": "file",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "file.partial": {
+  "obs": "file",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "file.leak": {
+  "obs": "file",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K3.log_and_file_scan",
+   "K10.data_dirs_apart",
+   "K19.file_edge"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "file.race": {
+  "obs": "file",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "file.silent": {
+  "obs": "file",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "file.nondet": {
+  "obs": "file",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "file.unbound": {
+  "obs": "file",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "file.identity": {
+  "obs": "file",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "file.lossy": {
+  "obs": "file",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "file.nonidem": {
+  "obs": "file",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "file.boundary": {
+  "obs": "file",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [
+   "K19.file_edge"
+  ],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "file.orphan": {
+  "obs": "file",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [
+   "K10.no_residue"
+  ],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "file.overreach": {
+  "obs": "file",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "msg.missing": {
+  "obs": "msg",
+  "brk": "missing",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "msg.extra": {
+  "obs": "msg",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K16.egress_probe"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "msg.wrong": {
+  "obs": "msg",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K6.fault_injected",
+   "K20.cli_contract"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "msg.reorder": {
+  "obs": "msg",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "msg.dup": {
+  "obs": "msg",
+  "brk": "dup",
+  "status": "form",
+  "existing": [
+   "K4.retry_after_unknown"
+  ],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "msg.stale": {
+  "obs": "msg",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "msg.partial": {
+  "obs": "msg",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "msg.leak": {
+  "obs": "msg",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K10.listener_address"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "msg.race": {
+  "obs": "msg",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "msg.silent": {
+  "obs": "msg",
+  "brk": "silent",
+  "status": "form",
+  "existing": [
+   "K10.error_contained"
+  ],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "msg.nondet": {
+  "obs": "msg",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "msg.unbound": {
+  "obs": "msg",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "msg.identity": {
+  "obs": "msg",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "msg.lossy": {
+  "obs": "msg",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "msg.nonidem": {
+  "obs": "msg",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "msg.boundary": {
+  "obs": "msg",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "msg.orphan": {
+  "obs": "msg",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "msg.overreach": {
+  "obs": "msg",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "count.missing": {
+  "obs": "count",
+  "brk": "missing",
+  "status": "form",
+  "existing": [
+   "K4.delivery_guarantees"
+  ],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "count.extra": {
+  "obs": "count",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K4.disabled_never",
+   "K4.first_arrival_gate",
+   "K15.entry_exit_effects",
+   "K16.execution_probe",
+   "K16.egress_probe",
+   "K9.target_binding",
+   "K9.input_mode"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "count.dup": {
+  "obs": "count",
+  "brk": "dup",
+  "status": "form",
+  "existing": [
+   "K4.once_only",
+   "K4.once_after_restart",
+   "K7.count_once",
+   "K4.retry_after_unknown",
+   "K4.delivery_guarantees"
+  ],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "count.stale": {
+  "obs": "count",
+  "brk": "stale",
+  "status": "form",
+  "existing": [
+   "K4.once_after_restart"
+  ],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "count.partial": {
+  "obs": "count",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "count.leak": {
+  "obs": "count",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K4.effects_only_as_intents",
+   "K2.interface_whitelist"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "count.race": {
+  "obs": "count",
+  "brk": "race",
+  "status": "form",
+  "existing": [
+   "K4.concurrent_calls"
+  ],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "count.nondet": {
+  "obs": "count",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "count.unbound": {
+  "obs": "count",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "count.identity": {
+  "obs": "count",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "count.nonidem": {
+  "obs": "count",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "count.boundary": {
+  "obs": "count",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "count.orphan": {
+  "obs": "count",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "count.overreach": {
+  "obs": "count",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [
+   "K2.interface_whitelist"
+  ],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "abs.extra": {
+  "obs": "abs",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K3.seed_forbidden",
+   "K3.nested_and_encoded"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "abs.stale": {
+  "obs": "abs",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "abs.partial": {
+  "obs": "abs",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "abs.leak": {
+  "obs": "abs",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K3.output_scan",
+   "K3.nested_and_encoded"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "abs.race": {
+  "obs": "abs",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "abs.silent": {
+  "obs": "abs",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "abs.nondet": {
+  "obs": "abs",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "abs.identity": {
+  "obs": "abs",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "abs.nonidem": {
+  "obs": "abs",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "abs.boundary": {
+  "obs": "abs",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "abs.orphan": {
+  "obs": "abs",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "abs.overreach": {
+  "obs": "abs",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "log.missing": {
+  "obs": "log",
+  "brk": "missing",
+  "status": "form",
+  "existing": [
+   "K26.observability"
+  ],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "log.extra": {
+  "obs": "log",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "log.wrong": {
+  "obs": "log",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "log.reorder": {
+  "obs": "log",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "log.dup": {
+  "obs": "log",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "log.stale": {
+  "obs": "log",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "log.partial": {
+  "obs": "log",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "log.leak": {
+  "obs": "log",
+  "brk": "leak",
+  "status": "form",
+  "existing": [
+   "K3.log_and_file_scan"
+  ],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "log.race": {
+  "obs": "log",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "log.silent": {
+  "obs": "log",
+  "brk": "silent",
+  "status": "form",
+  "existing": [
+   "K26.observability"
+  ],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "log.nondet": {
+  "obs": "log",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "log.unbound": {
+  "obs": "log",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "log.identity": {
+  "obs": "log",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "log.lossy": {
+  "obs": "log",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "log.nonidem": {
+  "obs": "log",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "log.boundary": {
+  "obs": "log",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "log.orphan": {
+  "obs": "log",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "log.overreach": {
+  "obs": "log",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "limit.extra": {
+  "obs": "limit",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "limit.wrong": {
+  "obs": "limit",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "limit.reorder": {
+  "obs": "limit",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "limit.dup": {
+  "obs": "limit",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "limit.stale": {
+  "obs": "limit",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "limit.partial": {
+  "obs": "limit",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "limit.leak": {
+  "obs": "limit",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "limit.race": {
+  "obs": "limit",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "limit.silent": {
+  "obs": "limit",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "limit.nondet": {
+  "obs": "limit",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "limit.unbound": {
+  "obs": "limit",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [
+   "K1.size_bound",
+   "K12.bound_at_scale",
+   "K7.terminates",
+   "K12.cumulative_cap"
+  ],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "limit.identity": {
+  "obs": "limit",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "limit.lossy": {
+  "obs": "limit",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "limit.nonidem": {
+  "obs": "limit",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "limit.boundary": {
+  "obs": "limit",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [
+   "K12.limit_value",
+   "K12.cumulative_cap"
+  ],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "limit.orphan": {
+  "obs": "limit",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [
+   "K10.no_residue"
+  ],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "limit.overreach": {
+  "obs": "limit",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "view.missing": {
+  "obs": "view",
+  "brk": "missing",
+  "status": "form",
+  "existing": [
+   "K9.selection_kept",
+   "K9.no_hidden_item",
+   "K9.text_not_lost",
+   "K23.accessibility",
+   "K9.feature_reachable_by_pointer"
+  ],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "view.extra": {
+  "obs": "view",
+  "brk": "extra",
+  "status": "form",
+  "existing": [
+   "K9.input_mode"
+  ],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "view.wrong": {
+  "obs": "view",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K12.no_overlap_at_size",
+   "K22.degraded_dependency",
+   "K23.accessibility",
+   "K9.target_binding",
+   "K9.dangling_reference",
+   "K9.dependency_loss",
+   "K9.row_recycling"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "view.reorder": {
+  "obs": "view",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "view.dup": {
+  "obs": "view",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "view.stale": {
+  "obs": "view",
+  "brk": "stale",
+  "status": "form",
+  "existing": [
+   "K9.stale_response",
+   "K9.row_recycling"
+  ],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "view.partial": {
+  "obs": "view",
+  "brk": "partial",
+  "status": "form",
+  "existing": [
+   "K22.partial_failure_visible"
+  ],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "view.leak": {
+  "obs": "view",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "view.race": {
+  "obs": "view",
+  "brk": "race",
+  "status": "form",
+  "existing": [
+   "K9.stale_response"
+  ],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "view.silent": {
+  "obs": "view",
+  "brk": "silent",
+  "status": "form",
+  "existing": [
+   "K9.failure_visible",
+   "K9.dependency_loss"
+  ],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "view.nondet": {
+  "obs": "view",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "view.unbound": {
+  "obs": "view",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "view.identity": {
+  "obs": "view",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "view.lossy": {
+  "obs": "view",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "view.nonidem": {
+  "obs": "view",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "view.boundary": {
+  "obs": "view",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "view.orphan": {
+  "obs": "view",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "view.overreach": {
+  "obs": "view",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "signal.missing": {
+  "obs": "signal",
+  "brk": "missing",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "signal.extra": {
+  "obs": "signal",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "signal.wrong": {
+  "obs": "signal",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "signal.reorder": {
+  "obs": "signal",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "signal.dup": {
+  "obs": "signal",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "signal.stale": {
+  "obs": "signal",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "signal.partial": {
+  "obs": "signal",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "signal.leak": {
+  "obs": "signal",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "signal.race": {
+  "obs": "signal",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "signal.silent": {
+  "obs": "signal",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "signal.nondet": {
+  "obs": "signal",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "signal.unbound": {
+  "obs": "signal",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "signal.identity": {
+  "obs": "signal",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "signal.lossy": {
+  "obs": "signal",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "signal.nonidem": {
+  "obs": "signal",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "signal.boundary": {
+  "obs": "signal",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "signal.orphan": {
+  "obs": "signal",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "signal.overreach": {
+  "obs": "signal",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "struct.missing": {
+  "obs": "struct",
+  "brk": "missing",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.missing",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "struct.extra": {
+  "obs": "struct",
+  "brk": "extra",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.extra",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "struct.wrong": {
+  "obs": "struct",
+  "brk": "wrong",
+  "status": "form",
+  "existing": [
+   "K17.schema_compat"
+  ],
+  "generic": "G2.wrong",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "struct.reorder": {
+  "obs": "struct",
+  "brk": "reorder",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.reorder",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "struct.dup": {
+  "obs": "struct",
+  "brk": "dup",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.dup",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "struct.stale": {
+  "obs": "struct",
+  "brk": "stale",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.stale",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness",
+   "Return"
+  ]
+ },
+ "struct.partial": {
+  "obs": "struct",
+  "brk": "partial",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.partial",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "struct.leak": {
+  "obs": "struct",
+  "brk": "leak",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.leak",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "struct.race": {
+  "obs": "struct",
+  "brk": "race",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.race",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "struct.silent": {
+  "obs": "struct",
+  "brk": "silent",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.silent",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "struct.nondet": {
+  "obs": "struct",
+  "brk": "nondet",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nondet",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "struct.unbound": {
+  "obs": "struct",
+  "brk": "unbound",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.unbound",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "struct.identity": {
+  "obs": "struct",
+  "brk": "identity",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.identity",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "struct.lossy": {
+  "obs": "struct",
+  "brk": "lossy",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.lossy",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin",
+   "Witness"
+  ]
+ },
+ "struct.nonidem": {
+  "obs": "struct",
+  "brk": "nonidem",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.nonidem",
+  "fires": "mech",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Invariant twin"
+  ]
+ },
+ "struct.boundary": {
+  "obs": "struct",
+  "brk": "boundary",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.boundary",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Witness"
+  ]
+ },
+ "struct.orphan": {
+  "obs": "struct",
+  "brk": "orphan",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.orphan",
+  "fires": "mech-if-example",
+  "rubric": [
+   "Positive",
+   "Adverse twin"
+  ]
+ },
+ "struct.overreach": {
+  "obs": "struct",
+  "brk": "overreach",
+  "status": "form",
+  "existing": [],
+  "generic": "G2.overreach",
+  "fires": "fill",
+  "rubric": [
+   "Positive",
+   "Adverse twin",
+   "Return"
+  ]
+ },
+ "abs.missing": {
+  "obs": "abs",
+  "brk": "missing",
+  "status": "impossible",
+  "why": "absence is checked over the whole output; it fails only by the forbidden thing being present (extra, leak)"
+ },
+ "abs.reorder": {
+  "obs": "abs",
+  "brk": "reorder",
+  "status": "impossible",
+  "why": "absence is checked over the whole output; it fails only by the forbidden thing being present (extra, leak)"
+ },
+ "abs.dup": {
+  "obs": "abs",
+  "brk": "dup",
+  "status": "impossible",
+  "why": "absence is checked over the whole output; it fails only by the forbidden thing being present (extra, leak)"
+ },
+ "abs.wrong": {
+  "obs": "abs",
+  "brk": "wrong",
+  "status": "impossible",
+  "why": "absence is checked over the whole output; it fails only by the forbidden thing being present (extra, leak)"
+ },
+ "abs.lossy": {
+  "obs": "abs",
+  "brk": "lossy",
+  "status": "impossible",
+  "why": "absence is checked over the whole output; it fails only by the forbidden thing being present (extra, leak)"
+ },
+ "abs.unbound": {
+  "obs": "abs",
+  "brk": "unbound",
+  "status": "impossible",
+  "why": "absence is checked over the whole output; it fails only by the forbidden thing being present (extra, leak)"
+ },
+ "order.wrong": {
+  "obs": "order",
+  "brk": "wrong",
+  "status": "impossible",
+  "why": "order is a relation between items; a wrong item is observed on val or msg"
+ },
+ "limit.missing": {
+  "obs": "limit",
+  "brk": "missing",
+  "status": "impossible",
+  "why": "a floor that is not met is a wrong value on limit; a missing resource is observed on state or sig"
+ },
+ "count.wrong": {
+  "obs": "count",
+  "brk": "wrong",
+  "status": "impossible",
+  "why": "an effect count is an integer on a spy; payload faults are observed on the effect payload (msg or val), a swallowed failure on sig or log"
+ },
+ "count.reorder": {
+  "obs": "count",
+  "brk": "reorder",
+  "status": "impossible",
+  "why": "an effect count is an integer on a spy; payload faults are observed on the effect payload (msg or val), a swallowed failure on sig or log"
+ },
+ "count.lossy": {
+  "obs": "count",
+  "brk": "lossy",
+  "status": "impossible",
+  "why": "an effect count is an integer on a spy; payload faults are observed on the effect payload (msg or val), a swallowed failure on sig or log"
+ },
+ "count.silent": {
+  "obs": "count",
+  "brk": "silent",
+  "status": "impossible",
+  "why": "an effect count is an integer on a spy; payload faults are observed on the effect payload (msg or val), a swallowed failure on sig or log"
+ }
+}
