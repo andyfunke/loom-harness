@@ -5,13 +5,13 @@ const { positions } = require('./patrons');
 const { LIMITS } = require('./limits');
 const { makeRecord, rawSave } = require('./telemetry');
 
-function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null }) {
+function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
   let calls = 0, stored = 0;
   const log = [];
   const records = [];
   const store = (prefix, body) => { const name = `${prefix}-${stored++}`; pending[name] = body; return name; };
   let pending = {};
-  const ctx = { specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, setReport: (b) => { handle.report = b; } };
+  const ctx = { specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, observer, setReport: (b) => { handle.report = b; } };
 
   async function model(code, pos, frame, info) {
     let refused = null;
@@ -24,6 +24,19 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
         throw new Error(`the prompt for ${code} does not fit the ${contextLength}-token window`);
       }
       calls += 1;
+      if (observer) {
+        try {
+          observer.emit('check.observed', {
+            event_id: `${info.invocationId || 'call'}:model:${calls}:${attempt + 1}`,
+            invocation: info.invocationId,
+            position: code,
+            attempt: attempt + 1,
+            producer: 'loom-model',
+            occurrence: frame && frame.address,
+            ticket: frame && frame.ticket,
+          });
+        } catch { /* model path stays independent of the viewer */ }
+      }
       let sent = 0, lastAlive = 0;
       // An endpoint that is not local has no thinking switch Via can rely on: drop the ask and say so in the record.
       const dropThinking = !!req.thinking && conn.provider !== 'local';
@@ -62,6 +75,9 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
     const code = info.code, frame = info.frame, pos = library[code];
     if (!pos) throw new Error(`${code} is not filled yet (no module for it)`);
     pending = {};
+    ctx.invocationId = info.invocationId || null;
+    ctx.position = code;
+    ctx.frame = frame;
     const base = { ticket: frame.ticket, evidence: code, output: frame.output, value: null, consumed: true, current: true, revision: frame.revision, claim: frame.address };
     let extra;
     if (pos.kind === 'code') extra = await pos.run(frame, ctx);

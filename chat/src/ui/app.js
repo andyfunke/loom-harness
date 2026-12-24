@@ -137,6 +137,8 @@ function wire() {
   $t('project-run').addEventListener('click', () => run(openRun));
   $t('run-start').addEventListener('click', () => run(startRun));
   $t('run-stop').addEventListener('click', () => run(stopRun));
+  document.getElementById('inspect-atlas').addEventListener('click', () => run(() => window.throughwayHost.inspect()));
+  document.getElementById('open-atlas-recording').addEventListener('click', () => run(() => window.throughwayHost.recording()));
 
   // settings panel
   $t('provider-select').addEventListener('change', () => {

@@ -237,7 +237,7 @@
    "kind": "part",
    "slug": "src/main/main.js",
    "owner": "core",
-   "revision": "ff7a463b270cb08b120e499f2eec5816dbaee1c3dbf942bfe2ea5fafac7e8cf7"
+   "revision": "189123b34d1629cf4abbc32edc48edbec9f14881eae405949ffa0d4ac76f4c1c"
   },
   {
    "key": "via:a455a03394ddd121ac74",
@@ -279,14 +279,14 @@
    "kind": "part",
    "slug": "src/main/make/host.js",
    "owner": "via.rails",
-   "revision": "348a6fce77da8a238d2ba8f49b3992b54f7699cee6b20e158e6f017bb5d59152"
+   "revision": "ecf4872549cd231d06ec0d55a934d4b19712ee6deeb63af18e6d7c88ba43a6ff"
   },
   {
    "key": "via:5920c5b55fa033284074",
    "kind": "part",
    "slug": "src/main/make/job.js",
    "owner": "via.rails",
-   "revision": "c7605f8abafb2460fc7fcd65dbf1f1ce5b828626c18226180e75ee91913ba7e6"
+   "revision": "59c43d8969ebb36a3c3e3c1b412c989ebce6abccc4e4a78c46edd9842b11691e"
   },
   {
    "key": "via:283d0b05e879285f862e",
@@ -342,7 +342,7 @@
    "kind": "part",
    "slug": "src/main/make/patrons/files.js",
    "owner": "via.rails",
-   "revision": "28707d7a21ae3e3d67759cfba6a3631b16654999b800f745c1e281ae5589d806"
+   "revision": "7bca8e877328f895a9f7325c88d065700590657fbb3a0b71c6cfa4a12ef51879"
   },
   {
    "key": "via:c919d28cb2b176c76d74",
@@ -412,7 +412,7 @@
    "kind": "part",
    "slug": "src/main/make/runs.js",
    "owner": "via.rails",
-   "revision": "0a762779d782b34c2c750ead81a1e12535d9584c96cef2ac0d591d453faab11c"
+   "revision": "14b42a175bfa074e4a2b3f612a09ed9c60440788100124474090824aec1c8f87"
   },
   {
    "key": "via:d48b97bde70653044e92",
@@ -440,7 +440,7 @@
    "kind": "part",
    "slug": "src/main/preload.js",
    "owner": "core",
-   "revision": "5b91a3b00a8d55309d78aee443c030f6b0dab6712a1d8c5ccd47eed5affbd233"
+   "revision": "f4708e4ce983aaa52237a6238deac152925abbd8e9f69a03a49d6f85d77b5126"
   },
   {
    "key": "via:670c7e165da85e423778",
@@ -464,11 +464,95 @@
    "revision": "5148110085eb5dc956e3bef1b21a30af042b32250ea8dc80bf5115750c99cbf5"
   },
   {
+   "key": "via:3d536aeeb0557de82982",
+   "kind": "part",
+   "slug": "src/main/throughway/contract.js",
+   "owner": "core",
+   "revision": "e37e77ffe0b609044b06b4d04ef1a6df6780b993b096f19208b76d61937129cd"
+  },
+  {
+   "key": "via:bd932b0efe80e1bf38a6",
+   "kind": "part",
+   "slug": "src/main/throughway/journal.js",
+   "owner": "core",
+   "revision": "ccaa9395cb232065df44b78596146d5ded670c8f214d5285a972edac13221c95"
+  },
+  {
+   "key": "via:c013e22ac1ff0b5acdd8",
+   "kind": "part",
+   "slug": "src/main/throughway/observe.js",
+   "owner": "core",
+   "revision": "9b5257280640e091437e91a7824e4231c24cb40539c96234cbe249d7d3a29ba8"
+  },
+  {
+   "key": "via:6ae04afe13e32f4fa444",
+   "kind": "part",
+   "slug": "src/main/throughway/paths.js",
+   "owner": "core",
+   "revision": "1df057e71bba82bf351beb5672a4b373cb8f8ffd5cfe25fb5f9ddd9cabd3efca"
+  },
+  {
+   "key": "via:f8e33f51d078b8b4e07d",
+   "kind": "part",
+   "slug": "src/main/throughway/preload.js",
+   "owner": "core",
+   "revision": "9632159c1e416466cb60ef75609618b184883bb27e8c859e8a9347cb555e1e34"
+  },
+  {
+   "key": "via:d6145b8482a3579d5319",
+   "kind": "part",
+   "slug": "src/main/throughway/project.js",
+   "owner": "core",
+   "revision": "5e01d6a5ebbd91ff22251a4dc9e1b1d4a59f746ce78c8494a92248b6b3267a0d"
+  },
+  {
+   "key": "via:d10a0ae1e5391f28f5e1",
+   "kind": "part",
+   "slug": "src/main/throughway/recording.js",
+   "owner": "core",
+   "revision": "9d058dfa65f448188d8260e2dbf75bbd96ffbcf7780c72cc70cc2862bc064e62"
+  },
+  {
+   "key": "via:fd77e4b31f4b82cff2e6",
+   "kind": "part",
+   "slug": "src/main/throughway/window.js",
+   "owner": "core",
+   "revision": "a99193d8c59359938c753c52d3d0c5a83fd82e86590d5b6a77ed2f83e6506c60"
+  },
+  {
+   "key": "via:86865e2711f4924c577e",
+   "kind": "part",
+   "slug": "src/throughway/atlas/index.html",
+   "owner": "core",
+   "revision": "cd30fd9a06146a6a438fdaecd27729c8403493d51e95a474d25c8dc2c543b40d"
+  },
+  {
+   "key": "via:b65139ffd71cae46621a",
+   "kind": "part",
+   "slug": "src/throughway/atlas/integrate.js",
+   "owner": "core",
+   "revision": "99bc81225da14ac45ca90f44821fe08a89b6a91e87532d39511bad2984bf2b98"
+  },
+  {
+   "key": "via:2e7e74e2c814500bc98f",
+   "kind": "part",
+   "slug": "src/throughway/atlas/io.json",
+   "owner": "core",
+   "revision": "7d12f4d6f1b273a199a610033f4710591a341d977c57085451c1b495f48cdf32"
+  },
+  {
+   "key": "via:9be6242a6554135f9c6a",
+   "kind": "part",
+   "slug": "src/throughway/atlas/rail.json",
+   "owner": "core",
+   "revision": "3761261f6f2252123eef32377af86e819bb3e31346f6b64c0199648cad8b0fb6"
+  },
+  {
    "key": "via:0d340a6c614463751149",
    "kind": "part",
    "slug": "src/ui/app.js",
    "owner": "core",
-   "revision": "2092bb106362146d3fcf0e6a8dc841e9766d25db530b43147e8b990d0a519da9"
+   "revision": "8a08d05aa34d3725db95091add74383eb440906b77c6f8d9072b94e61b406500"
   },
   {
    "key": "via:1963f27deb27187e571d",
@@ -496,7 +580,7 @@
    "kind": "part",
    "slug": "src/ui/index.html",
    "owner": "core",
-   "revision": "9195d3998b9fd004d2d7a87a479e64a52818bc39953c5a89143846a6b0618832"
+   "revision": "74ce54d0cff636ac0fc6d8653faff728e6b4bda3cfe796919200e196743b4bd0"
   },
   {
    "key": "via:7778945fbb6cebbdfa5a",

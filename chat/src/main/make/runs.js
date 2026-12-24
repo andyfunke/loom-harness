@@ -8,9 +8,11 @@ require('../providers'); // registers the bundled providers
 const engineLock = require('./engine-lock.json');
 const { redact } = require('./redact');
 const { view } = require('./runview');
+const { createObserver } = require('../throughway/observe');
 
-function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = require('./job').modes.engine, now = Date.now }) {
+function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = require('./job').modes.engine, now = Date.now, observerFactory = createObserver }) {
   const runs = new Map();
+  const observers = new Map();
   const secrets = new Map(); // run id -> [key], memory only
   const engineDir = path.join(dataDir, 'engine');
   const runsDir = path.join(dataDir, 'runs');
@@ -54,6 +56,11 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
     fs.mkdirSync(dir, { recursive: true });
     const specPath = path.join(dir, 'spec.md');
     fs.writeFileSync(specPath, file.text);
+    let observer = null;
+    try {
+      observer = observerFactory({ runDir: dir, runId: id, workspace: 'loom', pins: { rail_revision: '268f0c4', engine: engineLock.commit }, now });
+      observers.set(id, observer);
+    } catch { observer = null; }
     const job = { mode: 'engine', specPath, jobDir: path.join(dir, 'job'), engineDir, box: process.env.VIA_BOX === 'none' ? 'none' : process.platform === 'win32' ? 'wsl' : 'mac',
       baseUrl: c.baseUrl, maxCalls: 60, approveHosts: ['raw.githubusercontent.com'], preflight: !conn, ...(c.local ? { flavor: c.flavor } : { contextLength: null }) };
     if (process.env.VIA_PYTHON) job.python = process.env.VIA_PYTHON;
@@ -65,6 +72,7 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
     tell(s, { event: 'start' });
     const deps = {
       ...(conn ? { conn } : {}),
+      observer,
       onPosition: (p) => {
         const i = s.positions.findIndex((x) => x.code === p.code && x.outcome === 'working');
         if (i >= 0) s.positions[i] = { ...p }; else s.positions.push({ ...p });
@@ -93,6 +101,10 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
     save(s);
     try { fs.writeFileSync(path.join(runsDir, s.id, 'report.json'), JSON.stringify(clean(s.id, s.report), null, 2)); } catch { /* kept in memory */ }
     if (active && active.id === s.id) active = null;
+    const observer = observers.get(s.id);
+    if (observer) {
+      try { observer.close(s.status); } catch { /* a viewer or journal must not change the run outcome */ }
+    }
     tell(s, { event: 'end', status: s.status });
   }
 
@@ -108,7 +120,13 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
   const list = (projectId) => [...runs.values()].filter((s) => s.projectId === projectId).sort((a, b) => b.startedMs - a.startedMs || b.id.localeCompare(a.id)).map((s) => get(s.id));
   const engineStatus = () => ({ present: enginePresent(), pinned: engineLock.commit, host: 'raw.githubusercontent.com' });
 
-  return { start, stop, get, list, engineStatus };
+  const observerOf = (id) => observers.get(id) || null;
+  const lastRunId = () => {
+    const rows = [...runs.values()].sort((a, b) => b.startedMs - a.startedMs || b.id.localeCompare(a.id));
+    return rows[0] ? rows[0].id : null;
+  };
+
+  return { start, stop, get, list, engineStatus, observerOf, lastRunId, runsDir: () => runsDir };
 }
 
 module.exports = { createRuns };

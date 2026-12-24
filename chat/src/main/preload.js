@@ -3,3 +3,7 @@ contextBridge.exposeInMainWorld('via', {
   call: (method, args) => ipcRenderer.invoke('via', method, args),
   onEvent: (fn) => ipcRenderer.on('via-event', (_e, value) => fn(value)),
 });
+contextBridge.exposeInMainWorld('throughwayHost', {
+  inspect: () => ipcRenderer.invoke('throughway-host', 'inspect'),
+  recording: () => ipcRenderer.invoke('throughway-host', 'recording'),
+});

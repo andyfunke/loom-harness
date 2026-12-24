@@ -10,5 +10,6 @@ Loom's own files and changes:
 - `chat/scripts/pin-engine.js` (pins the engine to a commit and writes `engine-lock.json`) and `chat/scripts/prove-wiring.js` (drives the pinned engine once against a scripted stand-in model).
 - `chat/test/fixtures/scripted-model.js`: a scripted stand-in for a model and its judges. It is a script, not a real judgment.
 - New tests beside the base ones: `run-*.test.js`, `pin-engine.test.js` and `test/e2e/run-window.spec.js`.
+- Throughway inspection: `chat/src/main/throughway/` (observation contract, journal, projection, recording), Atlas window files under `chat/src/throughway/atlas/`, observer hooks in `runs.js`, `job.js`, `host.js` and `patrons/files.js`, and tests `throughway*.test.js` plus `test/e2e/throughway-atlas.spec.js`. The model used in those proofs is a scripted stand-in, not a real judgment.
 
 `SHA256SUMS` lists the sha256 of every tracked file except itself (`sha256sum -c SHA256SUMS` checks it).
