@@ -26,7 +26,29 @@ function witness(module) {
 }
 
 // The reply for one position. Anything not scripted is a refusal that names itself.
-function reply(system, user) {
+const LABEL = 'SCRIPTED STAND-IN, not a real judgment';
+// A judge position answered from a script. In 'refuse' mode the judge always refuses, so a run must stop on it.
+function judge(system, user, mode) {
+  if (system.startsWith('You are Megistus, judging one gate')) {
+    if (mode === 'refuse') return JSON.stringify({ G1: 'FAIL', G2: 'PASS', G3: 'PASS', G4: 'PASS', G5: 'PASS', G6: 'PASS', notes: `${LABEL}: refused on purpose`, spec_gaps: [] });
+    return JSON.stringify({ G1: 'PASS', G2: 'PASS', G3: 'PASS', G4: 'PASS', G5: 'PASS', G6: 'PASS', notes: LABEL, spec_gaps: [] });
+  }
+  if (system.startsWith('You are an independent examiner')) {
+    if (mode === 'refuse') return JSON.stringify({ no_material_defect: false, summary: `${LABEL}: refused on purpose`, findings: [{ id: 'F1', owner: 'wordfreq', text: LABEL }] });
+    return JSON.stringify({ no_material_defect: true, summary: LABEL, findings: [] });
+  }
+  if (system.startsWith('You are Lovelace')) {
+    const sel = /"decision":"dispatch","imminent":"([^"]*)","epochal":"([^"]*)"/.exec(user);
+    if (/^Phase: select/.test(user) && sel) return JSON.stringify({ decision: 'dispatch', imminent: sel[1], epochal: sel[2] });
+    if (mode === 'refuse') return JSON.stringify({ decision: 'repeat', counterexample: `${LABEL}: refused on purpose`, new_premise: 'none' });
+    return JSON.stringify({ decision: 'accept' });
+  }
+  return null;
+}
+
+function reply(system, user, mode = 'pass') {
+  const j = judge(system, user, mode);
+  if (j) return j;
   const module = (/The module under test is ([\w]+\.py)/.exec(user) || /Write ([\w]+\.py)/.exec(user) || [])[1] || 'wordfreq.py';
   if (system.startsWith('You list the test cases')) return tree();
   if (system.startsWith('You write the tests')) return block('tests/test_wordfreq.py', read('good_tests.py')) + block('tests/test_wordfreq.witness.json', witness(module));
@@ -35,7 +57,7 @@ function reply(system, user) {
   return 'ERR: no scripted reply for this position';
 }
 
-async function start({ holdFirstModelCall = false } = {}) {
+async function start({ holdFirstModelCall = false, judge: judgeMode = 'pass' } = {}) {
   const state = { requests: [], holdFirstModelCall, held: false };
   let release = () => {};
   const gate = new Promise((r) => { release = r; });
@@ -63,7 +85,7 @@ async function start({ holdFirstModelCall = false } = {}) {
         await gate;
         if (closed) return;
       }
-      const text = reply(system, user);
+      const text = reply(system, user, judgeMode);
       const input = Math.ceil((system.length + user.length) / 4), output = Math.ceil(text.length / 4);
       r.writeHead(200, { 'content-type': 'text/event-stream' });
       if (native) {

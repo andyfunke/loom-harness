@@ -15,8 +15,8 @@ let sharedEngine = null; // the first test downloads the pinned engine; the othe
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
-async function open({ withEngine = true, hold = false } = {}) {
-  const stub = await scripted.start({ holdFirstModelCall: hold });
+async function open({ withEngine = true, hold = false, judge = 'pass' } = {}) {
+  const stub = await scripted.start({ holdFirstModelCall: hold, judge });
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'via-run-'));
   homes.push(home);
   if (withEngine && sharedEngine) fs.cpSync(sharedEngine, path.join(home, 'engine'), { recursive: true });
@@ -52,12 +52,30 @@ test('T-E1 Run drives the pinned engine and every position is answered or shown'
       await expect(c.T('run-banner')).toBeVisible();
       await expect(c.T('run-report')).toContainText('held at');
     }
+    // The model and the judges are a script here (scripted stand-in), not a real judgment.
+    await expect(c.T('run-status')).toHaveText('finished');
+    expect(rows.some((r) => /^horus\.deliver: code/.test(r))).toBe(true);
     await expect(c.T('run-report')).toContainText(/Canaries: (not placed|\d+ raised)/);
     await expect(c.T('run-report')).toContainText('Receipts: not computed');
     await expect(c.T('run-stop')).toBeHidden();
     sharedEngine = path.join(c.home, 'engine');
     fs.cpSync(sharedEngine, sharedEngine + '-kept', { recursive: true });
     sharedEngine = sharedEngine + '-kept';
+  } finally { await c.end(); }
+});
+
+test('T-E5 when the scripted judge refuses, the run stops on it and delivers nothing', async () => {
+  test.setTimeout(300000);
+  const c = await open({ judge: 'refuse' });
+  try {
+    await addModel(c.page, c.stub.url.replace(/\/v1$/, ''), 'scripted');
+    await projectWithSpec(c);
+    await c.T('project-run').click();
+    await c.T('run-start').click();
+    await expect(c.T('run-status')).toContainText('held', { timeout: 240000 });
+    const rows = await c.T('run-positions').locator('li').allTextContents();
+    expect(rows.some((r) => /^horus\.deliver/.test(r))).toBe(false);
+    await expect(c.T('run-report')).toContainText('refused on purpose');
   } finally { await c.end(); }
 });
 
