@@ -25,7 +25,9 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
       }
       calls += 1;
       let sent = 0, lastAlive = 0;
-      const r = await call({ conn, system: req.system, user, maxTokens: req.maxTokens, schema: req.schema, thinking: req.thinking, stallMs: limits.stallMs, wallMs: limits.perCallMs, signal: info.signal,
+      // An endpoint that is not local has no thinking switch Via can rely on: drop the ask and say so in the record.
+      const dropThinking = !!req.thinking && conn.provider !== 'local';
+      const r = await call({ conn, system: req.system, user, maxTokens: req.maxTokens, schema: req.schema, thinking: dropThinking ? undefined : req.thinking, stallMs: limits.stallMs, wallMs: limits.perCallMs, signal: info.signal,
         onProgress: (n) => { if (n - sent >= 100) { sent = n; info.activity('token'); } },
         // Any sign of life, a first token or thinking text, tells the engine the call is not silent.
         onAlive: () => { const t = Date.now(); if (!lastAlive || t - lastAlive >= (limits.aliveMs ?? 5000)) { lastAlive = t; info.activity('token'); } } });
@@ -35,7 +37,7 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
         address: frame.address, ticket: frame.ticket, revision: frame.revision, promptChars: req.system.length + user.length, replyChars: r.text.length,
         contextLimit: contextLength || null, stopReason: r.stop || (r.cut ? 'length' : null),
         ...(rawDir ? { promptSha: rawSave(rawDir, `SYSTEM:\n${req.system}\n\nUSER:\n${user}`), replySha: rawSave(rawDir, r.text) } : {}) };
-      const finish = (ended, refusal = null) => { records.push(makeRecord({ ...rec, ended, refusal })); };
+      const finish = (ended, refusal = null) => { records.push({ ...makeRecord({ ...rec, ended, refusal }), ...(dropThinking ? { thinking_note: 'not controllable on this endpoint' } : {}) }); };
       log.push({ position: code, call: calls, ms: r.ms, tokens_in: r.usage ? r.usage.input : null, tokens_out: r.usage ? r.usage.output : null, tps: r.tps ?? null, stop: r.stop, cut: !!r.cut });
       emit({ kind: 'model-call', position: code, call: calls, stop: r.stop, ms: r.ms, usage: r.usage });
       if (r.stop === 'user' || r.stop === 'engine' || info.signal.aborted) {
