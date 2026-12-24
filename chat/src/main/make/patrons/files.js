@@ -32,7 +32,11 @@ const testgen = {
   kind: 'model',
   request: (f, ctx) => {
     const e = epochOf(f, ctx);
-    const cases = ctx.cases[f.scope] ? JSON.stringify(ctx.cases[f.scope]) : '(none)';
+    const root = f.operator === 'megistus.root_integration_testgen';
+    const ids = f.archimedes && f.archimedes.cases && typeof f.archimedes.cases === 'object' && !Array.isArray(f.archimedes.cases) ? f.archimedes.cases : null;
+    const cases = ids
+      ? 'CASES (JSON):\n' + JSON.stringify(Object.keys(ids).sort().map((id) => ({ case: id, title: Array.isArray(ids[id]) ? ids[id][3] : '', spec: Array.isArray(ids[id]) ? ids[id][2] : '' })), null, 1) + '\nEND OF CASES'
+      : (ctx.cases[f.scope] ? JSON.stringify(ctx.cases[f.scope]) : '(none)');
     return {
       system: 'You write the tests for a specification, and for each test a right answer and a wrong answer. You write no product code outside witness files. Reply with file blocks only.',
       user: `${ctx.direction('megistus.testgen') || ''}\n\n` +
@@ -41,7 +45,9 @@ const testgen = {
         `Test names are test_r<N>_<what> for the rule R<N> they check, and the witness TEST_ID is module.Class.method, the path under tests dotted (test_NAME.Class.method).\n` +
         `Witness format, exact:\n${ctx.bornDoc || ''}\n` +
         `A wrong answer must be a believable implementation that returns a wrong value, so the test fails by an assertion. A right answer must make the test pass. A test must fail against an empty implementation and never skip.\n` +
-        `Cases to cover (each witness entry names its case in a "case" field): ${cases}\n\nSPEC:\n${ctx.specText}`,
+        `Cases to cover: write at least one test for every case. Set the "case" field of each witness entry to the "case" value, copied exactly, of the case that test covers. A case that no witness entry names is refused.\n` +
+        (root ? 'File names: this writer\'s files are tests/test_NAME_root.py and tests/test_NAME_root.witness.json, so they never replace the other writer\'s files; the witness TEST_ID starts with test_NAME_root.\n' : '') +
+        `${cases}\n\nSPEC:\n${ctx.specText}`,
       maxTokens: 4000,
       thinking: 'on',
     };
