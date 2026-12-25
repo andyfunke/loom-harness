@@ -7,6 +7,7 @@ const LIMITS = {
   stallMs: 60000,
   retries: 3,
   calls: 60,
+  breakCalls: 150,
   runMs: 90 * 60 * 1000,
   failureTextChars: 1500,
   testRunMs: 60000,

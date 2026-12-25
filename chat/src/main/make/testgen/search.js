@@ -47,11 +47,24 @@ function worker(file) {
   const wrong = (t) => wrongTypeValues(t);
   const witness = (i, kindId) => { const base = kindId.split(/[#+]/)[0]; const k = (KINDS[params[i].type] || []).find((x) => x.id === base); if (!k) return []; return valuesFor(spec, params[i], i, k).map((v) => v.value); };
   const elems = params.map((p, i) => (p.type === 'list' ? elementsFrom(spec, i) : []));
+  // string values taken from the worked examples, with the variants a rule may care about (case, padding, empty)
+  const leaves = []; const walkL = (v) => { if (typeof v === 'string') leaves.push(v); else if (Array.isArray(v)) v.forEach(walkL); else if (v && typeof v === 'object') Object.values(v).forEach(walkL); };
+  walkL(spec.examples.map((e) => e.args));
+  const leafPool = [...new Set(leaves.flatMap((x) => [x, x.toUpperCase(), ' ' + x + ' ', x.slice(0, 1).toUpperCase() + x.slice(1)]).concat(['', ' ', 'a@x.test', 'B@X.TEST', ' c@x.test']))].filter((x) => x.length < 80);
+  const mutate = (v) => {
+    if (typeof v === 'string') return rnd() < 0.35 && leafPool.length ? pick(leafPool) : v;
+    if (typeof v === 'boolean') return rnd() < 0.2 ? !v : v;
+    if (typeof v === 'number' && Number.isInteger(v)) return rnd() < 0.1 ? v + (rnd() < 0.5 ? 1 : -1) : v;
+    if (Array.isArray(v)) return v.map(mutate);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mutate(x)]));
+    return v;
+  };
   const genParam = (i) => {
     const p = params[i]; const r = rnd();
     if (p.type === 'str') {
       if (r < 0.04) return pick(wrong('str'));
       if (r < 0.09) { const K = 5 + Math.floor(rnd() * 300); const w = []; for (let k = 0; k < K; k++) { let t = ''; const L = 1 + Math.floor(rnd() * 4); for (let j = 0; j < L; j++) t += 'abcdefghijklmnopqrstuvwxyz'[Math.floor(rnd() * 26)]; w.push(t); } return w.join(' '); }
+      if (r < 0.2 && leafPool.length) return pick(leafPool);
       if (r < 0.34) return pick(strPool);
       if (r < 0.64) { const n = 1 + Math.floor(rnd() * 4); let s = pick(strPool); for (let k = 1; k < n; k++) s += pick(seps) + pick(strPool); return s; }
       const L = Math.floor(rnd() * 12); let s = ''; for (let k = 0; k < L; k++) s += pick(alphabet); return s;
@@ -65,7 +78,7 @@ function worker(file) {
     if (p.type === 'list') {
       if (r < 0.05) return pick(wrong('list'));
       const el = elems[i]; if (!el.length) return [];
-      const n = Math.floor(rnd() * 6); const out = []; for (let k = 0; k < n; k++) out.push(JSON.parse(JSON.stringify(pick(el)))); return out;
+      const n = Math.floor(rnd() * 6); const out = []; for (let k = 0; k < n; k++) out.push(out.length && rnd() < 0.2 ? mutate(JSON.parse(JSON.stringify(pick(out)))) : mutate(JSON.parse(JSON.stringify(pick(el))))); return out;
     }
     return null;
   };

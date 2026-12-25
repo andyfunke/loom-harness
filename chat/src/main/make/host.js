@@ -6,7 +6,7 @@ const { LIMITS } = require('./limits');
 const { makeRecord, rawSave } = require('./telemetry');
 
 function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', enumerateBy = 'code', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
-  let calls = 0, stored = 0;
+  let calls = 0, stored = 0, breakCalls = 0;
   const log = [];
   const records = [];
   const store = (prefix, body) => { const name = `${prefix}-${stored++}`; pending[name] = body; return name; };
@@ -84,7 +84,13 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
     else if (pos.kind === 'hybrid') {
       // code first; the model is asked only for what code cannot settle, each ask validated like any model position
       ctx.alive = () => info.activity('token');
-      ctx.askModel = async (req, parse, label) => { const r = await model(`${code}`, { request: () => req, parse }, frame, info); ctx.lastCall = r.callNo; return r.value; };
+      // Calls that write broken calculators for the break check have a budget of their own, so they never use up the calls the run needs to write code.
+      ctx.askModel = async (req, parse, label) => {
+        const isBreak = /^break/.test(String(label || '')); const before = calls;
+        if (isBreak && breakCalls >= (limits.breakCalls ?? 150)) throw new Error('break-check call limit: ' + (limits.breakCalls ?? 150) + ' calls used');
+        try { const r = await model(`${code}`, { request: () => req, parse }, frame, info); ctx.lastCall = r.callNo; return r.value; }
+        finally { if (isBreak) { breakCalls += calls - before; calls = before; } }
+      };
       extra = { evidence: code, actor: 'code', ...(await pos.run(frame, ctx)) };
     }
     else {
