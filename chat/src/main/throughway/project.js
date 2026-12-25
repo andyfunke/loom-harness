@@ -40,16 +40,11 @@ function project(journalSnap, { lag = 2, idleMs = 100, nowMs = Date.now(), grant
     err.code = 'CURSOR_GRANT';
     throw err;
   }
-  const buffer = createBuffer({ lag, idleMs });
-  const released = [];
-  for (const event of journalSnap.events) released.push(...buffer.push(event, Number(event.observed_at) || 0));
-  if (journalSnap.status && journalSnap.status !== 'running') released.push(...buffer.end(journalSnap.head));
-  else released.push(...buffer.tick((Number(journalSnap.events.at(-1)?.observed_at) || 0) + idleMs));
-
   const visible = [];
   const replay = createBuffer({ lag, idleMs });
   for (const event of journalSnap.events) visible.push(...replay.push(event, Number(event.observed_at) || 0));
   if (journalSnap.status !== 'running') visible.push(...replay.end(journalSnap.head));
+  else visible.push(...replay.tick(nowMs));
 
   const files = new Map();
   const bindings = [];
@@ -106,11 +101,21 @@ function project(journalSnap, { lag = 2, idleMs = 100, nowMs = Date.now(), grant
     records: pairs.map((p) => ({ kind: 'atlas.route', route: p.route, record: p })),
     issues: pairs.length ? [] : [{ kind: 'route-unverified', detail: 'Route unverified' }],
   };
+  for (const event of visible) {
+    if (!['healing.fire','healing.read'].includes(event.kind) || event.run !== journalSnap.run) continue;
+    const p = event.payload;
+    if (!p || typeof p !== 'object' || Array.isArray(p) || (p.run_id && p.run_id !== event.run)) {
+      construction.issues.push({kind:'unbound-healing',event_id:event.event_id});
+      continue;
+    }
+    construction.records.push({source:'throughway',location:event.seq,run:event.run,kind:event.kind,
+      record:{...p,kind:event.kind,run_id:event.run}});
+  }
   const artifact = {
     schema: 'chiron.atlas.snapshot/v1',
     captured_at: new Date(nowMs).toISOString(),
     sources: [{ kind: 'throughway-artifact', run: journalSnap.run }],
-    records: [...files.values()].map((f) => ({ kind: 'artifact.file', path: f.path, digest: f.digest, generation: f.generation, invocation: f.invocation })),
+    records: [...files.values()].map((f) => ({ kind: 'artifact.file', run: f.run, workspace: f.workspace, epoch: f.epoch, path: f.path, digest: f.digest, generation: f.generation, invocation: f.invocation })),
     issues: files.size ? [] : [{ kind: 'empty', detail: 'No generated files' }],
   };
 

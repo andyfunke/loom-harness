@@ -23,17 +23,17 @@ function createAtlasHost({ dataDir, runs, now = Date.now }) {
     return path.join(dataDir, 'runs', id);
   }
 
-  function liveSnapshot() {
+  function liveSnapshot(cursor = '0') {
     if (replay) return replay.checkpoint;
     const id = currentRunId();
     if (!id) return { status: 'none', files: [], bindings: [], gaps: [], route_label: 'Route unverified', head: '0', displayed: '0' };
     const observer = runs.observerOf && runs.observerOf(id);
     if (observer && observer.snapshot) {
-      try { return observer.snapshot({ grant: grant && grant.id, grantRun: id, runId: id }); } catch { /* fall through to disk */ }
+      try { return observer.snapshot({ grant: grant && grant.id, grantRun: id, runId: id, cursor }); } catch { /* fall through to disk */ }
     }
     const existing = openExisting(runDir(id), id);
     if (!existing) return { run: id, status: 'unknown', files: [], bindings: [], gaps: [], route_label: 'Route unverified' };
-    try { return existing.snapshot({ grantRun: id, runId: id }); }
+    try { return existing.snapshot({ grantRun: id, runId: id, cursor }); }
     finally { existing.close(); }
   }
 
@@ -41,7 +41,7 @@ function createAtlasHost({ dataDir, runs, now = Date.now }) {
     if (!atlasWin || atlasWin.isDestroyed()) throw new Error('no atlas window');
     if (event.sender !== atlasWin.webContents) throw new Error('untrusted sender');
     if (event.senderFrame && event.senderFrame !== atlasWin.webContents.mainFrame) throw new Error('untrusted frame');
-    if (!grant || now() > grant.expires) throw new Error('grant expired');
+    if (!grant || now() >= grant.expires) throw new Error('grant expired');
   }
 
   ipcMain.handle('throughway', async (event, method, arg) => {
@@ -53,18 +53,28 @@ function createAtlasHost({ dataDir, runs, now = Date.now }) {
       }
       if (method === 'snapshot') return { ok: true, data: liveSnapshot() };
       if (method === 'observe') {
-        const snap = liveSnapshot();
         const after = typeof arg === 'string' ? arg : '0';
         const { cmpSeq } = require('./contract');
-        const events = (snap.observe || []).filter((e) => after === '0' || cmpSeq(e.seq, after) > 0);
+        if (after !== '0') cmpSeq(after, after);
+        const snap = liveSnapshot(after);
+        const source = replay?.events?.length ? replay.events : snap.observe || [];
+        const events = source.filter(e => (!replay || (e.run === snap.run && snap.displayed && snap.displayed !== '0' &&
+          cmpSeq(e.seq,snap.displayed)<=0)) && (after === '0' || cmpSeq(e.seq,after)>0));
         return { ok: true, data: { events: events.slice(0, 256), displayed: snap.displayed, head: snap.head } };
       }
-      if (method === 'select') return { ok: true, data: arg || null };
+      if (method === 'select') {
+        const snap = liveSnapshot();
+        const selected = (snap.files || []).filter(f => ['path','digest','invocation','workspace','epoch','generation'].every(k => f[k] === arg?.[k]));
+        if (!arg || arg.run !== snap.run || arg.head !== snap.head || arg.replay !== !!replay ||
+            selected.length !== 1 || selected[0].run !== snap.run) throw new Error('Stale or ambiguous selection');
+        const { path, digest, invocation, epoch, generation } = selected[0];
+        return { ok: true, data: { run: snap.run, path, digest, invocation, epoch, generation } };
+      }
       if (method === 'export') {
         if (!grant || !grant.exportAllowed) throw new Error('export not granted');
         const snap = liveSnapshot();
         const id = currentRunId();
-        const existing = id ? openExisting(runDir(id), id) : null;
+        const existing = id && !replay ? openExisting(runDir(id), id) : null;
         const events = existing ? existing.events() : (replay ? replay.events : []);
         if (existing) existing.close();
         const text = exportRecording({
@@ -90,9 +100,15 @@ function createAtlasHost({ dataDir, runs, now = Date.now }) {
 
   async function openAtlas({ runId, allowExport = false, recording = null } = {}) {
     const id = runId || (runs.lastRunId && runs.lastRunId());
+    if (atlasWin && !atlasWin.isDestroyed() && grant && grant.runId === id && replay === recording &&
+        now() < grant.expires && grant.exportAllowed === (allowExport === true)) {
+      atlasWin.focus();
+      return {runId:id,permission:grant.permission,expiry:grant.expires};
+    }
     replay = recording;
     grant = { id: 'grant-' + now().toString(36), runId: id, expires: now() + GRANT_MS, exportAllowed: allowExport === true, permission: 'read-only' };
     if (atlasWin && !atlasWin.isDestroyed()) {
+      await atlasWin.loadFile(path.join(__dirname, '..', '..', 'throughway', 'atlas', 'index.html'));
       atlasWin.focus();
       return { runId: id, permission: grant.permission, expiry: grant.expires };
     }
@@ -119,7 +135,7 @@ function createAtlasHost({ dataDir, runs, now = Date.now }) {
   async function openRecording(filePath) {
     const text = fs.readFileSync(filePath, 'utf8');
     const payload = importRecording(text);
-    const checkpoint = payload.checkpoint || project({
+    const checkpoint = payload.checkpoint?.construction && payload.checkpoint?.artifact ? payload.checkpoint : project({
       run: payload.manifest && payload.manifest.run,
       head: String((payload.events || []).length),
       status: payload.state && payload.state.status,

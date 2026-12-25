@@ -98,6 +98,8 @@ test('idle flush, missing final sequence, cancel, late and disconnected viewer',
   let view = project(j.snapshot(), { nowMs: 1, lag: 2, idleMs: 100 });
   assert.equal(view.displayed, '0');
   view = project({ ...j.snapshot(), status: 'running' }, { nowMs: 200, lag: 2, idleMs: 100 });
+  assert.equal(view.displayed, '2');
+  assert.deepEqual(view.observe.map(e=>e.event_id), ['a','c']);
   j.mark('stopped');
   view = project(j.snapshot(), { nowMs: 300 });
   assert.equal(view.status, 'stopped');

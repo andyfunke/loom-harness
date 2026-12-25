@@ -65,6 +65,7 @@ f31a1c80579615b3fdc4c7a60a2ff53ff519c567a9c4cd68912e8926a1b74534  ./chat/package
 cbc510490e57a1629710f1d557ad80faa84bd609d2fddb45d9ae69a0351a1541  ./chat/playwright.config.js
 a16bcc237a767a27c81338f43015b6cf6a29ba01b3ffe7b0a29c976a357df113  ./chat/scripts/keys.js
 6364b964094485e580c58c4baeed368893640dff130b5c8ff00da17528f0e186  ./chat/scripts/lock.js
+1e8991c2d7097b136ed1148ebb55be06c7a16448b89e3c37897a04c8081341e5  ./chat/scripts/pin-atlas.cjs
 d4dd667780943454a0ed7af57c71a0b2e9a3aca547b6bf5659f3bee513a19b27  ./chat/scripts/pin-engine.js
 d5f8a92a5e963aa5774926fc146a1209f8094c1ae7768b2471106913829a8c5a  ./chat/scripts/prove-wiring.js
 d8656d2f3db644c3e5b0e338458bbbf9d0152f763ad5b22590ff2d77f0218a70  ./chat/scripts/surface.js
@@ -143,12 +144,13 @@ d5a7b974cc8489af5a717f68a0390222c5d71e7ce8ae09631e6e87300217989f  ./chat/src/mai
 843a3d07f57f739b5bfe4afc5ade6c0e8ae78bf285629ceeb4855b5e06f75527  ./chat/src/main/throughway/observe.js
 55c89ea1bcb4cd7c79f1b330a5ebb4c178e97a71eb45735fd1199847fecee99a  ./chat/src/main/throughway/paths.js
 696f78ee54b52ccf6d9648ae60d57fccbe72b6ca9ab8fc1615f4c0dcd2545bfc  ./chat/src/main/throughway/preload.js
-9af180db264f1f782273777b0f0801d1c7e9fb01367e40011f25556071782660  ./chat/src/main/throughway/project.js
+4548efe206a29a1fa5480dde41c2d51d562687f77c47175f1989f06da77e6077  ./chat/src/main/throughway/project.js
 f070bd9860444790ad33d6ce9c7b9413f2adc83641d6215990bfbf1b353f7b16  ./chat/src/main/throughway/recording.js
-ee67771ca54741a6b92fb20721ab8803aab2ac844401b2346b0a4da89642c753  ./chat/src/main/throughway/window.js
-b0820ece6c410e3f07e6d06d5b25c71be460c3036b0ffe3a87fb64692196648c  ./chat/src/throughway/atlas/index.html
-bddc71bb5b4d30167dd79c99ecd61ea6bc9f871bc6fc525f1934313b44a5ce36  ./chat/src/throughway/atlas/integrate.js
+795ea75c58134298877007215f414015d3a258b834169c3014cba75d86a8680e  ./chat/src/main/throughway/window.js
+9c021519c5e2f8aa22633980ee88e67ece64456b2c942300fc6fdbb935f18d01  ./chat/src/throughway/atlas/index.html
+d2ea54942338a1e9df5a807972b8c71e2d297c7e03379b93a8facbfc04793a49  ./chat/src/throughway/atlas/integrate.js
 6b9eda6d2b3c7b123e85fe340604ca87e67ffdae748d0d9c55e632a0afd0945b  ./chat/src/throughway/atlas/io.json
+f84c37ddaf258347253e2d82fa3b892757bd6a5922e98c100dd7549fe75ecd74  ./chat/src/throughway/atlas/pin.json
 a3444dae25a8f0b61fd947dba6458b9434f09afd0c2354c831e14748672f206b  ./chat/src/throughway/atlas/rail.json
 bd7d7d945f5ffa1df3395c38dbe8923465fc7bfce8b8167cc78eaccf507ed717  ./chat/src/ui/app.js
 e2517aef74db8b0b0386ed0f1e0354f7a50f1337ccb0fa0fff097980a590d7af  ./chat/src/ui/base.js
@@ -161,6 +163,8 @@ e245e8e01640b1f86472a87e48e2fc47c2a06b93745a95c7c7efd8b2649f8030  ./chat/src/ui/
 e6e5ba3b78b3417d0ac999bb4c507c7345660a6979547251d5d075e4f7a75cf2  ./chat/src/ui/settings.js
 d98a4b3283d8d1fa863b5a8294273c2dd643e16ae0e533472167e3d8baa6757d  ./chat/src/ui/style.css
 b58149c5a088c6bb2e311e199e6d71f4a76cc30ad471a5c81d087a692402e35f  ./chat/src/ui/tree.js
+17b08206f7e0037e73d07bda5b678de846d241fdab07c55bedf2185dae459073  ./chat/test/e2e/atlas-native.cjs
+5c6e396da7362d6fe707128d3e4562434c6b2c1cabacad3f52c625aa08586611  ./chat/test/e2e/atlas_host.py
 495f7b8d40f74d94544ce55c41dec73b3ece66ed3f6de6ac70337a6dbd697b7e  ./chat/test/e2e/attach.spec.js
 a40443b896ae4a4115e57827d919898105b542ba92cfd9badb6c0960424789a4  ./chat/test/e2e/chat.spec.js
 1709c1bad049b74a5e3e5f36cc95cfaf572fc4b349fd3cf3c9534759a1e96235  ./chat/test/e2e/extra-copy-code.spec.js
@@ -243,7 +247,8 @@ d43d56ae6cddc457778c9dfc765a58806249ac841b3f8725bd7ef64feb113d73  ./chat/test/un
 6885626e7f3566a6bd085eaee89e5fae6b8b8ca47abde38904d765e0745df1e4  ./chat/test/unit/throughway-contract-extra.test.js
 47b89201242f44eac845938e8a12c9440b34176d04ec5ecb30f460384254aea8  ./chat/test/unit/throughway-gap-view.test.js
 ce8561c5717e163557eae2b1f6b787bd3b204cc38f70f6d9fb7332e779ffb0a4  ./chat/test/unit/throughway-gap.test.js
-9aa3cf9bb65f5a28844dd9c86f712f68e8fffa39984d20642e900cb912f1bcdd  ./chat/test/unit/throughway-journal.test.js
+00997aa8848fd9b3842a311dae5fbe3aed123bd97e91158538ed9f02e900f47d  ./chat/test/unit/throughway-host.test.js
+e859653ebcf29fcb5654478840f104eda3d5a6bec792bcbd1ddf5d4e9dda54f0  ./chat/test/unit/throughway-journal.test.js
 79483fe400ff475104070617027cec7b01b6fb1c4e9c6ead258cf7b12b70052b  ./chat/test/unit/throughway-observe.test.js
 20add0ec6eba2e76643b101cea11f029deb3ca029229ce67144c8b380c02fba8  ./chat/test/unit/throughway-replay.test.js
 29714dda012227e6c4c15df8b0e17c11f425f62c26ff6dfc86b44bb2ada007c5  ./chat/test/unit/throughway.test.js
