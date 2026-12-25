@@ -75,7 +75,8 @@ async function runTestgen(frame, ctx, files) {
     poolA = pool1.concat(nb); ansA = ans1.concat(ansNb);
   }
   const vetPool = poolA.map((c) => c.args), vetAns = ansA;
-  const applies = (line, args, answer) => { const c = poolA.find((x) => canon(x.args) === canon(args)) || { args }; return [...closes(spec, ob.list, c, answer)].some((k) => byKey[k] && byKey[k].rule === line); };
+  const ruleShown = new Map(); poolA.forEach((c, i) => { const a = ansA[i]; ruleShown.set(canon(c.args), new Set(a && a.answer ? [...closes(spec, ob.list, c, a.answer)].map((k) => byKey[k] && byKey[k].rule) : [])); });
+  const applies = (line, args) => { const r = ruleShown.get(canon(args)); return !!r && r.has(line); };
   brk.vet(breaks, vetPool, vetAns, applies);
   const usable = brk.usableLines(breaks);
   const sepCache = new Map();
@@ -126,7 +127,8 @@ async function runTestgen(frame, ctx, files) {
   report.asked = [...open].filter((k) => askedKinds.has(String(byKey[k].kind).split('#')[0])).map((k) => ({ key: k, ...byKey[k], reason: 'the spec does not say how this character counts; asked of the person' }));
   const askedKeys = new Set(report.asked.map((a) => a.key));
   // an obligation shown by some input but never separated from a broken calculator is "cannot be told apart", not closed
-  const shown = (k) => seenPool.some(([pl, an]) => pl.some((c, i) => an[i] && an[i].answer && closes(spec, ob.list, c, an[i].answer).has(k)));
+  const shownSet = new Set(); for (const [pl, an] of seenPool) pl.forEach((c, i) => { if (an[i] && an[i].answer) for (const k of closes(spec, ob.list, c, an[i].answer)) shownSet.add(k); });
+  const shown = (k) => shownSet.has(k);
   const rest = [...open].filter((k) => !askedKeys.has(k));
   report.undiscriminated = rest.filter((k) => usable.has(byKey[k].rule) && shown(k)).map((k) => ({ key: k, ...byKey[k], reason: `inputs show it, but no input made a broken version of rule ${byKey[k].rule} answer differently (${breaks.filter((b) => b.line === byKey[k].rule && b.status === 'used').map((b) => b.mode).join(', ')})` }));
   const undKeys = new Set(report.undiscriminated.map((u) => u.key));
