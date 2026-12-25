@@ -17,7 +17,7 @@ function boxArgs({ box, distro, jobDirWsl, jobId, roBinds = [], rwBinds = [], co
   return {
     file: 'wsl.exe',
     args: [
-      '-d', distro, '--cd', '/', '--', 'bwrap', '--die-with-parent', '--unshare-all',
+      ...(distro ? ['-d', distro] : []), '--cd', '/', '--', 'bwrap', '--die-with-parent', '--unshare-all',
       '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/lib', '/lib',
       '--symlink', 'usr/lib64', '/lib64', ...ro,
       '--dev', '/dev', '--proc', '/proc', '--tmpfs', '/tmp',
@@ -65,9 +65,9 @@ async function stopJob({ box, distro, jobId }) {
   if (child) { child.stopRequested(); killTree(child); }
   if (box === 'wsl') {
     await new Promise((r) => setTimeout(r, 1500));
-    const left = () => spawnSync('wsl.exe', ['-d', distro, '--', 'pgrep', '-f', `VIAJOB=${jobId}`], { windowsHide: true, encoding: 'utf8' }).status === 0;
+    const left = () => spawnSync('wsl.exe', [...(distro ? ['-d', distro] : []), '--', 'pgrep', '-f', `VIAJOB=${jobId}`], { windowsHide: true, encoding: 'utf8' }).status === 0;
     if (left()) {
-      spawnSync('wsl.exe', ['-d', distro, '--', 'pkill', '-9', '-f', `VIAJOB=${jobId}`], { windowsHide: true });
+      spawnSync('wsl.exe', [...(distro ? ['-d', distro] : []), '--', 'pkill', '-9', '-f', `VIAJOB=${jobId}`], { windowsHide: true });
       await new Promise((r) => setTimeout(r, 500));
       if (left()) throw new Error('a process of this job is still running');
     }

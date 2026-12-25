@@ -18,6 +18,7 @@ async function openProject(id) {
     project.folder_id == null ? '' : String(project.folder_id));
   renderProjectFiles();
   showView('project');
+  await renderLibrary(id);
 }
 
 function renderProjectFiles() {
@@ -33,6 +34,7 @@ function renderProjectFiles() {
     tid(row, 'project-file-row');
     row.append(el('span', 'file-name', f.name));
     row.append(el('span', 'file-size', fmtSize(f.size)));
+    if(f.generated) row.append(button('Export','export-spec',()=>run(()=>call('exportSpecification',{project:state.projectId,file:f.id}))));
     row.append(button('Delete', 'delete', () => {
       if (!confirm(`Delete ${f.name}?`)) return;
       run(async () => {

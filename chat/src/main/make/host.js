@@ -5,13 +5,13 @@ const { positions } = require('./patrons');
 const { LIMITS } = require('./limits');
 const { makeRecord, rawSave } = require('./telemetry');
 
-function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
+function makeHost({ conn, call = callModel, specText, meta, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
   let calls = 0, stored = 0;
   const log = [];
   const records = [];
   const store = (prefix, body) => { const name = `${prefix}-${stored++}`; pending[name] = body; return name; };
   let pending = {};
-  const ctx = { specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, observer, setReport: (b) => { handle.report = b; } };
+  const ctx = { specText, meta, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, observer, setReport: (b) => { handle.report = b; } };
 
   async function model(code, pos, frame, info) {
     let refused = null;

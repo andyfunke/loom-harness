@@ -11,7 +11,8 @@ const groups = ['folders', 'projects', 'chats', 'sending', 'models', 'settings',
 function createApi({ store, keys, dialog, clipboard, emit, stream = require('./providers').stream, clock, applyTheme = () => {}, resolve, problems = [], runs }) {
   const filesDir = path.join(store.dataDir, 'files');
   // Some providers choose the model at send time (a local server can have switched).
-  const sender = createSender({
+  const library = require('./workshop/library').createLibrary({dataDir:store.dataDir});
+  const sender = createSender({ library,
     store, stream, keys, emit, filesDir, clock,
     needsResolve: (name) => !!registry.get('provider', name)?.resolve,
     resolve: resolve === undefined ? (conn) => registry.get('provider', conn.provider).resolve(conn) : resolve,
@@ -23,11 +24,11 @@ function createApi({ store, keys, dialog, clipboard, emit, stream = require('./p
     return result.canceled ? [] : result.filePaths;
   }
 
-  const fileList = (projectId) => store.projectFiles(projectId).map((f) => ({ id: f.id, name: f.name, size: f.size }));
+  const fileList = (projectId) => store.projectFiles(projectId).map((f) => ({ id: f.id, name: f.name, size: f.size, ...(store.workshopDelivery(projectId,f.id)?{generated:true}:{}) }));
   const none = (value) => (value === undefined ? null : value);
 
-  const ctx = { runs, store, keys, clipboard, applyTheme, problems, sender, picked, choose, fileList, none };
-  const api = {};
+  const ctx = { library, runs, store, keys, clipboard, applyTheme, problems, sender, picked, choose, fileList, none };
+  const api = require('./workshop/bridge').commands({store,dialog,library});
   for (const group of groups) {
     for (const [name, command] of Object.entries(group(ctx))) {
       if (api[name]) throw new Error(`command ${name} is defined twice`);

@@ -10,19 +10,7 @@ const { LIMITS } = require('./limits');
 const { testsPrompt, codePrompt } = require('./prompts');
 const { sha256 } = require('./receipt');
 
-function readSpec(text) {
-  const module_ = /One Python module `(\w+)\.py`/.exec(text)?.[1];
-  const sig = /^\s{4}(\w+)\((.*)\)\s*->/m.exec(text);
-  if (!module_ || !sig) throw new Error('the spec must name `<module>.py` and a signature line like `name(a: int, b: int = 2) -> x`');
-  const params = sig[2].split(',').map((p) => p.trim()).filter(Boolean).map((p) => {
-    const name = p.split(':')[0].split('=')[0].trim();
-    const def = /=\s*(.+)$/.exec(p)?.[1];
-    return def ? `${name}=${def}` : name;
-  });
-  const rules = [...text.matchAll(/^- (R\d+)\./gm)].map((m) => m[1]);
-  if (!rules.length) throw new Error('the spec has no rules named R1, R2, ...');
-  return { module: module_, fn: sig[1], params, rules };
-}
+const { readSpec } = require('./admission');
 
 const held = (gate, reason, extra = {}) => ({ status: 'held', gate, reason, ...extra });
 

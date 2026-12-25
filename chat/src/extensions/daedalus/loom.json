@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "workshop.daedalus",
+  "version": "1.0.0",
+  "purpose": "Allocate architectural responsibilities and delegate implementable contracts.",
+  "inputs": ["features", "io", "constraints", "existingArchitecture"],
+  "parameters": {"focus": {"type": "string", "default": "whole system"}},
+  "echelon": {
+    "primary": "architecture",
+    "read": ["commission", "feature", "contract", "architecture", "module", "implementation"],
+    "transform": ["architecture", "module.boundaries", "interface.internal"]
+  },
+  "preserve": ["public.behavior", "public.io", "independent.install", "ownership"],
+  "effects": [],
+  "steps": [
+    {"id":"obligations","use":"hecate.expand","subject":"architectural obligations"},
+    {"id":"crossings","use":"hecate.expand","subject":"dependencies and failure propagation"},
+    {"id":"economy","use":"hecate.reduce","subject":"independently maintained mechanisms"},
+    {"id":"redraw","use":"hecate.compose","subject":"architecture"},
+    {"id":"delegate","use":"megistus.lower","target":"module contracts"}
+  ],
+  "outputs": ["architecture", "dependencies", "owners", "interfaces", "failureDomains", "assignments", "openDecisions"],
+  "witnesses": ["ownership.complete", "public.io.preserved", "independent.install"],
+  "limits": {"steps": 5, "depth": 1}
+}

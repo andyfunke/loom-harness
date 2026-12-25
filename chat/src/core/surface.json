@@ -10,6 +10,7 @@
   "deleteModel",
   "deleteProject",
   "engineStatus",
+  "exportSpecification",
   "findModels",
   "getChat",
   "getProject",
@@ -34,7 +35,9 @@
   "stopRun",
   "tree",
   "updateChat",
-  "updateProject"
+  "updateProject",
+  "workshopHistory",
+  "workshopSkills"
  ],
  "tables": {
   "attachments": [
@@ -106,11 +109,26 @@
    "id",
    "instructions",
    "name"
+  ],
+  "workshop": [
+   "body",
+   "chat",
+   "generation"
+  ],
+  "workshop_delivery": [
+   "file",
+   "receipt"
+  ],
+  "workshop_events": [
+   "chat",
+   "generation",
+   "record"
   ]
  },
  "events": [
   "delta",
-  "done"
+  "done",
+  "workshop"
  ],
  "env": [
   "VIA_BOX",

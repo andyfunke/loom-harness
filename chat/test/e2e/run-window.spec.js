@@ -6,7 +6,9 @@ const path = require('path');
 const { launch, pickReturns, addModel } = require('./helpers');
 const scripted = require('../fixtures/scripted-model');
 
-process.env.VIA_BOX = 'none';
+// Use the production WSL path on Windows. The pinned engine compares POSIX paths.
+if (process.platform === 'win32') delete process.env.VIA_BOX;
+else process.env.VIA_BOX = 'none';
 process.env.VIA_PYTHON = 'python3';
 const KEY = 'sk-WIRE-TEST-NOT-A-REAL-KEY';
 const SPEC = path.join(__dirname, '..', 'fixtures', 'wordfreq', 'spec.md');

@@ -113,6 +113,7 @@ function createAtlasHost({ dataDir, runs, now = Date.now }) {
       return { runId: id, permission: grant.permission, expiry: grant.expires };
     }
     atlasWin = new BrowserWindow({
+      show: process.env.LOOM_TEST_HIDDEN !== '1',
       width: 1200,
       height: 800,
       webPreferences: {

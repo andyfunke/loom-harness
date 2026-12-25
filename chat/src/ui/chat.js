@@ -79,6 +79,7 @@ function renderChatView(force) {
 
   $t('chat-total').textContent = fmt.totalLine(chat.total);
   updateRunButtons();
+  background(()=>showWorkshop(chat));
   if (stick) scrollDown();
 }
 
@@ -282,7 +283,8 @@ function onDone(ev) {
 
 function onEvent(ev) {
   if (!ev || typeof ev !== 'object') return;
-  if (ev.type === 'delta') onDelta(ev);
+  if (ev.type === 'workshop' && state.chatId===ev.chatId) workshopProgress(ev);
+  else if (ev.type === 'delta') onDelta(ev);
   else if (ev.type === 'done') onDone(ev);
   else if (ev.kind === 'run') onRunEvent(ev);
 }

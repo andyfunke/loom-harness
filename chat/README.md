@@ -1,6 +1,10 @@
-# Via
+# Loom
 
-A bare desktop chat app for Windows and Mac.
+Loom is a project workshop and construction harness built on the Via desktop host. [Read the workshop guide](../docs/WORKSHOP.md) or inspect the [W1 specification](../docs/Loom-W1-Jacquard.md).
+
+Create a project, open its chat and try **Triple Hecate twice**. Inspect the saved revisions above the composer. Activate **Daedalus** from the project library for architecture work, then use **Jacquard the resultant** to produce a project specification. Run is a separate action. Windows construction uses WSL with Python 3.11+ and bubblewrap. The current runner accepts one Python module. Larger specifications remain exportable.
+
+## Desktop host
 
 - Chats and chat folders, projects (instructions and files) and project folders.
 - Attach text, image and PDF files.

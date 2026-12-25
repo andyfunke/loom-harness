@@ -10,7 +10,9 @@ const { redact } = require('./redact');
 const { view } = require('./runview');
 const { createObserver } = require('../throughway/observe');
 
-function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = require('./job').modes.engine, now = Date.now, observerFactory = createObserver }) {
+const { admit } = require('./admission');
+
+function createRuns({ store, deliveryFor = (project, file) => store.workshopDelivery?.(project, file), keys, dataDir, emit = () => {}, runEngineJob = require('./job').modes.engine, now = Date.now, observerFactory = createObserver }) {
   const runs = new Map();
   const observers = new Map();
   const secrets = new Map(); // run id -> [key], memory only
@@ -41,6 +43,8 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
     if (active) throw new Error('a run is already running');
     const file = store.projectFiles(projectId).find((f) => f.id === fileId);
     if (!file || !/\.md$/i.test(file.name)) throw new Error('choose a spec file (.md) from the project');
+    const delivery = deliveryFor(projectId, fileId);
+    const admission = { ...admit(file.text, delivery), projectId, fileId };
     const m = modelId === undefined || modelId === null ? store.defaultModel() : store.getModel(modelId);
     if (!m) throw new Error('no model chosen');
     const c = connectionFor(m);
@@ -61,11 +65,21 @@ function createRuns({ store, keys, dataDir, emit = () => {}, runEngineJob = requ
       observer = observerFactory({ runDir: dir, runId: id, workspace: 'loom', pins: { rail_revision: '268f0c4', engine: engineLock.commit }, now });
       observers.set(id, observer);
     } catch { observer = null; }
-    const job = { mode: 'engine', specPath, jobDir: path.join(dir, 'job'), engineDir, box: process.env.VIA_BOX === 'none' ? 'none' : process.platform === 'win32' ? 'wsl' : 'mac',
+    // Replay only committed ancestry for this delivery. Observer loss is non-fatal.
+    try {
+      for (const step of delivery?.lineage || []) {
+        observer?.emit?.('workshop.step', {
+          event_id: id + ':workshop:' + step.occurrence + ':' + step.index,
+          producer:'loom-workshop', source_revision:step.revision, occurrence:step.occurrence,
+          position:step.use, payload:step
+        });
+      }
+    } catch { /* optional observation */ }
+    const job = { mode: 'engine', admission, specPath, jobDir: path.join(dir, 'job'), engineDir, box: process.env.VIA_BOX === 'none' ? 'none' : process.platform === 'win32' ? 'wsl' : 'mac',
       baseUrl: c.baseUrl, maxCalls: 60, approveHosts: ['raw.githubusercontent.com'], preflight: !conn, ...(c.local ? { flavor: c.flavor } : { contextLength: null }) };
     if (process.env.VIA_PYTHON) job.python = process.env.VIA_PYTHON;
     fs.writeFileSync(path.join(dir, 'job.json'), JSON.stringify(job, null, 2));
-    const s = { id, projectId, specName: file.name, modelId: m.id, status: 'running', startedMs: now(), endedMs: null, positions: [], notFilled: [], error: null, enginePid: null, userStopped: false, report: null };
+    const s = { id, projectId, fileId, specDigest: admission.digest, revision: admission.revision, specName: file.name, modelId: m.id, status: 'running', startedMs: now(), endedMs: null, positions: [], notFilled: [], error: null, enginePid: null, userStopped: false, report: null };
     runs.set(id, s);
     active = { id, eng: null };
     save(s);

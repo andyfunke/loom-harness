@@ -89,7 +89,7 @@ test('a connection with no thinking control drops thinking and records that; a l
       streamFor: () => async () => ({ usage: { input: 1, output: 1 }, cut: false }),
       call: async (o) => { calls.push(o); return { text: '```\n=== FILE tests/test_wordfreq.py ===\nx\n=== END ===\n```', usage: { input: 1, output: 1 }, cut: false, stop: null, error: null, ms: 1, startAt: 1, endAt: 2 }; },
       startEngine: (o) => ({ stop() {}, finished: (async () => {
-        try { await o.handler({ kind: 'frame', id: 2, code: 'megistus.testgen', frame: FRAME, ...quiet() }); } catch { /* the reply may be refused; the call is what is checked */ }
+        try { await o.handler({ kind: 'frame', id: 2, code: 'megistus.testgen', frame: { ...FRAME, archimedes: { cases: { sample: [FRAME.scope, 'root/0', 'R1', 'a case'] } } }, ...quiet() }); } catch { /* the reply may be refused; the call is what is checked */ }
         return { exit: 0, result: { admissions: 1 }, ignored: 0, stopped: false, error: null };
       })() }),
     });

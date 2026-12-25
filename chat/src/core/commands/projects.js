@@ -1,12 +1,12 @@
 // Projects and their files.
 const { readAll } = require('../../main/attach');
 
-module.exports = ({ store, none, choose, fileList }) => ({
+module.exports = ({ library, store, none, choose, fileList }) => ({
   async createProject({ name, folderId }) { return store.createProject(name, folderId); },
   async updateProject({ id, name, instructions, folderId }) {
     return none(store.updateProject(id, { name, instructions, folderId }));
   },
-  async deleteProject({ id }) { return none(store.deleteProject(id)); },
+  async deleteProject({ id }) { library.removeProject(id); return none(store.deleteProject(id)); },
   async getProject({ id }) {
     const project = store.tree().projects.find((p) => p.id === id);
     if (!project) throw new Error('not found');

@@ -129,7 +129,9 @@ function openStore(dataDir, now = Date.now) {
     }));
   }
 
+  const workshop = require('./workshop/journal').journal(db);
   const store = {
+    workshop, workshopDelivery: workshop.delivery,
     dataDir,
 
     tree() {
@@ -349,6 +351,7 @@ function openStore(dataDir, now = Date.now) {
 
     // A reply left streaming when the app stopped becomes interrupted.
     markInterrupted() {
+      workshop.recover();
       db.prepare("UPDATE messages SET status = 'interrupted' WHERE status = 'streaming'").run();
     },
 

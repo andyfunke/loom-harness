@@ -102,6 +102,11 @@ function project(journalSnap, { lag = 2, idleMs = 100, nowMs = Date.now(), grant
     issues: pairs.length ? [] : [{ kind: 'route-unverified', detail: 'Route unverified' }],
   };
   for (const event of visible) {
+    if (event.kind==='workshop.step' && event.run===journalSnap.run && event.payload?.revision===event.source_revision) {
+      const {revision, parent, occurrence, index, use, status, ms, input, output}=event.payload||{};
+      if (revision && use) construction.records.push({source:'throughway',location:event.event_id,
+        record:{kind:event.kind,run_id:event.run,revision,parent,occurrence,index,use,status,ms,input,output}});
+    }
     if (!['healing.fire','healing.read'].includes(event.kind) || event.run !== journalSnap.run) continue;
     const p = event.payload;
     if (!p || typeof p !== 'object' || Array.isArray(p) || (p.run_id && p.run_id !== event.run)) {

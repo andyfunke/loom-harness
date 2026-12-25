@@ -4,6 +4,7 @@
 //                 parse(text, frame, ctx) -> { ok, value } | { ok: false, reason }
 //                 fill(value, frame, ctx) -> { value, records?, ...extra reply fields }
 // A position that is not here is not filled yet: the host stops and names it.
+const { checkRefs } = require('../admission');
 const crypto = require('crypto');
 
 const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
@@ -43,15 +44,23 @@ const positions = {
       maxTokens: 3000,
       schema: CASE_SCHEMA,
     }),
-    parse: (text, f) => {
+    parse: (text, f, ctx) => {
       let tree;
       try { tree = JSON.parse(text); } catch { return { ok: false, reason: 'the reply is not JSON' }; }
       const l = leaves(tree);
       if (!l || !l.length) return { ok: false, reason: 'the tree must be {title, children} down to leaves {title, spec}' };
       if (f.case_limit && l.length > f.case_limit) return { ok: false, reason: `more than ${f.case_limit} cases` };
+      try { checkRefs(ctx?.meta, l.map(c => c.spec)); }
+      catch (e) { return { ok: false, reason: e.message, kind: 'content' }; }
       return { ok: true, value: tree };
     },
-    fill: (tree, f, ctx) => { ctx.cases[f.scope] = tree; return { value: ctx.store('cases', tree), records: true }; },
+    fill: (tree, f, ctx) => {
+      // Bounded enumerations can arrive in several batches. Keep the engine's
+      // per-batch tree intact while reconciling the full set before Testgen.
+      const older = f.case_limit && ctx.cases[f.scope];
+      ctx.cases[f.scope] = older ? { title: 'batches', children: [older, tree] } : tree;
+      return { value: ctx.store('cases', tree), records: true };
+    },
   },
 };
 

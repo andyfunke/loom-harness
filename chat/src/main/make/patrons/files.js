@@ -1,5 +1,6 @@
 // Positions that write or check files. The model returns text in file blocks; code writes the files,
 // runs the checks in the box, and fills `files` with the absolute paths. Nothing is made up by code.
+const { checkRefs } = require('../admission');
 const fs = require('fs');
 const path = require('path');
 const { parseReply, writeInside } = require('../files');
@@ -33,7 +34,8 @@ const epochOf = (f, ctx) => {
 const rootNow = (f, ctx) => f.scope === 'ROOT' && ctx.rootWritten === true;
 const buildDir = (ctx, e) => { const d = path.join(ctx.work, 'build', e); fs.mkdirSync(path.join(d, 'tests'), { recursive: true }); fs.mkdirSync(path.join(d, 'src'), { recursive: true }); return d; };
 const leavesOf = (t) => (t && Array.isArray(t.children) ? t.children.flatMap(leavesOf) : t && t.title && !t.cut ? [t.title] : []);
-const moduleOf = (ctx) => { const m = /`([A-Za-z_][\w]*\.py)`/.exec(ctx.specText); return m ? m[1] : ctx.cards[0] + '.py'; };
+const moduleOf = ctx => (ctx.meta?.module || ctx.cards[0]) + '.py';
+const ruleRefs = t => !t ? [] : Array.isArray(t.children) ? t.children.flatMap(ruleRefs) : [t.spec];
 
 const rootTestgen = {
   kind: 'model',
@@ -50,12 +52,35 @@ const rootTestgen = {
   },
 };
 
+// This check establishes mapping only. Born independently executes the witnesses.
+function checkWitnesses(files, ids) {
+  const remaining = new Set(Object.keys(ids));
+  for (const file of files.filter(x => x.path.endsWith('.witness.json'))) {
+    let tests;
+    try { tests = JSON.parse(file.text).tests; } catch { throw Error('invalid witness JSON: ' + file.path); }
+    const sibling = file.path.replace(/\.witness\.json$/, '.py');
+    if (!files.some(x => x.path === sibling)) throw Error('missing test file ' + sibling);
+    for (const [id, row] of Object.entries(tests || {})) {
+      const key = row?.case;
+      if (typeof key !== 'string' || !Object.hasOwn(ids, key)) throw Error('unknown case for ' + id);
+      const rule = ids[key][2].replaceAll('"', '').trim();
+      const method = id.split('.').at(-1).toLowerCase();
+      if (!method.startsWith('test_' + rule.toLowerCase() + '_')) throw Error('wrong rule for ' + id + ', expected ' + rule);
+      remaining.delete(key);
+    }
+  }
+  if (remaining.size) throw Error('missing witness for ' + [...remaining].join(', '));
+}
+
 const testgen = {
   kind: 'model',
   request: (f, ctx) => {
     const e = epochOf(f, ctx);
     const root = f.operator === 'megistus.root_integration_testgen';
     const ids = f.archimedes && f.archimedes.cases && typeof f.archimedes.cases === 'object' && !Array.isArray(f.archimedes.cases) ? f.archimedes.cases : null;
+    // Archimedes supplies exact occurrence IDs. Never rebuild that roster from generated tests.
+    const refs = ids ? Object.values(ids).map(row => row?.[2]) : ruleRefs(ctx.cases[f.scope]);
+    checkRefs(ctx.meta, refs, true);
     const cases = ids
       ? 'CASES (JSON):\n' + JSON.stringify(Object.keys(ids).sort().map((id) => ({ case: id, title: Array.isArray(ids[id]) ? ids[id][3] : '', spec: Array.isArray(ids[id]) ? ids[id][2] : '' })), null, 1) + '\nEND OF CASES'
       : (ctx.cases[f.scope] ? JSON.stringify(ctx.cases[f.scope]) : '(none)');
@@ -74,11 +99,15 @@ const testgen = {
       thinking: 'on',
     };
   },
-  parse: (text) => {
+  parse: (text, f, ctx) => {
     const p = parseReply(text, { kind: 'files', allowedPaths: [/^tests\/[A-Za-z0-9_.-]+$/], openEnd: true });
     if (!p.ok) return { ok: false, reason: p.reason, kind: 'shape' };
     if (!p.files.some((x) => /\.py$/.test(x.path))) return { ok: false, reason: 'no test file (tests/test_NAME.py)', kind: 'shape' };
     if (!p.files.some((x) => /\.witness\.json$/.test(x.path))) return { ok: false, reason: 'no witness file beside the tests', kind: 'content' };
+    if (ctx?.meta && f.archimedes?.cases) {
+      try { checkWitnesses(p.files, f.archimedes.cases); }
+      catch (e) { return { ok: false, reason: e.message, kind: 'content' }; }
+    }
     return { ok: true, value: p.files };
   },
   fill: (files, f, ctx) => {
@@ -99,7 +128,7 @@ const born = {
     const to = ctx.to || ((p) => p);
     const feature = { name: e, mode: 'new', tests: to(path.join(d, 'tests')), source: [to(root ? cardSrc : path.join(d, 'src'))], modules: [moduleOf(ctx)],
       // A newer Horus names the cases itself in the frame's born record; the enumerated leaves are the older way.
-      cases: f.born && Array.isArray(f.born.cases) ? f.born.cases : leavesOf(ctx.cases[f.scope]).slice(0, 40) };
+      cases: f.born && Array.isArray(f.born.cases) ? f.born.cases : leavesOf(ctx.cases[f.scope]) };
     const featureFile = path.join(d, 'feature.json');
     fs.writeFileSync(featureFile, JSON.stringify(feature));
     const out = path.join(d, 'born-out');
@@ -148,10 +177,13 @@ const lowerCode = {
       user: `${ctx.direction('megistus.lower_code') || ''}\n\nWrite ${moduleOf(ctx)} (Python standard library only) as:\n=== FILE ${moduleOf(ctx)} ===\n...\n=== END ===\n${counter}\nPLAN:\n${plan}\n\nTESTS:\n${readTests(d)}\n${prior ? '\nCURRENT FILES:\n' + prior : ''}\nSPEC:\n${ctx.specText}`,
       maxTokens: 4000, thinking: 'off' };
   },
-  parse: (text) => {
+  parse: (text, f, ctx) => {
     const p = parseReply(text, { kind: 'files', allowedPaths: [/^[A-Za-z0-9_][A-Za-z0-9_./-]*\.py$/], openEnd: true });
     if (!p.ok) return { ok: false, reason: p.reason, kind: 'shape' };
     if (p.files.some((x) => /^tests?\//.test(x.path) || /^test_/.test(x.path))) return { ok: false, reason: 'a test file is not yours to write', kind: 'content' };
+    if (ctx?.meta && (p.files.length !== 1 || p.files[0].path !== moduleOf(ctx))) {
+      return { ok: false, reason: 'expected exactly ' + moduleOf(ctx), kind: 'content' };
+    }
     return { ok: true, value: p.files };
   },
   fill: (files, f, ctx) => {
@@ -194,7 +226,7 @@ const epochQualify = { kind: 'code', run: async (f, ctx) => {
 
 async function centralReport(f, ctx) {
   const to = ctx.to || ((p) => p);
-  const keys = [...new Set(ctx.specText.match(/\bR\d+\b/g) || [])].sort();
+  const keys = ctx.meta?.rules || [...new Set(ctx.specText.match(/\bR\d+\b/g) || [])].sort();
   const cardSrc = (c) => to(path.join(buildDir(ctx, c), 'src'));
   const features = ctx.cards.map((c) => ({ name: c, tests: to(path.join(buildDir(ctx, c), 'tests')), source: [cardSrc(c)], modules: srcFiles(buildDir(ctx, c)), after: [], keys }));
   features.push({ name: 'ROOT', tests: to(path.join(buildDir(ctx, 'ROOT'), 'tests')), source: ctx.cards.map(cardSrc), modules: [...new Set(ctx.cards.flatMap((c) => srcFiles(buildDir(ctx, c))))], after: ctx.cards, keys });

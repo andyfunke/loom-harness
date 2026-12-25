@@ -13,7 +13,8 @@ function setup(job, extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'run-mgr-'));
   const store = openStore(dir);
   const p = store.createProject('p');
-  const spec = store.addProjectFile(p, { name: 'spec.md', size: 5, text: '# spec\n' });
+  const text = fs.readFileSync(path.join(__dirname, '../fixtures/wordfreq/spec.md'), 'utf8');
+  const spec = store.addProjectFile(p, { name: 'spec.md', size: text.length, text });
   const local = store.saveModel({ provider: 'local', model: '', baseUrl: 'http://127.0.0.1:1234/v1', modelOptional: true });
   const events = [];
   // an engine folder that looks present, so the download approval is not asked
@@ -95,7 +96,8 @@ test('a run with no model chosen says so', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'run-mgr-'));
   const store = openStore(dir);
   const p = store.createProject('p');
-  const spec = store.addProjectFile(p, { name: 'spec.md', size: 1, text: 'x' });
+  const text = fs.readFileSync(path.join(__dirname, '../fixtures/wordfreq/spec.md'), 'utf8');
+  const spec = store.addProjectFile(p, { name: 'spec.md', size: text.length, text });
   const runs = createRuns({ store, keys, dataDir: dir, emit() {}, runEngineJob: async () => okResult });
   await assert.rejects(() => runs.start({ projectId: p, fileId: spec }), /no model chosen/);
 });

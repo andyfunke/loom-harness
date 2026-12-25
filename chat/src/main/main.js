@@ -31,10 +31,11 @@ app.whenReady().then(async () => {
   const applyTheme = (theme) => { nativeTheme.themeSource = theme; };
   applyTheme(store.getSetting('theme') || 'system');
   const win = new BrowserWindow({
+    show: process.env.LOOM_TEST_HIDDEN !== '1',
     width: 1100, height: 750,
     minWidth: 640, minHeight: 440,
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#1b1b1a' : '#f7f7f5', // no white flash in dark mode
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false },
+    webPreferences: { backgroundThrottling: process.env.LOOM_TEST_HIDDEN !== '1', preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   const problems = [];
   let ready = Promise.resolve();

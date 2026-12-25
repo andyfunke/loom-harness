@@ -4,7 +4,9 @@ const path = require('path');
 const providers = require('../providers');
 const { callModel } = require('./model');
 const { probe } = require('./probe');
-const { runMake, readSpec } = require('./loop');
+const { runMake } = require('./loop');
+const { admit } = require('./admission');
+const { sha256 } = require('./receipt');
 const { materialize } = require('./package');
 const { startEngine, engineCommand } = require('./line');
 const { boxedLaunch, runInBox } = require('./sandbox');
@@ -39,9 +41,7 @@ async function contextOfDefault(baseUrl) {
   } catch { return null; }
 }
 
-async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
-  const spec = fs.readFileSync(job.specPath, 'utf8');
-  const meta = readSpec(spec);
+async function runEngine(job, conn, deps, { call, contextOf, baseUrl, spec, meta }) {
   const { chironDir, pkgDir } = await (deps.ensurePackage || ensurePackageDefault)(job);
   // The release check runs inside the engine; the box has no network, so its pinned bytes are staged beside the package.
   let batteryDir = null, batteryNote = null;
@@ -87,7 +87,7 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   const t0 = Date.now();
   let handlerMs = 0;
   const legisScripts = path.join(pkgDir, 'references', 'patrons', 'legis', 'scripts');
-  const host = makeHost({ work: jobDir, bornDoc, run, python: py, to, bornScript: to(path.join(legisScripts, 'born.py')), runSuite: to(path.join(legisScripts, 'run_suite.py')), reportScript: to(path.join(legisScripts, 'report.py')), rawDir: path.join(tdir, 'raw'), conn, call: deps.call ? call : withStream, specText: spec, cards: [meta.module], direction: (c) => directions[c] || '', emit: (e) => events.push(e), limits,
+  const host = makeHost({ work: jobDir, bornDoc, run, python: py, to, bornScript: to(path.join(legisScripts, 'born.py')), runSuite: to(path.join(legisScripts, 'run_suite.py')), reportScript: to(path.join(legisScripts, 'report.py')), rawDir: path.join(tdir, 'raw'), conn, call: deps.call ? call : withStream, specText: spec, meta, cards: [meta.module], direction: (c) => directions[c] || '', emit: (e) => events.push(e), limits,
     contextLength: job.contextLength || (deps.conn ? null : await contextOf(baseUrl)), library: positions, observer: deps.observer || null });
   const seen = [];
   const tell = (o) => { if (deps.onPosition) { try { deps.onPosition(o); } catch { /* a viewer must not stop a run */ } } };
@@ -121,6 +121,7 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
       throw e;
     }
   };
+  if (sha256(fs.readFileSync(job.specPath)) !== meta.digest) throw Error('run copy changed before dispatch');
   const eng = (deps.startEngine || startEngine)({ ...launch, handler });
   if (deps.onEngine) deps.onEngine(eng);
   const end = await eng.finished;
@@ -171,13 +172,17 @@ async function packageMode(job, deps) {
 }
 
 async function engineMode(job, deps) {
+  const bytes = fs.readFileSync(job.specPath);
+  const spec = bytes.toString('utf8');
+  if (!Buffer.from(spec).equals(bytes)) throw Error('specification must be valid UTF-8');
+  const meta = admit(spec, job.admission);
   const s = setup(job, deps);
   const { resolveModel, contextOf, call, baseUrl } = s;
   // The caller may hand over its own connection (a saved model, with its key); then no local lookup happens.
   let conn = s.conn;
   if (deps.conn) conn = deps.conn;
   else conn.model = await resolveModel(conn);
-  return runEngine(job, conn, deps, { call, contextOf, baseUrl: deps.conn?.baseUrl || baseUrl });
+  return runEngine(job, conn, deps, { spec, meta, call, contextOf, baseUrl: deps.conn?.baseUrl || baseUrl });
 }
 
 async function makeMode(job, deps) {

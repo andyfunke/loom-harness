@@ -1,11 +1,11 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Via</title>
+<html><head><meta charset="utf-8"><title>Loom</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="app booting">
   <aside class="side">
-    <div class="brand">Via</div>
+    <div class="brand">Loom</div>
     <div class="side-buttons">
       <button type="button" data-testid="new-chat">+ New chat</button>
       <button type="button" data-testid="new-chat-folder" title="New chat folder">+ Chat folder</button>
@@ -45,6 +45,7 @@
 
       <footer class="footer">
         <h2 class="greeting">What are we working on?</h2>
+        <div id="workshop-history" hidden></div>
         <div class="composer-box">
           <div class="attach-list" data-testid="attach-list" hidden></div>
           <textarea data-testid="composer" rows="2" placeholder="Message (Enter to send, Shift+Enter for a new line)"></textarea>
@@ -81,6 +82,7 @@
           <span class="muted" id="project-status"></span>
         </div>
       </div>
+      <div id="workshop-library"></div>
       <h2>Files</h2>
       <div class="project-files" id="project-files"></div>
     </section>
@@ -142,6 +144,7 @@
 <script src="format.js"></script>
 <script src="base.js"></script>
 <script src="tree.js"></script>
+<script src="workshop.js"></script>
 <script src="chat.js"></script>
 <script src="project.js"></script>
 <script src="settings.js"></script>

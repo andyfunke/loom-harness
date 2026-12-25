@@ -6,7 +6,7 @@ const owner = (p) => { const m = /^src\/extensions\/([^/]+)\//.exec(p); if (m) r
 function current() {
   const parts = walk(path.join(root, 'src')).map((f) => path.relative(root, f).split(path.sep).join('/'))
     .filter((p) => p !== 'src/core/registry.json').sort()
-    .map((p) => ({ key: mint('via', 'part', p).key, kind: 'part', slug: p, owner: owner(p), revision: revision({ path: p, sha256: fileSha(fs.readFileSync(path.join(root, p), 'utf8')) }) }));
+    .map((p) => ({ key: mint('via', 'part', p.toLowerCase()).key, kind: 'part', slug: p, owner: owner(p), revision: revision({ path: p, sha256: fileSha(fs.readFileSync(path.join(root, p), 'utf8')) }) }));
   const ports = Object.entries(require('../src/core/ports.json')).map(([slug, v]) => ({ key: mint('via', 'port', slug).key, kind: 'port', slug, revision: revision(v) }));
   return { scheme: 'ecta:v1', entries: [...parts, ...ports] };
 }

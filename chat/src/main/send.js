@@ -5,10 +5,17 @@ const path = require('path');
 const realClock = { now: () => Date.now(), mono: () => performance.now() };
 const fileBlock = (name, text) => `<file name="${name}">\n${text}\n</file>`;
 
-function createSender({ store, stream, keys, emit, filesDir, clock = realClock, resolve, needsResolve = (name) => name === 'local' }) {
+function createSender({ library, store, stream, keys, emit, filesDir, clock = realClock, resolve, needsResolve = (name) => name === 'local' }) {
   fs.mkdirSync(filesDir, { recursive: true });
   const active = new Map(); // messageId -> { chatId, controller, text, finished }
 
+  const workshop = library && require('./workshop/host').host({store,library,active,emit,now:()=>clock.now(),
+    stream: async (conn,request,signal,onText,onThought) => {
+      const model=needsResolve(conn.provider) && resolve ? await resolve(conn) : conn.model;
+      signal.throwIfAborted();
+      return stream({...conn,model},request,signal,onText,onThought);
+    }
+  });
   const isRunning = (chatId) => [...active.values()].some((r) => r.chatId === chatId);
 
   // A write can fail only because the chat was deleted while its reply was still running.
@@ -55,7 +62,7 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
     let system = '';
     if (chat.project_id != null) {
       const project = store.tree().projects.find((p) => p.id === chat.project_id);
-      system = [project.instructions, ...store.projectFiles(chat.project_id).map((f) => fileBlock(f.name, f.text))]
+      system = [project.instructions, ...store.projectFiles(chat.project_id).filter(f=>!store.workshopDelivery(chat.project_id,f.id)).map((f) => fileBlock(f.name, f.text))]
         .filter((s) => s.trim())
         .join('\n\n');
     }
@@ -174,7 +181,7 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
         for (const f of files) {
           store.addAttachment(userId, { name: f.name, kind: f.kind, mime: f.mime, size: f.size, sha256: f.sha256, text: f.text });
         }
-        return run(chatId, conn);
+        return workshop?.start(chatId,conn,false) || run(chatId, conn);
       });
     },
 
@@ -191,8 +198,9 @@ function createSender({ store, stream, keys, emit, filesDir, clock = realClock, 
         const last = chat.messages[chat.messages.length - 1];
         if (!last || (last.role === 'assistant' && last.status === 'streaming')) throw new Error('nothing to retry');
         const conn = await connection(chat);
+        const resumed=workshop?.start(chatId,conn,true);
         if (last.role === 'assistant') store.updateMessage(last.id, { replaced: 1 });
-        return run(chatId, conn);
+        return resumed || run(chatId, conn);
       });
     },
   };
