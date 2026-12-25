@@ -72,3 +72,10 @@ test('limit neighbours are built from the item count and the limit kinds are in 
   const o = buildObligations({ ...spec, text: SPEC });
   assert.ok(o.list.some((x) => x.kind === 'at_count'));
 });
+
+test('a broken calculator that cannot answer an input (the line is missing) separates that line', () => {
+  const br = require('../../src/main/make/testgen/breaks');
+  const list = [{ line: 'A4', mode: 'ignore', src: 'function solve(a){ if (typeof a[0] !== "number") throw new Error("OPEN: not settled"); return "ok"; }', status: 'used' }];
+  assert.deepEqual([...br.separates(list, ['x'], { raises: 'TypeError' })], ['A4']);
+  assert.deepEqual([...br.separates(list, [1], { ok: 'ok' })], []);
+});

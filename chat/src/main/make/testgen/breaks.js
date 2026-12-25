@@ -44,7 +44,8 @@ function vet(list, inputs, answers, applies) {
     let agree = 0, differ = 0, crash = 0, off = 0, offAgree = 0;
     for (const p of pairs) {
       const r = runSolve(b.src, p.args); const own = applies ? applies(b.line, p.args, p.a.answer) : true;
-      if (r.crash || r.open) { crash++; if (!own) off++; continue; }
+      if (r.crash || (r.open && !own)) { crash++; if (!own) off++; continue; }
+      if (r.open) { differ++; continue; }
       const same = canon(r) === canon(p.a.answer); if (same) agree++; else differ++;
       if (!own) { off++; if (same) offAgree++; }
     }
@@ -60,7 +61,7 @@ function vet(list, inputs, answers, applies) {
 // Lines separated by an input: some usable broken calculator of that line answers differently.
 function separates(list, args, answer) {
   const lines = new Set();
-  for (const b of list) { if (!b.src || b.status !== 'used') continue; const r = runSolve(b.src, args); if ((('ok' in r) || ('raises' in r)) && canon(r) !== canon(answer)) lines.add(b.line); }
+  for (const b of list) { if (!b.src || b.status !== 'used') continue; const r = runSolve(b.src, args); if (r.open || ((('ok' in r) || ('raises' in r)) && canon(r) !== canon(answer))) lines.add(b.line); }
   return lines;
 }
 const usableLines = (list) => new Set(list.filter((b) => b.src && b.status === 'used').map((b) => b.line));
