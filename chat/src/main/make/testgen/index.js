@@ -74,7 +74,9 @@ async function runTestgen(frame, ctx, files) {
     const ansNb = await stage('size', () => answerPool(nb)); record(ansNb, nb);
     poolA = pool1.concat(nb); ansA = ans1.concat(ansNb);
   }
-  brk.vet(breaks, pool1.map((c) => c.args), ans1);
+  const vetPool = poolA.map((c) => c.args), vetAns = ansA;
+  const applies = (line, args, answer) => { const c = poolA.find((x) => canon(x.args) === canon(args)) || { args }; return [...closes(spec, ob.list, c, answer)].some((k) => byKey[k] && byKey[k].rule === line); };
+  brk.vet(breaks, vetPool, vetAns, applies);
   const usable = brk.usableLines(breaks);
   const sepCache = new Map();
   const gate = (c, answer, got) => {
@@ -129,7 +131,7 @@ async function runTestgen(frame, ctx, files) {
   report.undiscriminated = rest.filter((k) => usable.has(byKey[k].rule) && shown(k)).map((k) => ({ key: k, ...byKey[k], reason: `inputs show it, but no input made a broken version of rule ${byKey[k].rule} answer differently (${breaks.filter((b) => b.line === byKey[k].rule && b.status === 'used').map((b) => b.mode).join(', ')})` }));
   const undKeys = new Set(report.undiscriminated.map((u) => u.key));
   report.open = rest.filter((k) => !undKeys.has(k)).map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
-  report.breaks = breaks.map((b) => ({ line: b.line, mode: b.mode, status: b.status, agree: b.agree, differ: b.differ, of: b.of, src_sha: b.src ? sha8(b.src) : null }));
+  report.breaks = breaks.map((b) => ({ line: b.line, mode: b.mode, status: b.status, agree: b.agree, differ: b.differ, of: b.of, off_line: b.offLine, off_agree: b.offAgree, src_sha: b.src ? sha8(b.src) : null }));
   // tests
   const tests = [...picked.values()].map((p, i) => ({ id: 't' + String(i).padStart(3, '0') + '_' + sha8(calc.canon(p.cand.args)), args: p.cand.args, call: p.cand.call, answer: p.answer, closed: [...p.closed], source: p.cand.source, sentence: sentence(spec, ob.list, p.cand, p.answer.answer, new Set(p.closed)), basis: p.answer.basis, checks: p.answer.checks }));
   report.tests = tests.map((t) => ({ id: t.id, sentence: t.sentence, source: t.source, basis: t.basis, closed: t.closed, answer: t.answer.answer }));

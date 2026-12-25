@@ -34,18 +34,24 @@ async function buildBreaks({ spec, ask }) {
   return out;
 }
 
-// Keep a broken calculator only if it agrees with the reference answers on most inputs (a line breaks few inputs),
-// otherwise it is broken in other ways.
-function vet(list, inputs, answers) {
+// A broken calculator is vetted on the inputs where its line does not apply (no obligation of that line is shown by the
+// input): there it must agree with the reference answers, otherwise it is broken in other ways. It is also dropped if it
+// crashes on many inputs. `applies(line, args, answer)` says whether an input bears on a line.
+function vet(list, inputs, answers, applies) {
   const pairs = inputs.map((args, i) => ({ args, a: answers[i] })).filter((x) => x.a && x.a.answer && ('ok' in x.a.answer || 'raises' in x.a.answer));
   for (const b of list) {
     if (!b.src) continue;
-    let agree = 0, differ = 0, crash = 0;
-    for (const p of pairs) { const r = runSolve(b.src, p.args); if (r.crash || r.open) { crash++; continue; } if (canon(r) === canon(p.a.answer)) agree++; else differ++; }
-    b.agree = agree; b.differ = differ; b.crash = crash; b.of = pairs.length;
+    let agree = 0, differ = 0, crash = 0, off = 0, offAgree = 0;
+    for (const p of pairs) {
+      const r = runSolve(b.src, p.args); const own = applies ? applies(b.line, p.args, p.a.answer) : true;
+      if (r.crash || r.open) { crash++; if (!own) off++; continue; }
+      const same = canon(r) === canon(p.a.answer); if (same) agree++; else differ++;
+      if (!own) { off++; if (same) offAgree++; }
+    }
+    b.agree = agree; b.differ = differ; b.crash = crash; b.of = pairs.length; b.offLine = off; b.offAgree = offAgree;
     if (!pairs.length) { b.status = 'discarded: nothing to compare with'; b.src = null; }
     else if (crash > 0.2 * pairs.length) { b.status = `discarded: broken in other ways (fails on ${crash} of ${pairs.length} inputs)`; b.src = null; }
-    else if (agree < 0.5 * pairs.length) { b.status = `discarded: broken in other ways (agrees on only ${agree} of ${pairs.length} inputs)`; b.src = null; }
+    else if (off >= 3 && offAgree < 0.9 * off) { b.status = `discarded: broken in other ways (agrees on only ${offAgree} of ${off} inputs where its line does not apply)`; b.src = null; }
     else b.status = 'used';
   }
   return list;

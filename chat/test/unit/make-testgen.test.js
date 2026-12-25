@@ -53,7 +53,7 @@ test('broken calculators are vetted and separate lines by answer', () => {
   const junk = 'function solve(a){ return "x"; }';
   const list = [{ line: 'R1', mode: 'edge', src: off, status: 'written' }, { line: 'R2', mode: 'ignore', src: junk, status: 'written' }];
   const inputs = [[1], [2], [3], [4], [5]];
-  br.vet(list, inputs, inputs.map((i) => ({ answer: { ok: good && (i[0] > 3 ? 'big' : 'small') } })));
+  br.vet(list, inputs, inputs.map((i) => ({ answer: { ok: good && (i[0] > 3 ? 'big' : 'small') } })), (line, args) => line === 'R1' && args[0] === 3);
   assert.equal(list[0].status, 'used');
   assert.match(list[1].status, /broken in other ways/);
   assert.deepEqual([...br.separates(list, [3], { ok: 'small' })], ['R1']);
