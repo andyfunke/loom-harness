@@ -44,7 +44,7 @@ function buildObligations(spec) {
         wrongTypeValues(p.type).forEach((w, i) => add(r.id, p.name, 'wrong_type#' + i, 'the wrong-type value ' + JSON.stringify(w)));
       }
     }
-    for (const o of OUT) { if (OUT_WORDS[o.id] && OUT_WORDS[o.id].test(r.text)) add(r.id, '(answer)', o.id, o.meaning); }
+    for (const o of OUT) { if ((o.id === 'one' || o.id === 'several') && !/^(list|tuple|set)/i.test(spec.fn.returns || '')) continue; if (OUT_WORDS[o.id] && OUT_WORDS[o.id].test(r.text)) add(r.id, '(answer)', o.id, o.meaning); }
   }
   spec.examples.forEach((e, i) => add('example', '(call)', 'worked_example_' + (i + 1), 'worked example ' + (i + 1) + ' of the spec'));
   return { list, hash: sha(JSON.stringify(list.map((o) => o.key))) };
