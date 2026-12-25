@@ -85,7 +85,7 @@ d07317e8045cf490acc9c1ee40c24551ab92fc4c9244be1c2dd715b1b04e7ea3  ./chat/src/cor
 466252f48d4bf9ad4644227844dfc2e8c7fef5bc0bfbb27493b8c6bebcccd3c2  ./chat/src/core/openai-wire.js
 3503e8d97557f3477f19240e2d2cbd5a3e610c538d68c48761636370bccdd09b  ./chat/src/core/ports.json
 d15b80575fb54126bbe95e193410cc772826c0c378bfab617e1f0aebac672a6a  ./chat/src/core/registry.js
-6cdbb217ce957b60b0de391f62763147bbd5a870170f03848324b4beb82bdf65  ./chat/src/core/registry.json
+0efcbb9a5af12abe71e0a9436133b5ead2406ce5fd6f705948d7a0eeb08e8959  ./chat/src/core/registry.json
 fbbe2c83496d6aa2007f94877336899620b2338b84f01284690376a23d35c461  ./chat/src/core/run.js
 bcc783caec69f92e326ff498d0a62fb394ae1f99bbd0aa407bf1d23602d7b24a  ./chat/src/core/sandbox-host.js
 fce7ecde1d9983bf0653737047cbbf7966ef1db33cf2864958372a340717351b  ./chat/src/core/step-runner.js
@@ -138,10 +138,10 @@ b18c4e7195738697ec69207b42ca58f6f15568e72763d72b7fdec23551f68a39  ./chat/src/mai
 4fa359096b5c373825121ededd3149fa4b7b1b9bf1411613f9e1dc1ed24757a3  ./chat/src/main/make/ship.js
 425f71bad5074b56a240f3a121b8b015af19a4d4e84a70d1aea78d76be124a18  ./chat/src/main/make/telemetry.js
 54fa664ce7a6e8fefcc52ac52fba1eefee3471a05ef4e467fb5e6ec848d0ce19  ./chat/src/main/make/testgen/calculator.js
-28224dbd738680bd1cc444cdf2ca88762636375d79a20cd6bf36643ed6a1d0d2  ./chat/src/main/make/testgen/catalogue.js
+d396d47ce933d95c4832cba72f100cd82c3689cb6fdf1dcc56dfaed1982a159d  ./chat/src/main/make/testgen/catalogue.js
 d5f7b120fe0b4c25e274b58e7ff3222bffca809aea4c7ffee0f9fc3eab2d2547  ./chat/src/main/make/testgen/index.js
 84203c9338159185c5d6b829e6b49bf1b87150890dda025540ab1d340d5006d5  ./chat/src/main/make/testgen/maker.js
-233e64ab1b20745fbfada22781243cfe2b7ae339c3a56405db4d810fa1ee14fd  ./chat/src/main/make/testgen/obligations.js
+33e2360a4019103f111a0a1e5d43f3a5a27ee12018155bd070929fd530ae884b  ./chat/src/main/make/testgen/obligations.js
 61f5bf8819b77fb4b80c041cdc157e53e43ef2892641fd921e89f38699b25a1a  ./chat/src/main/make/testgen/plan.js
 294ac3a10f87ed0b804f3a2b2dcb6ddb6e7fd96d68447096133b31761228069a  ./chat/src/main/make/testgen/pyliteral.js
 1ebfbe35e7e4ee859a2e438707d8c26616c4c694846426c15b13f913a5ef7103  ./chat/src/main/make/testgen/spec.js

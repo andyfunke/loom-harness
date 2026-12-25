@@ -475,7 +475,7 @@
    "kind": "part",
    "slug": "src/main/make/testgen/catalogue.js",
    "owner": "via.rails",
-   "revision": "d90d66b4dc3b8ee5d80ef8731cf0bca258c08b508f81f9ddce9ba785b71e8339"
+   "revision": "cc637fd349a2470a7f63e01e00371d8ba1b08d6ffa282cf9a7fc1f1566df8d75"
   },
   {
    "key": "via:c6c4818967b0cb478f96",
@@ -496,7 +496,7 @@
    "kind": "part",
    "slug": "src/main/make/testgen/obligations.js",
    "owner": "via.rails",
-   "revision": "b6cc2068a6c8c01d34c92beb25711c73a09c2250981640327db69b41e3574d60"
+   "revision": "10b4f00b54a1e1436055550a030131997f72c3b847e517deb93e318ea74bec19"
   },
   {
    "key": "via:0be61246f19a20bd75d6",

@@ -32,7 +32,7 @@ function buildObligations(spec) {
         if (k.id === 'default_size' && !('default' in p)) continue;
         if (k.derived) continue;
         const wordHit = k.words.some((w) => t.includes(w));
-        if (UNIVERSAL.has(k.id) || (('default' in p) && (k.id === 'omitted' || k.id === 'default_size') && named.length) || (named.length && wordHit) || (!named.length && wordHit && k.words.length > 0 && params.length === 1)) {
+        if (UNIVERSAL.has(k.id) || (('default' in p) && (k.id === 'omitted' || k.id === 'default_size') && named.length) || (named.length && wordHit) || (k.anyRule && wordHit) || (!named.length && wordHit && k.words.length > 0 && params.length === 1)) {
           add(r.id, p.name, k.id, k.meaning);
           if (k.values.length > 1 || p.type === 'str') k.values.forEach((v, i) => { if (typeof v !== 'string' || !v.startsWith('$')) add(r.id, p.name, k.id + '#' + i, k.meaning + ' (variant ' + (i + 1) + ')'); });
           // a size limit meets a long enough input: pair each size kind with the input that has more items than the limit
@@ -44,6 +44,7 @@ function buildObligations(spec) {
         wrongTypeValues(p.type).forEach((w, i) => add(r.id, p.name, 'wrong_type#' + i, 'the wrong-type value ' + JSON.stringify(w)));
       }
     }
+    for (const p of spec.fn.params) { if (params.includes(p)) continue; for (const k of KINDS[p.type] || []) if (k.anyRule && k.words.some((w) => t.includes(w))) add(r.id, p.name, k.id, k.meaning); }
     for (const o of OUT) { if ((o.id === 'one' || o.id === 'several') && !/^(list|tuple|set)/i.test(spec.fn.returns || '')) continue; if (OUT_WORDS[o.id] && OUT_WORDS[o.id].test(r.text)) add(r.id, '(answer)', o.id, o.meaning); }
   }
   spec.examples.forEach((e, i) => add('example', '(call)', 'worked_example_' + (i + 1), 'worked example ' + (i + 1) + ' of the spec'));

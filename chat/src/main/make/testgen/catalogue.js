@@ -32,11 +32,14 @@ const INT = [
   { id: 'large', meaning: 'a number larger than the data', words: ['at most', 'limit', 'fewer'], values: [1000, 1000000], test: (v) => Number.isInteger(v) && v >= 100 },
   { id: 'omitted', meaning: 'left out so that the default applies', words: ['default'], values: ['$omit'], test: (v, p, c) => c && c.omitted === true, needsDefault: true },
 ];
+const leaves = (v) => (Array.isArray(v) ? v.flatMap(leaves) : v && typeof v === 'object' ? Object.values(v).flatMap(leaves) : [v]);
 const LIST = [
   { id: 'empty', meaning: 'an empty list', words: ['empty', 'no ', 'none'], values: [[]], test: (v) => Array.isArray(v) && v.length === 0 },
   { id: 'one_item', meaning: 'one item', words: ['each', 'every', 'one'], values: ['$one'], test: (v) => Array.isArray(v) && v.length === 1 },
   { id: 'several_items', meaning: 'several different items', words: ['each', 'every', 'order', 'count'], values: ['$several'], test: (v) => Array.isArray(v) && v.length >= 3 },
   { id: 'repeated_item', meaning: 'the same item twice', words: ['once', 'distinct', 'copy', 'copies', 'same', 'repeat'], values: ['$twice'], test: (v) => Array.isArray(v) && v.length >= 2 && new Set(v.map((x) => JSON.stringify(x))).size < v.length },
+  { id: 'empty_field', anyRule: true, meaning: 'a list holding an item with an empty text field', words: ['empty', 'blank', 'skipped', 'ignored'], values: ['$model'], test: (v) => Array.isArray(v) && v.length >= 1 && leaves(v).some((x) => typeof x === 'string' && x.trim() === '') },
+  { id: 'shared_values', anyRule: true, meaning: 'several items that share some values and differ in others, so counts and ranks differ', words: ['heaviest', 'rank', 'ties', 'tie', 'sorted', 'most', 'more than'], values: ['$model'], test: (v) => { if (!Array.isArray(v) || v.length < 3) return false; const c = new Map(); for (const x of leaves(v)) if (typeof x === 'string' && x.trim() !== '') c.set(x, (c.get(x) || 0) + 1); const n = [...c.values()]; return n.some((k) => k >= 2) && n.some((k) => k === 1); } },
   { id: 'reversed_order', meaning: 'the same items in the opposite order', words: ['order', 'later', 'earlier', 'recent', 'first'], values: ['$reversed'], test: () => false, derived: true },
 ];
 const KINDS = { str: STR, int: INT, list: LIST };
