@@ -154,7 +154,7 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
     ...(heals.length ? [...heals.map((h) => `- ${h.id}: ${h.landed ? 'landed' : 'tried, did not land'}${h.note ? ': ' + h.note : ''}`), `- Healing ended: ${healEnd}.`] : ['- Healing did not run: nothing was red, or no model was given.']),
     '',
     '## Questions the spec left open',
-    ...(questions.length ? questions.map((q) => `- ${typeof q === 'string' ? q : JSON.stringify(q)}`) : ['- None.']),
+    ...(questions.length ? [...new Map(questions.map((q) => { const t = q && q.args ? (q.args.find((a) => typeof a === 'string') ?? JSON.stringify(q.args)) : JSON.stringify(q); return [`${t}|${q && q.reason}`, `- ${JSON.stringify(t)}: ${q && q.reason ? q.reason : JSON.stringify(q)}`]; })).values()] : ['- None.']),
     '',
     '## Mutation study',
     ...(mut ? [`- ${mut.total} mutants of the built function by a fixed operator list, no model: ${mut.survived} survived, ${mut.killed} killed, ${mut.timed_out} timed out, ${mut.not_valid_code} not valid code (${mut.ms} ms). Canary lines were not mutated (${mut.instrumentation_mutants_not_run} skipped).`, ...mut.mutants.filter((m) => m.result !== 'killed').map((m) => `- ${m.result}: line ${m.line}, ${m.kind}, ${m.change}`), `- Replay of the kept tests on the same code bytes: ${mut.replay.same ? 'same result' : 'RESULTS DIFFER'}.`] : ['- Not run.']),

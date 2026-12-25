@@ -106,7 +106,7 @@ function runTests(dir, ms) {
     p.on('error', () => { clearTimeout(t); resolve({ timeout: false, code: -1, out: 'could not start python3' }); });
   });
 }
-const redRows = (out) => [...out.matchAll(/^(test\w*) \(([^)]*)\) .*? \.\.\. (FAIL|ERROR)/gm)].map((m) => m[2]);
+const redRows = (out) => [...out.matchAll(/^(test\w*) \(([^)]*)\).*?\.\.\. (FAIL|ERROR)/gm)].map((m) => m[2]);
 const normal = (out) => out.replace(/Ran \d+ tests? in [\d.]+s/, 'Ran').replace(/\(.*?\) \.\.\./g, (x) => x);
 
 async function study({ codeFile, testsDir, module, limitMs = 30000, parallel = 4 }) {

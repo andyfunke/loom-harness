@@ -58,6 +58,17 @@ function hostFacts(work) {
     for (const x of m.mutants.filter((r) => r.result !== 'killed')) out.push(`  ${x.result}: line ${x.line}, ${x.kind}, ${x.change}`);
     out.push(`REPLAY (same tests, same code bytes, run twice): first ${m.replay.first.slice(0, 12)}, second ${m.replay.second.slice(0, 12)}, ${m.replay.same ? 'same result' : 'RESULTS DIFFER'}; mutants killed per kept test file: ${JSON.stringify(m.kills_by_test_file)}`);
   } catch { out.push('mutation study: not run'); }
+  try {
+    const r = JSON.parse(fs.readFileSync(path.join(work, 'testgen', 'report.json'), 'utf8'));
+    for (const a of r.asked || []) out.push(`asked of the person (not closed, not a failure of a test): obligation ${a.key}, rule ${a.rule}, ${a.meaning}; ${a.reason}`);
+  } catch { /* none */ }
+  try {
+    const caseOf = (dir) => { const m = {}; for (const f of fs.readdirSync(dir).filter((x) => /\.witness\.json$/.test(x))) { const w = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); for (const t of Object.values(w.tests || {})) if (t.case) (m[t.case] = m[t.case] || []).push(f.replace(/\.witness\.json$/, '')); } return m; };
+    const root = caseOf(path.join(work, 'build', 'ROOT', 'tests'));
+    const cases = Object.keys(root);
+    const per = cases.map((c) => `${root[c].filter((f) => !/_root_/.test(f)).length} card-writer + ${root[c].filter((f) => /_root_/.test(f)).length} root-writer`);
+    out.push(`root cases ${cases.length}; test files per case, each with a matching witness file naming the case: ${per.join('; ')}`);
+  } catch { /* none */ }
   out.push('root_ test files are copies of card tests: the engine requires tests from both writers for every root case, so each root case carries one copy.');
   return out.length ? `\nHOST FACTS (computed by code, not a verdict):\n- ${out.join('\n- ')}\n` : '';
 }
@@ -103,4 +114,4 @@ function gate(code) {
   };
 }
 
-module.exports = { gate, GUARDS, compactReport };
+module.exports = { gate, GUARDS, compactReport, hostFacts };
