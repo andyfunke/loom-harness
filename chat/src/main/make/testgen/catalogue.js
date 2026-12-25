@@ -30,6 +30,9 @@ const INT = [
   { id: 'negative', meaning: 'a negative number', words: ['negative', 'less than', 'invalid', 'raise'], values: [-1, -5], test: (v) => Number.isInteger(v) && v < 0 },
   { id: 'default_size', meaning: 'the default value itself', words: ['default', 'at most', 'limit'], values: ['$default'], test: (v, p) => 'default' in p && v === p.default },
   { id: 'large', meaning: 'a number larger than the data', words: ['at most', 'limit', 'fewer'], values: [1000, 1000000], test: (v) => Number.isInteger(v) && v >= 100 },
+  { id: 'below_count', meaning: 'a limit one below the number of items available', words: ['at most', 'limit'], values: ['$count'], test: (v, p, c) => !!(c && c.meta && c.meta.delta === -1) },
+  { id: 'at_count', meaning: 'a limit equal to the number of items available', words: ['at most', 'limit'], values: ['$count'], test: (v, p, c) => !!(c && c.meta && c.meta.delta === 0) },
+  { id: 'above_count', meaning: 'a limit one above the number of items available', words: ['at most', 'limit'], values: ['$count'], test: (v, p, c) => !!(c && c.meta && c.meta.delta === 1) },
   { id: 'omitted', meaning: 'left out so that the default applies', words: ['default'], values: ['$omit'], test: (v, p, c) => c && c.omitted === true, needsDefault: true },
 ];
 const leaves = (v) => (Array.isArray(v) ? v.flatMap(leaves) : v && typeof v === 'object' ? Object.values(v).flatMap(leaves) : [v]);

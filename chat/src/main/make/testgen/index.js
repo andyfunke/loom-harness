@@ -10,7 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const { readSpec } = require('./spec');
 const { buildObligations } = require('./obligations');
-const { candidates, variants, closes, sentence, choose } = require('./plan');
+const { candidates, variants, closes, sentence, choose, sizeNeighbours } = require('./plan');
+const canon = (v) => calc.canon(v);
 const calc = require('./calculator');
 const { fitCases } = require('./maker');
 
@@ -34,6 +35,8 @@ function blanksRequest(spec, openObs, rules) {
     user: `For each open item, give one input for ${spec.fn.name}(${spec.fn.params.map((p) => p.name + ': ' + p.type).join(', ')}) that shows the item. Give the arguments only; the expected answers are computed elsewhere.\nReply {"inputs":[{"obligation":"<key>","args":[...one value per parameter in order...]}]}.\n\nOPEN ITEMS:\n${lines.join('\n')}\n\nSPEC:\n${spec.text}`, maxTokens: 2500 };
 }
 
+const brk = require('./breaks');
+
 async function runTestgen(frame, ctx, files) {
   const t0 = now();
   const work = path.join(ctx.work, 'testgen'); fs.mkdirSync(work, { recursive: true });
@@ -51,6 +54,10 @@ async function runTestgen(frame, ctx, files) {
   let cal;
   try { cal = await stage('calculators', () => calc.buildCalculators({ spec, ask: (req, parse, label) => ctx.askModel(req, parse, label), note: (n) => report.stages.push({ note: n }) })); } catch (e) { report.fallback = 'calculator step failed: ' + e.message; return { report, fallback: true, cb }; }
   if (!cal.A || !cal.B) { report.fallback = 'a reference function did not reproduce the spec examples after retries (' + (cal.A ? '' : 'A ') + (cal.B ? '' : 'B') + ')'; return { report, fallback: true, cb }; }
+  // broken calculators, one per spec line and way of breaking it
+  let breaks = [];
+  try { breaks = await stage('breaks', () => brk.buildBreaks({ spec, ask: (req, parse, label) => ctx.askModel(req, parse, label) })); } catch (e) { report.flaws.push({ stage: 'breaks', reason: String(e.message).slice(0, 300) }); }
+  report.breakCalls = breaks.length;
   // closure
   const open = new Set(ob.list.map((o) => o.key)); const picked = new Map(); const byKey = Object.fromEntries(ob.list.map((o) => [o.key, o]));
   const referee = async (item) => { if (report.calls >= 6) return null; report.calls++; try { return await ctx.askModel(calc.refereeRequest(spec, item), calc.refereeParse(spec), 'referee'); } catch { return null; } };
@@ -58,12 +65,31 @@ async function runTestgen(frame, ctx, files) {
   const record = (answers, pool) => answers.forEach((a, i) => { if (a.open) report.questions.push({ args: pool[i].args, reason: a.open }); });
   const pool1 = candidates(spec);
   const ans1 = await stage('raw', () => answerPool(pool1)); record(ans1, pool1);
-  choose(spec, ob.list, pool1, ans1, open, picked);
+  // limit neighbours: one below, equal to, one above the number of items
+  const seenPool = [];
+  const sizeIdx = spec.fn.params.map((p, i) => i).filter((i) => ob.list.some((o) => o.param === spec.fn.params[i].name && /_count$/.test(String(o.kind))));
+  let poolA = pool1, ansA = ans1;
+  if (sizeIdx.length) {
+    const nb = sizeIdx.flatMap((i) => sizeNeighbours(spec, pool1, ans1, i));
+    const ansNb = await stage('size', () => answerPool(nb)); record(ansNb, nb);
+    poolA = pool1.concat(nb); ansA = ans1.concat(ansNb);
+  }
+  brk.vet(breaks, pool1.map((c) => c.args), ans1);
+  const usable = brk.usableLines(breaks);
+  const sepCache = new Map();
+  const gate = (c, answer, got) => {
+    if (!usable.size) return got;
+    const k = canon([c.args, c.call ?? null]); if (!sepCache.has(k)) sepCache.set(k, brk.separates(breaks, c.args, answer));
+    const sep = sepCache.get(k);
+    return new Set([...got].filter((key) => { const o = byKey[key]; return !o || o.rule === 'example' || !usable.has(o.rule) || sep.has(o.rule); }));
+  };
+  seenPool.push([poolA, ansA]);
+  choose(spec, ob.list, poolA, ansA, open, picked, gate);
   report.closedRaw = ob.list.length - open.size;
   if (open.size) {
     const pool2 = [...picked.values()].map((p) => p.cand).concat(pool1).flatMap((c) => variants(spec, c));
     const ans2 = await stage('grammar', () => answerPool(pool2));
-    const before = open.size; choose(spec, ob.list, pool2, ans2, open, picked); report.closedGrammar = before - open.size;
+    seenPool.push([pool2, ans2]); const before = open.size; choose(spec, ob.list, pool2, ans2, open, picked, gate); report.closedGrammar = before - open.size;
   }
   if (open.size && ctx.askModel) {
     for (let round = 0; round < 2 && open.size; round++) {
@@ -82,13 +108,14 @@ async function runTestgen(frame, ctx, files) {
             const r = calc.runSolve(cal.A, c.args), r2 = calc.runSolve(cal.B, c.args);
             if (calc.canon(r) !== calc.canon(r2) || !('ok' in r || 'raises' in r)) { why.push(`${x.obligation}: the reference functions do not agree on this input`); continue; }
             if (!closes(spec, ob.list, c, r).has(x.obligation)) { why.push(`${x.obligation}: this input does not show: ${byKey[x.obligation].meaning}`); continue; }
+            if (!gate(c, r, new Set([x.obligation])).has(x.obligation)) { why.push(`${x.obligation}: every broken version of rule ${byKey[x.obligation].rule} gives the same answer on this input, so it would not go red; choose an input where the broken rule changes the answer`); continue; }
             good.push(c);
           }
           return good.length ? { ok: true, value: good } : { ok: false, reason: why.slice(0, 8).join('; ') || 'no usable input' };
         }, 'blanks'));
         inputs = got;
       } catch (e) { report.flaws.push({ stage: 'blanks', reason: String(e.message).slice(0, 300) }); break; }
-      const ans = await answerPool(inputs); choose(spec, ob.list, inputs, ans, open, picked);
+      const ans = await answerPool(inputs); seenPool.push([inputs, ans]); choose(spec, ob.list, inputs, ans, open, picked, gate);
       report.closedBlanks = (report.closedBlanks || 0) + inputs.length;
     }
   }
@@ -96,11 +123,17 @@ async function runTestgen(frame, ctx, files) {
   const askedKinds = new Set(['curly_quote']);
   report.asked = [...open].filter((k) => askedKinds.has(String(byKey[k].kind).split('#')[0])).map((k) => ({ key: k, ...byKey[k], reason: 'the spec does not say how this character counts; asked of the person' }));
   const askedKeys = new Set(report.asked.map((a) => a.key));
-  report.open = [...open].filter((k) => !askedKeys.has(k)).map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
+  // an obligation shown by some input but never separated from a broken calculator is "cannot be told apart", not closed
+  const shown = (k) => seenPool.some(([pl, an]) => pl.some((c, i) => an[i] && an[i].answer && closes(spec, ob.list, c, an[i].answer).has(k)));
+  const rest = [...open].filter((k) => !askedKeys.has(k));
+  report.undiscriminated = rest.filter((k) => usable.has(byKey[k].rule) && shown(k)).map((k) => ({ key: k, ...byKey[k], reason: `inputs show it, but no input made a broken version of rule ${byKey[k].rule} answer differently (${breaks.filter((b) => b.line === byKey[k].rule && b.status === 'used').map((b) => b.mode).join(', ')})` }));
+  const undKeys = new Set(report.undiscriminated.map((u) => u.key));
+  report.open = rest.filter((k) => !undKeys.has(k)).map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
+  report.breaks = breaks.map((b) => ({ line: b.line, mode: b.mode, status: b.status, agree: b.agree, differ: b.differ, of: b.of, src_sha: b.src ? sha8(b.src) : null }));
   // tests
   const tests = [...picked.values()].map((p, i) => ({ id: 't' + String(i).padStart(3, '0') + '_' + sha8(calc.canon(p.cand.args)), args: p.cand.args, call: p.cand.call, answer: p.answer, closed: [...p.closed], source: p.cand.source, sentence: sentence(spec, ob.list, p.cand, p.answer.answer, new Set(p.closed)), basis: p.answer.basis, checks: p.answer.checks }));
   report.tests = tests.map((t) => ({ id: t.id, sentence: t.sentence, source: t.source, basis: t.basis, closed: t.closed, answer: t.answer.answer }));
-  report.counts = { obligations: ob.list.length, closed: ob.list.length - open.size, open: report.open.length, asked: report.asked.length, tests: tests.length, questions: report.questions.length };
+  report.counts = { obligations: ob.list.length, closed: ob.list.length - open.size, open: report.open.length, undiscriminated: report.undiscriminated.length, asked: report.asked.length, tests: tests.length, questions: report.questions.length };
   ob.byKey = byKey;
   return { report, tests, spec, module, cb, work, ob, rulesText };
 }

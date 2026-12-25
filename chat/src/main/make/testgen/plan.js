@@ -19,7 +19,7 @@ function elementsFrom(spec, idx) {
 function valuesFor(spec, p, idx, k) {
   const out = [];
   for (const v of k.values) {
-    if (v === '$default') { if ('default' in p) out.push({ value: p.default }); } else if (v === '$omit') { if ('default' in p) out.push({ value: p.default, omitted: true }); } else if (v === '$one') { const el = elementsFrom(spec, idx); if (el.length) out.push({ value: [clone(el[0])] }); } else if (v === '$several') { const el = elementsFrom(spec, idx); if (el.length >= 2) out.push({ value: clone(el.slice(0, 3)) }); } else if (v === '$twice') { const el = elementsFrom(spec, idx); if (el.length) out.push({ value: [clone(el[0]), clone(el[0])] }); } else if (v === '$reversed') { const el = elementsFrom(spec, idx); if (el.length >= 2) out.push({ value: clone(el.slice(0, 3)).reverse() }); } else out.push({ value: clone(v) });
+    if (v === '$default') { if ('default' in p) out.push({ value: p.default }); } else if (v === '$omit') { if ('default' in p) out.push({ value: p.default, omitted: true }); } else if (v === '$one') { const el = elementsFrom(spec, idx); if (el.length) out.push({ value: [clone(el[0])] }); } else if (v === '$several') { const el = elementsFrom(spec, idx); if (el.length >= 2) out.push({ value: clone(el.slice(0, 3)) }); } else if (v === '$twice') { const el = elementsFrom(spec, idx); if (el.length) out.push({ value: [clone(el[0]), clone(el[0])] }); } else if (v === '$reversed') { const el = elementsFrom(spec, idx); if (el.length >= 2) out.push({ value: clone(el.slice(0, 3)).reverse() }); } else if (typeof v === 'string' && v.startsWith('$')) { /* filled by another step */ } else out.push({ value: clone(v) });
   }
   return out;
 }
@@ -93,7 +93,7 @@ function closes(spec, obligations, cand, answer) {
     }
     const k = (KINDS[p.type] || []).find((x) => x.id === kindId);
     if (!k || !typeOk(p.type, v)) return false;
-    return k.test(v, p, { omitted: cand.call != null && cand.call <= i });
+    return k.test(v, p, { omitted: cand.call != null && cand.call <= i, meta: cand.meta });
   };
   for (const o of obligations) {
     if (o.rule === 'example') { if (cand.source === 'example' && o.kind === 'worked_example_' + (1 + spec.examples.findIndex((e) => canon(e.args) === canon(cand.args)))) got.add(o.key); continue; }
@@ -114,9 +114,9 @@ function sentence(spec, obligations, cand, answer, keys) {
 }
 
 // Fixed greedy order: most open obligations closed first, ties by the input's canonical text.
-function choose(spec, obligations, pool, answers, open, picked) {
+function choose(spec, obligations, pool, answers, open, picked, gate) {
   const todo = pool.map((c, i) => ({ c, a: answers[i] })).filter((x) => x.a && x.a.answer);
-  const scored = todo.map((x) => ({ ...x, got: closes(spec, obligations, x.c, x.a.answer), key: canon([x.c.args, x.c.call ?? null]) }));
+  const scored = todo.map((x) => ({ ...x, got: gate ? gate(x.c, x.a.answer, closes(spec, obligations, x.c, x.a.answer)) : closes(spec, obligations, x.c, x.a.answer), key: canon([x.c.args, x.c.call ?? null]) }));
   for (;;) {
     let best = null, bestN = 0;
     for (const s of scored) { if (picked.has(s.key)) continue; const n = [...s.got].filter((k) => open.has(k)).length; if (n > bestN || (n === bestN && n > 0 && best && s.key < best.key)) { best = s; bestN = n; } }
@@ -127,4 +127,19 @@ function choose(spec, obligations, pool, answers, open, picked) {
   }
 }
 
-module.exports = { candidates, variants, closes, sentence, choose, typeName, typeOk, describeArgs };
+// Size neighbours: for a limit parameter, inputs whose limit is one below, equal to and one above the number of items the
+// unlimited answer holds.
+function itemCount(a) { if (!a || !('ok' in a)) return 0; const v = a.ok; if (Array.isArray(v)) return v.length; if (v && typeof v === 'object') return Math.max(0, ...Object.values(v).filter(Array.isArray).map((x) => x.length)); return 0; }
+function sizeNeighbours(spec, pool, answers, paramIdx) {
+  const seen = new Set(), out = [];
+  const bases = pool.map((c, i) => ({ c, a: answers[i] })).filter((x) => x.a && x.a.answer && 'ok' in x.a.answer && x.c.call == null && typeof x.c.args[paramIdx] === 'number' && x.c.args[paramIdx] >= 100 && itemCount(x.a.answer) >= 2)
+    .sort((p, q) => (canon(p.c.args) < canon(q.c.args) ? -1 : 1));
+  for (const b of bases) {
+    const rest = canon(b.c.args.filter((_, j) => j !== paramIdx)); if (seen.has(rest)) continue; seen.add(rest); if (seen.size > 8) break;
+    const n = itemCount(b.a.answer);
+    for (const d of [-1, 0, 1]) { const v = n + d; if (v < 1) continue; const args = clone(b.c.args); args[paramIdx] = v; out.push({ args, call: undefined, source: 'size-neighbour', meta: { delta: d, count: n, param: paramIdx } }); }
+  }
+  return out;
+}
+
+module.exports = { sizeNeighbours, itemCount, candidates, variants, closes, sentence, choose, typeName, typeOk, describeArgs };

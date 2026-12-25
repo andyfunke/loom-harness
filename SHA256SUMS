@@ -85,7 +85,7 @@ d07317e8045cf490acc9c1ee40c24551ab92fc4c9244be1c2dd715b1b04e7ea3  ./chat/src/cor
 466252f48d4bf9ad4644227844dfc2e8c7fef5bc0bfbb27493b8c6bebcccd3c2  ./chat/src/core/openai-wire.js
 3503e8d97557f3477f19240e2d2cbd5a3e610c538d68c48761636370bccdd09b  ./chat/src/core/ports.json
 d15b80575fb54126bbe95e193410cc772826c0c378bfab617e1f0aebac672a6a  ./chat/src/core/registry.js
-0efcbb9a5af12abe71e0a9436133b5ead2406ce5fd6f705948d7a0eeb08e8959  ./chat/src/core/registry.json
+30fec9992a51eeb0073c64772e5c88f9b5e83b5f431f4f69e54d22b41a701088  ./chat/src/core/registry.json
 fbbe2c83496d6aa2007f94877336899620b2338b84f01284690376a23d35c461  ./chat/src/core/run.js
 bcc783caec69f92e326ff498d0a62fb394ae1f99bbd0aa407bf1d23602d7b24a  ./chat/src/core/sandbox-host.js
 fce7ecde1d9983bf0653737047cbbf7966ef1db33cf2864958372a340717351b  ./chat/src/core/step-runner.js
@@ -138,11 +138,11 @@ b18c4e7195738697ec69207b42ca58f6f15568e72763d72b7fdec23551f68a39  ./chat/src/mai
 4fa359096b5c373825121ededd3149fa4b7b1b9bf1411613f9e1dc1ed24757a3  ./chat/src/main/make/ship.js
 425f71bad5074b56a240f3a121b8b015af19a4d4e84a70d1aea78d76be124a18  ./chat/src/main/make/telemetry.js
 54fa664ce7a6e8fefcc52ac52fba1eefee3471a05ef4e467fb5e6ec848d0ce19  ./chat/src/main/make/testgen/calculator.js
-d396d47ce933d95c4832cba72f100cd82c3689cb6fdf1dcc56dfaed1982a159d  ./chat/src/main/make/testgen/catalogue.js
-d5f7b120fe0b4c25e274b58e7ff3222bffca809aea4c7ffee0f9fc3eab2d2547  ./chat/src/main/make/testgen/index.js
+1e15cefdf4e8bd0fc467ecaa1831458899c52d29605068e4987c89e3654627b1  ./chat/src/main/make/testgen/catalogue.js
+7f55576c831a6140a57cd03b9e149cea45b722cb66f337577de58a21a50e9859  ./chat/src/main/make/testgen/index.js
 84203c9338159185c5d6b829e6b49bf1b87150890dda025540ab1d340d5006d5  ./chat/src/main/make/testgen/maker.js
 33e2360a4019103f111a0a1e5d43f3a5a27ee12018155bd070929fd530ae884b  ./chat/src/main/make/testgen/obligations.js
-61f5bf8819b77fb4b80c041cdc157e53e43ef2892641fd921e89f38699b25a1a  ./chat/src/main/make/testgen/plan.js
+d5c9dca1cc815fb967a67bcee7cc484a4d0777053ece34b01e84711a13b450d7  ./chat/src/main/make/testgen/plan.js
 294ac3a10f87ed0b804f3a2b2dcb6ddb6e7fd96d68447096133b31761228069a  ./chat/src/main/make/testgen/pyliteral.js
 1ebfbe35e7e4ee859a2e438707d8c26616c4c694846426c15b13f913a5ef7103  ./chat/src/main/make/testgen/spec.js
 3007cd32aed7e3994747e21a48616815ca8cb3b450f8153c4dd436f6b500f6ad  ./chat/src/main/preload.js
@@ -234,7 +234,7 @@ dbbc7777c48ed8225df9d1c2a78f0c784f75f571a473b91df57f1b2ef94b40c1  ./chat/test/un
 3d76676f3b9e6f88cf29d801aacf637727e58022eceff34eb5c354c17956ada1  ./chat/test/unit/make-sandbox.test.js
 7d76dd00da4239921c8ee8af4002b2951345927166019b9175588c679d606816  ./chat/test/unit/make-ship.test.js
 f9d73ad8912ad6404735f818061927e3e08d46748074d73302ee717adec2dde3  ./chat/test/unit/make-telemetry.test.js
-549ba057ded77d0f16f02e051e954f1ffd6cbfff737d105ecd9790bc82ce8ae6  ./chat/test/unit/make-testgen.test.js
+81bee74046e7935f8068e5d6032cdc726287d85a88b3728a58035d1af406dfa1  ./chat/test/unit/make-testgen.test.js
 429a2b30a772cd395649bc3f410d9b0f1c83168ddd8f86276800a1fbaec2cf23  ./chat/test/unit/models.test.js
 fda66efad90dfb940d023e33c099bdbd0d9ca1c702c83cdbd586682a73e3da71  ./chat/test/unit/pin-engine.test.js
 c78838edf85dd329bdf071e0cb3e6c87c18ec013c9303a01854e053299b9207f  ./chat/test/unit/project.test.js
