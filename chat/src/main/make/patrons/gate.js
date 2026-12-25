@@ -60,6 +60,10 @@ function hostFacts(work) {
   } catch { out.push('mutation study: not run'); }
   try {
     const r = JSON.parse(fs.readFileSync(path.join(work, 'testgen', 'report.json'), 'utf8'));
+    if ((r.undiscriminated || []).length) {
+      out.push(`CANNOT BE TOLD APART (defined here): ${(r.undiscriminated || []).length} obligations are each shown by at least one input, but no input made any broken version of the obligation's own spec line answer differently from the two agreeing reference functions, so the test step does not count them as closed. They are cells where the kind of input cannot change the answer of that line (for example an empty text under a rule about word order). They are not red rows. The step wrote ${(r.breaks || []).filter((b) => b.status === 'used').length} usable broken versions (one per spec line and way of breaking it) from the spec alone; ${(r.breaks || []).filter((b) => b.status !== 'used').length} were thrown out as broken in other ways.`);
+      for (const u of (r.undiscriminated || []).slice(0, 60)) out.push(`cannot be told apart: obligation ${u.key}, rule ${u.rule}, ${u.param} ${u.meaning}; ${u.reason}`);
+    }
     for (const a of r.asked || []) out.push(`asked of the person (not closed, not a failure of a test): obligation ${a.key}, rule ${a.rule}, ${a.meaning}; ${a.reason}`);
   } catch { /* none */ }
   try {

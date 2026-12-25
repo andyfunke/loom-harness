@@ -85,7 +85,7 @@ d07317e8045cf490acc9c1ee40c24551ab92fc4c9244be1c2dd715b1b04e7ea3  ./chat/src/cor
 466252f48d4bf9ad4644227844dfc2e8c7fef5bc0bfbb27493b8c6bebcccd3c2  ./chat/src/core/openai-wire.js
 3503e8d97557f3477f19240e2d2cbd5a3e610c538d68c48761636370bccdd09b  ./chat/src/core/ports.json
 d15b80575fb54126bbe95e193410cc772826c0c378bfab617e1f0aebac672a6a  ./chat/src/core/registry.js
-eba82524189293c4e4a4143a3861500e1b7c37f011d9acf7c3ecedb1e162a9a9  ./chat/src/core/registry.json
+11ca2f4c2febaee20f62e189c4a44ec50d05a4015b6257260a515f83cb0808d0  ./chat/src/core/registry.json
 fbbe2c83496d6aa2007f94877336899620b2338b84f01284690376a23d35c461  ./chat/src/core/run.js
 bcc783caec69f92e326ff498d0a62fb394ae1f99bbd0aa407bf1d23602d7b24a  ./chat/src/core/sandbox-host.js
 fce7ecde1d9983bf0653737047cbbf7966ef1db33cf2864958372a340717351b  ./chat/src/core/step-runner.js
@@ -122,7 +122,7 @@ e476504c0a9f653cb8cf48179e4d2f22b12e625095abf748b89846cca6cb05ae  ./chat/src/mai
 117c33e636a5cb864878ccdec62f6ac7dcea73ba9a34b5c7f6e0c5db6bb8516a  ./chat/src/main/make/patrons/delivery.js
 9122f3db39e71a26a8f4769aa64ddca52d3d90722e4d9a8988672a1a2741e2b6  ./chat/src/main/make/patrons/examiner.js
 9aacf24655dd374bbe8963f15ff5f6c1ff3fa065b3178b726060c4aa75e8981d  ./chat/src/main/make/patrons/files.js
-251e2b5ee4146521a608b85fce89f4320ffc5ca44a064040cbd3d4fcd9d83e3a  ./chat/src/main/make/patrons/gate.js
+0e1a9fed8b62c85d1cfcc8098200e8be8afcac267488097b703d9496f004290e  ./chat/src/main/make/patrons/gate.js
 bc6b120fd4ed805dab0fc8e101793d3357ccc312b5a210d35c9fa9d1158c8cae  ./chat/src/main/make/patrons/index.js
 7fc4df55c73f5f6bcaf7213145b593bc612ad606a86eb1e51450f3fc434962d1  ./chat/src/main/make/patrons/lovelace.js
 12eb362bfaf8a977d2888e0d9945944c65051778a35e15521dcdd4c9db942c82  ./chat/src/main/make/patrons/testgen-position.js
