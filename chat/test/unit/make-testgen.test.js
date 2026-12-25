@@ -79,3 +79,28 @@ test('a broken calculator that cannot answer an input (the line is missing) sepa
   assert.deepEqual([...br.separates(list, ['x'], { raises: 'TypeError' })], ['A4']);
   assert.deepEqual([...br.separates(list, [1], { ok: 'ok' })], []);
 });
+
+// The code search: a cell is closed only by an input that shows it and separates a broken calculator from the references;
+// a cell no input can separate is reported as not separated, with the count of inputs searched, never as closed.
+test('the code search closes a separable cell and leaves an inseparable one not separated', async () => {
+  const { runSearch } = require('../../src/main/make/testgen/search');
+  const spec = { ...readSpec(SPEC), text: SPEC };
+  const ref = 'function solve(a){ const [t,n]=a; if(typeof t!=="string") throw new Error("TypeError"); if(typeof n!=="number"||!Number.isInteger(n)) throw new Error("TypeError"); if(n<0) throw new Error("ValueError"); const c={}; for(const w of (t.toLowerCase().match(/[a-z]+/g)||[])) c[w]=(c[w]||0)+1; return Object.entries(c).sort((x,y)=>y[1]-x[1]||(x[0]<y[0]?-1:1)).slice(0,n); }';
+  // broken R4: ignores the limit. It differs from the reference only where the limit cuts something off.
+  const brk = ref.replace('.slice(0,n)', '');
+  const ob = buildObligations(spec).list;
+  const big = ob.find((o) => o.rule === 'R4' && o.param === 'n' && o.kind === 'large');
+  const neg = ob.find((o) => o.rule === 'R4' && o.param === 'n' && o.kind === 'negative');
+  const cells = [big, neg].map((o) => ({ key: o.key, rule: o.rule, param: o.param, kind: o.kind }));
+  const r = await runSearch({ spec, cells, A: ref, B: ref, breaks: [{ line: 'R4', mode: 'ignore', src: brk, status: 'used' }], specText: SPEC, N: 3000 });
+  assert.ok(!r.error, r.error);
+  assert.ok(r.examined > 100);
+  // a limit of 100 or more cuts nothing off for ordinary text, so only a long text of many words can separate it; the search may or may not find one,
+  // but it never reports a cell closed without an input, and a closed cell carries the input that separates
+  for (const c of r.closed) assert.ok(c.args && c.answer);
+  assert.ok(r.notSeparated.length + r.closed.length === 2);
+  // the negative-limit cell raises in the reference and in the broken calculator alike, so it is never separated
+  assert.ok(r.notSeparated.includes(neg.key));
+  const line = r.lines.find((l) => l.line === 'R4');
+  assert.ok(line.separated > 0);
+});

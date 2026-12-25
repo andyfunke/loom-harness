@@ -23,6 +23,21 @@ function runSolve(source, args) {
   } catch (e) { return { crash: String(e.message).slice(0, 200) }; }
 }
 
+// The same run as runSolve, for many inputs: the source is compiled once in one context. Each call still gets a fresh
+// copy of the arguments (no time limit per call: a caller that cannot trust the source runs it in a child process); an answer is the same value runSolve would give.
+function fastRunner(source) {
+  let ctx, run;
+  try {
+    ctx = vm.createContext({ console: {}, module: { exports: {} }, exports: {}, __in: '' });
+    vm.runInContext(source + '\n;var __u = (v) => (Array.isArray(v) ? v.map(__u) : v && typeof v === "object" ? (Object.keys(v).length === 1 && "$float" in v ? { float: v.$float } : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, __u(x)]))) : v);' +
+      'var __run = () => { try { return JSON.stringify({ ok: solve(__u(JSON.parse(__in))) }); } catch (e) { const m = String(e && e.message || e); return JSON.stringify(/^OPEN:/.test(m) ? { open: m.slice(5).trim() } : { raises: /^[A-Z]\\w*Error$|^[A-Z]\\w*Exception$/.test(m) ? m : "ValueError" }); } };', ctx, { timeout: 2000 });
+    run = ctx.__run;
+  } catch (e) { return () => ({ crash: String(e.message).slice(0, 200) }); }
+  return (args) => {
+    try { ctx.__in = JSON.stringify(args); const t = run(); return t === undefined ? { crash: 'no answer' } : JSON.parse(t); } catch (e) { return { crash: String(e.message).slice(0, 200) }; }
+  };
+}
+
 function calcRequest(spec, rules, which, feedback) {
   const params = spec.fn.params.map((p) => p.name).join(', ');
   const user = `Write a JavaScript function solve(args) that computes the answer of ${spec.fn.name}(${params}) exactly as the specification below says. ` +
@@ -160,4 +175,4 @@ function refereeParse(spec) {
   };
 }
 
-module.exports = { runSolve, calcRequest, calcParse, buildCalculators, answerAll, refereeRequest, refereeParse, directChecks, canon, matchesExample };
+module.exports = { runSolve, fastRunner, calcRequest, calcParse, buildCalculators, answerAll, refereeRequest, refereeParse, directChecks, canon, matchesExample, unsettled };

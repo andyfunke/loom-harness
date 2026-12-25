@@ -11,24 +11,24 @@ const MODES = {
 
 const lineIds = (spec) => spec.rules.map((r) => r.id);
 
-function breakRequest(spec, line, mode) {
+function breakRequest(spec, line, mode, feedback) {
   const params = spec.fn.params.map((p) => p.name).join(', ');
   const rule = spec.rules.find((r) => r.id === line);
   const user = `Write a JavaScript function solve(args) that computes ${spec.fn.name}(${params}) following the specification below, but broken on purpose on one line.\n` +
     `The broken line is ${line}: "${rule ? rule.text : ''}".\n${MODES[mode]}\n` +
-    `A Python float arrives as an object {"float": value}; a whole number arrives as a plain number. args is an array holding the parameters in order. ` +
+    (feedback ? `YOUR EARLIER FUNCTION WAS REFUSED: ${feedback}. Write it again so that it is correct everywhere except on the one named line.\n` : '') + `A Python float arrives as an object {"float": value}; a whole number arrives as a plain number. args is an array holding the parameters in order. ` +
     `Return the answer as plain JSON data. To raise an exception, write: throw new Error("ExceptionName"). Where the specification does not settle the answer, write: throw new Error("OPEN: what is not settled"). ` +
     `Write plain code with no module.exports and no imports. Reply with one file block only:\n=== FILE calc.js ===\n...\n=== END ===\n\nSPEC:\n${spec.text}`;
   return { system: 'You write a deliberately broken reference function from one line of a specification. Reply with one file block only.', user, maxTokens: 4000, thinking: 'on' };
 }
 
 // -> [{ line, mode, src|null, status }]
-async function buildBreaks({ spec, ask }) {
-  const jobs = []; for (const line of lineIds(spec)) for (const mode of Object.keys(MODES)) jobs.push({ line, mode });
+async function buildBreaks({ spec, ask, only }) {
+  const jobs = only || []; if (!only) for (const line of lineIds(spec)) for (const mode of Object.keys(MODES)) jobs.push({ line, mode });
   const out = [];
   for (let i = 0; i < jobs.length; i += 6) {
     const batch = jobs.slice(i, i + 6);
-    const got = await Promise.all(batch.map(async (j) => { try { return { ...j, src: await ask(breakRequest(spec, j.line, j.mode), calcParse, 'break ' + j.line + ' ' + j.mode), status: 'written' }; } catch (e) { return { ...j, src: null, status: 'discarded: no usable reply (' + String(e.message).slice(0, 80) + ')' }; } }));
+    const got = await Promise.all(batch.map(async (j) => { try { return { ...j, src: await ask(breakRequest(spec, j.line, j.mode, j.feedback), calcParse, 'break ' + j.line + ' ' + j.mode), status: 'written' }; } catch (e) { return { ...j, src: null, status: 'discarded: no usable reply (' + String(e.message).slice(0, 80) + ')' }; } }));
     out.push(...got);
   }
   return out;

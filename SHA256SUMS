@@ -85,7 +85,7 @@ d07317e8045cf490acc9c1ee40c24551ab92fc4c9244be1c2dd715b1b04e7ea3  ./chat/src/cor
 466252f48d4bf9ad4644227844dfc2e8c7fef5bc0bfbb27493b8c6bebcccd3c2  ./chat/src/core/openai-wire.js
 3503e8d97557f3477f19240e2d2cbd5a3e610c538d68c48761636370bccdd09b  ./chat/src/core/ports.json
 d15b80575fb54126bbe95e193410cc772826c0c378bfab617e1f0aebac672a6a  ./chat/src/core/registry.js
-11ca2f4c2febaee20f62e189c4a44ec50d05a4015b6257260a515f83cb0808d0  ./chat/src/core/registry.json
+94eac9834116976b3833cde66154d8097482bead2f225999fce7879dd2923943  ./chat/src/core/registry.json
 fbbe2c83496d6aa2007f94877336899620b2338b84f01284690376a23d35c461  ./chat/src/core/run.js
 bcc783caec69f92e326ff498d0a62fb394ae1f99bbd0aa407bf1d23602d7b24a  ./chat/src/core/sandbox-host.js
 fce7ecde1d9983bf0653737047cbbf7966ef1db33cf2864958372a340717351b  ./chat/src/core/step-runner.js
@@ -111,7 +111,7 @@ b4512dae0d901e46761c46a5a786450fa6cbd7925ae910c79800eb8ac69156aa  ./chat/src/mai
 9d2475fe1de544b7c3891e590b264a583eb268e78abf5f45da77dfac4128caed  ./chat/src/main/make/environment.js
 ca0d4fba750ff46a3c24d3087d28ebeed39427048234c7d9af3a2a4d2a36e3cd  ./chat/src/main/make/files.js
 3c8cd483b640dc4656d03ce42cb0fd64fd3d682bf63234e1782b8cc1e43807c1  ./chat/src/main/make/gates.js
-a863daa96e1df1db6a1aecdb527341928262d32fa6f547e54b91de4a04b8d036  ./chat/src/main/make/host.js
+1acfdcb074ff34522b0ea312be9642ff077949b1ef0e2b7137efa11f41cc15fd  ./chat/src/main/make/host.js
 85c9cf87ab195e746d0d5411ff5abef5e839de00a81a4fe1b6de884aa63c4e23  ./chat/src/main/make/job.js
 a138a4037663804845cb322e7445d897013689f08210a5fb582d34a43af85609  ./chat/src/main/make/limits.js
 243f7e2a7f3fc55b7777d6679cbbad284ccb29573e640496ee275689878dbd94  ./chat/src/main/make/line.js
@@ -122,7 +122,7 @@ e476504c0a9f653cb8cf48179e4d2f22b12e625095abf748b89846cca6cb05ae  ./chat/src/mai
 117c33e636a5cb864878ccdec62f6ac7dcea73ba9a34b5c7f6e0c5db6bb8516a  ./chat/src/main/make/patrons/delivery.js
 9122f3db39e71a26a8f4769aa64ddca52d3d90722e4d9a8988672a1a2741e2b6  ./chat/src/main/make/patrons/examiner.js
 9aacf24655dd374bbe8963f15ff5f6c1ff3fa065b3178b726060c4aa75e8981d  ./chat/src/main/make/patrons/files.js
-0e1a9fed8b62c85d1cfcc8098200e8be8afcac267488097b703d9496f004290e  ./chat/src/main/make/patrons/gate.js
+955ff23bdd599b4c1010dd5216a9b29f603f085d58365bafc19f332f264723a5  ./chat/src/main/make/patrons/gate.js
 bc6b120fd4ed805dab0fc8e101793d3357ccc312b5a210d35c9fa9d1158c8cae  ./chat/src/main/make/patrons/index.js
 7fc4df55c73f5f6bcaf7213145b593bc612ad606a86eb1e51450f3fc434962d1  ./chat/src/main/make/patrons/lovelace.js
 12eb362bfaf8a977d2888e0d9945944c65051778a35e15521dcdd4c9db942c82  ./chat/src/main/make/patrons/testgen-position.js
@@ -137,13 +137,13 @@ b18c4e7195738697ec69207b42ca58f6f15568e72763d72b7fdec23551f68a39  ./chat/src/mai
 20302e158d3e7841943bfc37d5454a79c5329e7c95107a9a4f5c09bea726f2f9  ./chat/src/main/make/sandbox.js
 4fa359096b5c373825121ededd3149fa4b7b1b9bf1411613f9e1dc1ed24757a3  ./chat/src/main/make/ship.js
 425f71bad5074b56a240f3a121b8b015af19a4d4e84a70d1aea78d76be124a18  ./chat/src/main/make/telemetry.js
-39ff8a7634b31c67e79b241d9176d9d739404813e051e77e45ae6a5e3538ad41  ./chat/src/main/make/testgen/breaks.js
-54fa664ce7a6e8fefcc52ac52fba1eefee3471a05ef4e467fb5e6ec848d0ce19  ./chat/src/main/make/testgen/calculator.js
+76073465c106026466e8f52450e313215c7631b93edd1698daadbbf623ff0b28  ./chat/src/main/make/testgen/breaks.js
+fcc79e736df320adb09efa3071be9cbb9f9cc10540576fa68975c05f90817a56  ./chat/src/main/make/testgen/calculator.js
 1e15cefdf4e8bd0fc467ecaa1831458899c52d29605068e4987c89e3654627b1  ./chat/src/main/make/testgen/catalogue.js
-b07ade0e7967281b8eb513f5ffd34c482de3be596969cf997b591c348a72badf  ./chat/src/main/make/testgen/index.js
+a39344127c99a2f0bdd8c92a10b9d592a1847e00d63488bd80fee31d7fc2c97a  ./chat/src/main/make/testgen/index.js
 84203c9338159185c5d6b829e6b49bf1b87150890dda025540ab1d340d5006d5  ./chat/src/main/make/testgen/maker.js
 33e2360a4019103f111a0a1e5d43f3a5a27ee12018155bd070929fd530ae884b  ./chat/src/main/make/testgen/obligations.js
-d5c9dca1cc815fb967a67bcee7cc484a4d0777053ece34b01e84711a13b450d7  ./chat/src/main/make/testgen/plan.js
+b9b4f496fdfca08b61c50c0d532e10169b3cbdb1a437c1b7df96197d86e01625  ./chat/src/main/make/testgen/plan.js
 294ac3a10f87ed0b804f3a2b2dcb6ddb6e7fd96d68447096133b31761228069a  ./chat/src/main/make/testgen/pyliteral.js
 1ebfbe35e7e4ee859a2e438707d8c26616c4c694846426c15b13f913a5ef7103  ./chat/src/main/make/testgen/spec.js
 3007cd32aed7e3994747e21a48616815ca8cb3b450f8153c4dd436f6b500f6ad  ./chat/src/main/preload.js
@@ -202,7 +202,7 @@ ba7e960e2ec140959abf01e039ea633e7a1f4c377ca929fc404cc7a38e13547d  ./chat/test/fi
 f297f03d95d7773071a942c2fb9debe8886e1db670b164761effd716370fbbaa  ./chat/test/fixtures/wordfreq/wordfreq.py
 b3b6b4d85e5fe22f039b7c8b270f94191574dce08796ced2a4fab1cbc4ecb280  ./chat/test/fixtures/wordfreq/wrong_wordfreq.py
 d0ba8f514249974875a3378b62da710c58e33763dcebe3e742ede6293f925a16  ./chat/test/pdf-fixture.js
-1753fad860a30cad786b98ccb626eb8d6226568c93cd291ed1b7a8d3a2ef01ee  ./chat/test/tests.lock
+3e8499ad8e6b88bfe33bc50d7e8bc8826ee0e637bd447e29d42a91e82bd6de66  ./chat/test/tests.lock
 d6b817e92f11757ceb286130f1baf5724da6bae88c789bd1d83dc06023053c22  ./chat/test/unit/attach-send.test.js
 421aecd49479162c4fbb593a3afa962fa4826a7104edd28711687a1c9967ab7a  ./chat/test/unit/attach.test.js
 dfb14f0b76f386675e891a0e44a419dccb75a7e81ab4ff8de09cf5b1f74cdf5c  ./chat/test/unit/broker.test.js
@@ -235,7 +235,7 @@ dbbc7777c48ed8225df9d1c2a78f0c784f75f571a473b91df57f1b2ef94b40c1  ./chat/test/un
 3d76676f3b9e6f88cf29d801aacf637727e58022eceff34eb5c354c17956ada1  ./chat/test/unit/make-sandbox.test.js
 7d76dd00da4239921c8ee8af4002b2951345927166019b9175588c679d606816  ./chat/test/unit/make-ship.test.js
 f9d73ad8912ad6404735f818061927e3e08d46748074d73302ee717adec2dde3  ./chat/test/unit/make-telemetry.test.js
-3bd4b7c27e2ad9eba6d50d6e8c58f17b9cb44ac20183f9e1d088cfd9c8c96c5b  ./chat/test/unit/make-testgen.test.js
+9abb0817ae26d45dc562a8a0b973850c375b69e214f8a0b602f77fd5c06ce7cf  ./chat/test/unit/make-testgen.test.js
 429a2b30a772cd395649bc3f410d9b0f1c83168ddd8f86276800a1fbaec2cf23  ./chat/test/unit/models.test.js
 fda66efad90dfb940d023e33c099bdbd0d9ca1c702c83cdbd586682a73e3da71  ./chat/test/unit/pin-engine.test.js
 c78838edf85dd329bdf071e0cb3e6c87c18ec013c9303a01854e053299b9207f  ./chat/test/unit/project.test.js

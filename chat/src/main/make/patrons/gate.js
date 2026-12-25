@@ -60,9 +60,13 @@ function hostFacts(work) {
   } catch { out.push('mutation study: not run'); }
   try {
     const r = JSON.parse(fs.readFileSync(path.join(work, 'testgen', 'report.json'), 'utf8'));
+    {
+      const c = r.counts || {}; const se = r.search || {};
+      out.push(`how the obligations ended (three numbers, never added together): closed ${c.closed} (an input shows it and a broken version of its own spec line answers differently from the two agreeing reference functions; ${c.closed_by_search || 0} of these were found by the code search); vacuous, proven by complete enumeration ${c.vacuous_proven || 0}; not separated ${(r.undiscriminated || []).length}. The code search tried ${se.examined || 0} distinct inputs the reference functions agree on${se.error ? '; the search failed: ' + se.error : ''}; each line and way of breaking it was separated by some input this many times: ${(se.lines || []).map((l) => l.line + ' ' + l.mode + ' ' + l.separated).join(', ')}.`);
+    }
     if ((r.undiscriminated || []).length) {
-      out.push(`CANNOT BE TOLD APART (defined here): ${(r.undiscriminated || []).length} obligations are each shown by at least one input, but no input made any broken version of the obligation's own spec line answer differently from the two agreeing reference functions, so the test step does not count them as closed. They are cells where the kind of input cannot change the answer of that line (for example an empty text under a rule about word order). They are not red rows. The step wrote ${(r.breaks || []).filter((b) => b.status === 'used').length} usable broken versions (one per spec line and way of breaking it) from the spec alone; ${(r.breaks || []).filter((b) => b.status !== 'used').length} were thrown out as broken in other ways.`);
-      for (const u of (r.undiscriminated || []).slice(0, 60)) out.push(`cannot be told apart: obligation ${u.key}, rule ${u.rule}, ${u.param} ${u.meaning}; ${u.reason}`);
+      out.push(`NOT SEPARATED (defined here): ${(r.undiscriminated || []).length} obligations are each shown by at least one input, but in the inputs the code searched no input made any broken version of the obligation's own spec line answer differently from the two agreeing reference functions. They are not closed and not red rows; they stand with the count of inputs searched, and are not proven vacuous. The step wrote ${(r.breaks || []).filter((b) => b.status === 'used').length} usable broken versions (one per spec line and way of breaking it) from the spec alone; ${(r.breaks || []).filter((b) => b.status !== 'used').length} were thrown out as broken in other ways.`);
+      for (const u of (r.undiscriminated || []).slice(0, 80)) out.push(`not separated: obligation ${u.key}, rule ${u.rule}, ${u.param} ${u.meaning}; ${u.reason}`);
     }
     for (const a of r.asked || []) out.push(`asked of the person (not closed, not a failure of a test): obligation ${a.key}, rule ${a.rule}, ${a.meaning}; ${a.reason}`);
   } catch { /* none */ }

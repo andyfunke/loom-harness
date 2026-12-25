@@ -142,4 +142,4 @@ function sizeNeighbours(spec, pool, answers, paramIdx) {
   return out;
 }
 
-module.exports = { sizeNeighbours, itemCount, candidates, variants, closes, sentence, choose, typeName, typeOk, describeArgs };
+module.exports = { valuesFor, elementsFrom, baseline, sizeNeighbours, itemCount, candidates, variants, closes, sentence, choose, typeName, typeOk, describeArgs };

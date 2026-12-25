@@ -36,6 +36,7 @@ function blanksRequest(spec, openObs, rules) {
 }
 
 const brk = require('./breaks');
+const search = require('./search');
 
 async function runTestgen(frame, ctx, files) {
   const t0 = now();
@@ -78,6 +79,16 @@ async function runTestgen(frame, ctx, files) {
   const ruleShown = new Map(); poolA.forEach((c, i) => { const a = ansA[i]; ruleShown.set(canon(c.args), new Set(a && a.answer ? [...closes(spec, ob.list, c, a.answer)].map((k) => byKey[k] && byKey[k].rule) : [])); });
   const applies = (line, args) => { const r = ruleShown.get(canon(args)); return !!r && r.has(line); };
   brk.vet(breaks, vetPool, vetAns, applies);
+  // a calculator refused for being broken in other ways is written again once, told why; a calculator that cannot be vetted is not used
+  const refused = breaks.filter((b) => /^discarded: broken in other ways/.test(b.status || ''));
+  if (refused.length) {
+    try {
+      const again = await stage('breaks-retry', () => brk.buildBreaks({ spec, ask: (req, parse, label) => ctx.askModel(req, parse, label), only: refused.map((b) => ({ line: b.line, mode: b.mode, feedback: b.status.replace(/^discarded: /, '') })) }));
+      brk.vet(again, vetPool, vetAns, applies);
+      for (const a of again) { const at = breaks.findIndex((b) => b.line === a.line && b.mode === a.mode); if (at >= 0 && a.status === 'used') breaks[at] = a; }
+      report.breakRetries = refused.length; report.breakCalls += refused.length;
+    } catch (e) { report.flaws.push({ stage: 'breaks-retry', reason: String(e.message).slice(0, 300) }); }
+  }
   const usable = brk.usableLines(breaks);
   const sepCache = new Map();
   const gate = (c, answer, got) => {
@@ -124,20 +135,35 @@ async function runTestgen(frame, ctx, files) {
   }
   // An obligation about a character the spec never names is asked of the person, not counted as an unclosed gap.
   const askedKinds = new Set(['curly_quote']);
+  // The code search: a cell that no input has separated yet is open, and Haiku not finding an input never closes it. Code searches.
+  const searchCells = [...open].map((k) => byKey[k]).filter((o) => o.rule !== 'example' && usable.has(o.rule) && !askedKinds.has(String(o.kind).split('#')[0]));
+  report.search = { cells: searchCells.length };
+  if (searchCells.length) {
+    const res = await stage('search', () => search.runSearch({ spec, cells: searchCells.map((o) => ({ key: o.key, rule: o.rule, param: o.param, kind: o.kind })), A: cal.A, B: cal.B, breaks, specText: ctx.specText, N: ctx.searchN || 1000000, alive: ctx.alive }));
+    if (res.error) { report.flaws.push({ stage: 'search', reason: res.error }); report.search.error = res.error; }
+    else {
+      Object.assign(report.search, { examined: res.examined, skippedNoAgreement: res.skipped, tried: res.tried, stoppedEarly: res.stoppedEarly, lines: res.lines.map((l) => ({ line: l.line, mode: l.mode, separated: l.separated })) });
+      const found = res.closed.map((c) => ({ args: c.args, source: 'search', meta: c.meta || undefined }));
+      if (found.length) { const ans = await answerPool(found); seenPool.push([found, ans]); choose(spec, ob.list, found, ans, open, picked, gate); }
+      report.search.closedBySearch = res.closed.filter((c) => !open.has(c.key)).length;
+      for (const l of res.lines) if (!l.separated) report.flaws.push({ stage: 'search', reason: `the broken calculator for rule ${l.line} (${l.mode}) answered like the reference functions on all ${res.examined} inputs: a bad calculator, or a rule no input can show` });
+    }
+  }
+  for (const r of spec.rules) if (!usable.has(r.id)) report.flaws.push({ stage: 'breaks', reason: `no usable broken calculator for rule ${r.id}: its obligations were closed by input shape alone` });
   report.asked = [...open].filter((k) => askedKinds.has(String(byKey[k].kind).split('#')[0])).map((k) => ({ key: k, ...byKey[k], reason: 'the spec does not say how this character counts; asked of the person' }));
   const askedKeys = new Set(report.asked.map((a) => a.key));
   // an obligation shown by some input but never separated from a broken calculator is "cannot be told apart", not closed
   const shownSet = new Set(); for (const [pl, an] of seenPool) pl.forEach((c, i) => { if (an[i] && an[i].answer) for (const k of closes(spec, ob.list, c, an[i].answer)) shownSet.add(k); });
   const shown = (k) => shownSet.has(k);
   const rest = [...open].filter((k) => !askedKeys.has(k));
-  report.undiscriminated = rest.filter((k) => usable.has(byKey[k].rule) && shown(k)).map((k) => ({ key: k, ...byKey[k], reason: `inputs show it, but no input made a broken version of rule ${byKey[k].rule} answer differently (${breaks.filter((b) => b.line === byKey[k].rule && b.status === 'used').map((b) => b.mode).join(', ')})` }));
+  report.undiscriminated = rest.filter((k) => usable.has(byKey[k].rule) && shown(k)).map((k) => ({ key: k, ...byKey[k], reason: `not separated in ${(report.search && report.search.examined) || 0} inputs searched by code: no input made a broken version of rule ${byKey[k].rule} answer differently (${breaks.filter((b) => b.line === byKey[k].rule && b.status === 'used').map((b) => b.mode).join(', ')})` }));
   const undKeys = new Set(report.undiscriminated.map((u) => u.key));
   report.open = rest.filter((k) => !undKeys.has(k)).map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
   report.breaks = breaks.map((b) => ({ line: b.line, mode: b.mode, status: b.status, agree: b.agree, differ: b.differ, of: b.of, off_line: b.offLine, off_agree: b.offAgree, src_sha: b.src ? sha8(b.src) : null }));
   // tests
   const tests = [...picked.values()].map((p, i) => ({ id: 't' + String(i).padStart(3, '0') + '_' + sha8(calc.canon(p.cand.args)), args: p.cand.args, call: p.cand.call, answer: p.answer, closed: [...p.closed], source: p.cand.source, sentence: sentence(spec, ob.list, p.cand, p.answer.answer, new Set(p.closed)), basis: p.answer.basis, checks: p.answer.checks }));
   report.tests = tests.map((t) => ({ id: t.id, sentence: t.sentence, source: t.source, basis: t.basis, closed: t.closed, answer: t.answer.answer }));
-  report.counts = { obligations: ob.list.length, closed: ob.list.length - open.size, open: report.open.length, undiscriminated: report.undiscriminated.length, asked: report.asked.length, tests: tests.length, questions: report.questions.length };
+  report.counts = { obligations: ob.list.length, closed: ob.list.length - open.size, open: report.open.length, undiscriminated: report.undiscriminated.length, not_separated: report.undiscriminated.length, vacuous_proven: 0, closed_by_search: (report.search && report.search.closedBySearch) || 0, asked: report.asked.length, tests: tests.length, questions: report.questions.length };
   ob.byKey = byKey;
   return { report, tests, spec, module, cb, work, ob, rulesText };
 }
