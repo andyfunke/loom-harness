@@ -41,6 +41,7 @@ function vet(list, inputs, answers, applies) {
   const pairs = inputs.map((args, i) => ({ args, a: answers[i] })).filter((x) => x.a && x.a.answer && ('ok' in x.a.answer || 'raises' in x.a.answer));
   for (const b of list) {
     if (!b.src) continue;
+    if (b.frozen) { b.status = 'used'; continue; }
     let agree = 0, differ = 0, crash = 0, off = 0, offAgree = 0;
     for (const p of pairs) {
       const r = runSolve(b.src, p.args); const own = applies ? applies(b.line, p.args, p.a.answer) : true;

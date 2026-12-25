@@ -37,6 +37,7 @@ function blanksRequest(spec, openObs, rules) {
 
 const brk = require('./breaks');
 const search = require('./search');
+const calstore = require('./calstore');
 
 async function runTestgen(frame, ctx, files) {
   const t0 = now();
@@ -57,8 +58,36 @@ async function runTestgen(frame, ctx, files) {
   if (!cal.A || !cal.B) { report.fallback = 'a reference function did not reproduce the spec examples after retries (' + (cal.A ? '' : 'A ') + (cal.B ? '' : 'B') + ')'; return { report, fallback: true, cb }; }
   // broken calculators, one per spec line and way of breaking it
   let breaks = [];
-  try { breaks = await stage('breaks', () => brk.buildBreaks({ spec, ask: (req, parse, label) => ctx.askModel(req, parse, label) })); } catch (e) { report.flaws.push({ stage: 'breaks', reason: String(e.message).slice(0, 300) }); }
-  report.breakCalls = breaks.length;
+  const askBreak = (req, parse, label) => ctx.askModel(req, parse, label);
+  const lineText = (id) => (spec.rules.find((r) => r.id === id) || {}).text || '';
+  const FLOOR = 100; // separations per 100,000 inputs: general inputs for an ignore calculator, edge-aimed inputs for an edge calculator
+  const measureN = ctx.measureN || 100000;
+  const measure = async (list) => { const r = await search.runSearch({ spec, A: cal.A, B: cal.B, breaks: list, specText: ctx.specText, N: measureN, alive: ctx.alive, mode: 'measure', all: true }); return r.error ? null : r.calcs; };
+  const floorMet = (b) => b.measure && (b.mode === 'edge' ? b.measure.edge : b.measure.general) >= FLOOR * measureN / 100000;
+  try {
+    // frozen calculators from earlier runs are reused for an unchanged spec line; only missing ones are written
+    const need = [];
+    for (const line of spec.rules.map((r) => r.id)) for (const mode of Object.keys(brk.MODES)) {
+      const st = calstore.load(lineText(line), mode);
+      if (st && st.src) breaks.push({ line, mode, src: st.src, status: 'used', frozen: true, reused: true, measure: st.measure });
+      else need.push({ line, mode });
+    }
+    if (need.length) breaks = breaks.concat(await stage('breaks', () => brk.buildBreaks({ spec, ask: askBreak, only: need })));
+    // each new calculator must separate from the references often enough; below the floor it is written again, up to twice
+    let fresh = breaks.filter((b) => !b.frozen && b.src);
+    for (let round = 0; round <= 2 && fresh.length; round++) {
+      const m = await stage('breaks-measure', () => measure(fresh));
+      if (!m) break;
+      fresh.forEach((b, k) => { b.measure = { general: m[k].general, edge: m[k].edge, of: measureN }; });
+      const low = fresh.filter((b) => !floorMet(b));
+      if (round === 2 || !low.length) break;
+      const again = await stage('breaks-rewrite', () => brk.buildBreaks({ spec, ask: askBreak, only: low.map((b) => ({ line: b.line, mode: b.mode, feedback: `it differed from the correct function on only ${b.mode === 'edge' ? b.measure.edge : b.measure.general} of ${measureN} ${b.mode === 'edge' ? 'inputs near the edge of a limit' : 'ordinary inputs'}; make the break show on more inputs where the line applies, and keep everything else exactly as the specification says` })) }));
+      report.breakRewrites = (report.breakRewrites || 0) + low.length;
+      for (const a of again) { const at = breaks.findIndex((b) => b.line === a.line && b.mode === a.mode); if (at >= 0 && a.src) breaks[at] = a; }
+      fresh = breaks.filter((b) => !b.frozen && b.src && low.some((l) => l.line === b.line && l.mode === b.mode));
+    }
+  } catch (e) { report.flaws.push({ stage: 'breaks', reason: String(e.message).slice(0, 300) }); }
+  report.breakCalls = breaks.filter((b) => !b.reused).length;
   // closure
   const open = new Set(ob.list.map((o) => o.key)); const picked = new Map(); const byKey = Object.fromEntries(ob.list.map((o) => [o.key, o]));
   const referee = async (item) => { if (report.calls >= 6) return null; report.calls++; try { return await ctx.askModel(calc.refereeRequest(spec, item), calc.refereeParse(spec), 'referee'); } catch { return null; } };
@@ -146,7 +175,14 @@ async function runTestgen(frame, ctx, files) {
       const found = res.closed.map((c) => ({ args: c.args, source: 'search', meta: c.meta || undefined }));
       if (found.length) { const ans = await answerPool(found); seenPool.push([found, ans]); choose(spec, ob.list, found, ans, open, picked, gate); }
       report.search.closedBySearch = res.closed.filter((c) => !open.has(c.key)).length;
-      for (const l of res.lines) if (!l.separated) report.flaws.push({ stage: 'search', reason: `the broken calculator for rule ${l.line} (${l.mode}) answered like the reference functions on all ${res.examined} inputs: a bad calculator, or a rule no input can show` });
+      report.lineQuestions = [];
+      for (const l of res.lines) if (!l.separated) {
+        const other = res.lines.some((o) => o.line === l.line && o.mode !== l.mode && o.separated);
+        if (other) report.lineQuestions.push({ line: l.line, mode: l.mode, reason: `the calculator for rule ${l.line} (${l.mode}) answered like the reference functions on all ${res.examined} inputs although another calculator of the same rule separates; the rule may be implied by other rules; a question for the owner, left out of the closed count` });
+        else report.flaws.push({ stage: 'search', reason: `no broken calculator of rule ${l.line} separated from the reference functions in ${res.examined} inputs: a bad calculator, or a rule no input can show` });
+      }
+      // accepted calculators are frozen for later runs
+      for (const b of breaks) { if (b.frozen || !b.src || b.status !== 'used') continue; const l = res.lines.find((x) => x.line === b.line && x.mode === b.mode); if (l && l.separated && floorMet(b)) calstore.save(lineText(b.line), b.mode, { src: b.src, measure: b.measure, searchSeparated: l.separated, of: res.examined }); }
     }
   }
   for (const r of spec.rules) if (!usable.has(r.id)) report.flaws.push({ stage: 'breaks', reason: `no usable broken calculator for rule ${r.id}: its obligations were closed by input shape alone` });
@@ -159,7 +195,7 @@ async function runTestgen(frame, ctx, files) {
   report.undiscriminated = rest.filter((k) => usable.has(byKey[k].rule) && shown(k)).map((k) => ({ key: k, ...byKey[k], reason: `not separated in ${(report.search && report.search.examined) || 0} inputs searched by code: no input made a broken version of rule ${byKey[k].rule} answer differently (${breaks.filter((b) => b.line === byKey[k].rule && b.status === 'used').map((b) => b.mode).join(', ')})` }));
   const undKeys = new Set(report.undiscriminated.map((u) => u.key));
   report.open = rest.filter((k) => !undKeys.has(k)).map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
-  report.breaks = breaks.map((b) => ({ line: b.line, mode: b.mode, status: b.status, agree: b.agree, differ: b.differ, of: b.of, off_line: b.offLine, off_agree: b.offAgree, src_sha: b.src ? sha8(b.src) : null }));
+  report.breaks = breaks.map((b) => ({ line: b.line, mode: b.mode, status: b.status, agree: b.agree, differ: b.differ, of: b.of, off_line: b.offLine, off_agree: b.offAgree, src_sha: b.src ? sha8(b.src) : null, reused: !!b.reused, measured: b.measure || null }));
   // tests
   const tests = [...picked.values()].map((p, i) => ({ id: 't' + String(i).padStart(3, '0') + '_' + sha8(calc.canon(p.cand.args)), args: p.cand.args, call: p.cand.call, answer: p.answer, closed: [...p.closed], source: p.cand.source, sentence: sentence(spec, ob.list, p.cand, p.answer.answer, new Set(p.closed)), basis: p.answer.basis, checks: p.answer.checks }));
   report.tests = tests.map((t) => ({ id: t.id, sentence: t.sentence, source: t.source, basis: t.basis, closed: t.closed, answer: t.answer.answer }));

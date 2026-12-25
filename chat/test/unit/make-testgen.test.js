@@ -104,3 +104,21 @@ test('the code search closes a separable cell and leaves an inseparable one not 
   const line = r.lines.find((l) => l.line === 'R4');
   assert.ok(line.separated > 0);
 });
+
+test('a broken calculator is measured on general inputs and on inputs aimed at the edge of a limit; accepted calculators are stored by line, mode and checker', async () => {
+  const { runSearch } = require('../../src/main/make/testgen/search');
+  const store = require('../../src/main/make/testgen/calstore');
+  const spec = { ...readSpec(SPEC), text: SPEC };
+  const ref = 'function solve(a){ const [t,n]=a; if(typeof t!=="string") throw new Error("TypeError"); if(typeof n!=="number"||!Number.isInteger(n)) throw new Error("TypeError"); if(n<0) throw new Error("ValueError"); const c={}; for(const w of (t.toLowerCase().match(/[a-z]+/g)||[])) c[w]=(c[w]||0)+1; return Object.entries(c).sort((x,y)=>y[1]-x[1]||(x[0]<y[0]?-1:1)).slice(0,n); }';
+  const edge = ref.replace('.slice(0,n)', '.slice(0,n+1)');
+  const r = await runSearch({ spec, A: ref, B: ref, breaks: [{ line: 'R4', mode: 'edge', src: edge }], specText: SPEC, N: 400, mode: 'measure', all: true });
+  assert.ok(!r.error, r.error);
+  assert.equal(r.calcs.length, 1);
+  assert.ok(r.calcs[0].edge > r.calcs[0].general, 'an off-by-one limit shows more on inputs aimed at the limit');
+  process.env.LOOM_CAL_STORE = require('fs').mkdtempSync(require('path').join(require('os').tmpdir(), 'cs-'));
+  assert.equal(store.load('R4 text', 'edge'), null);
+  assert.ok(store.save('R4 text', 'edge', { src: edge }));
+  assert.equal(store.load('R4 text', 'edge').src, edge);
+  assert.equal(store.load('R4 changed text', 'edge'), null);
+  delete process.env.LOOM_CAL_STORE;
+});

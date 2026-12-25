@@ -13,9 +13,9 @@ const os = require('os');
 const path = require('path');
 
 // ---- parent -------------------------------------------------------------------------------------------------------
-function runSearch({ spec, cells, A, B, breaks, specText, N = 1000000, alive, wallMs = 15 * 60 * 1000 }) {
+function runSearch({ spec, cells = [], A, B, breaks, specText, N = 1000000, alive, wallMs = 15 * 60 * 1000, mode = 'search', all = false }) {
   return new Promise((resolve) => {
-    const job = { spec: { fn: spec.fn, rules: spec.rules, examples: spec.examples, text: spec.text }, cells, A, B, breaks: breaks.filter((b) => b.src && b.status === 'used').map((b) => ({ line: b.line, mode: b.mode, src: b.src })), specText, N };
+    const job = { spec: { fn: spec.fn, rules: spec.rules, examples: spec.examples, text: spec.text }, cells, A, B, mode, breaks: breaks.filter((b) => b.src && (all || b.status === 'used')).map((b) => ({ line: b.line, mode: b.mode, src: b.src })), specText, N };
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'search-')), 'job.json'); fs.writeFileSync(file, JSON.stringify(job));
     const child = fork(__filename, [file], { stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
     let done = false; let last = null;
@@ -69,6 +69,25 @@ function worker(file) {
     }
     return null;
   };
+  if (job.mode === 'measure') {
+    // how often does each broken calculator separate from the references? on general inputs, and on inputs aimed at the edge
+    // of a limit (a limit one below, equal to and one above the item count, and the small limits)
+    const gsep = runs.map(() => 0), esep = runs.map(() => 0); let gN = 0, eN = 0;
+    const intIdx = params.findIndex((p) => p.type === 'int');
+    for (let t = 0; t < job.N * 4 && (gN < job.N || eN < job.N); t++) {
+      const args = params.map((_, i) => genParam(i)); const edge = gN >= job.N || (eN < job.N && rnd() < 0.5);
+      if (edge && intIdx >= 0) {
+        const big = args.slice(); big[intIdx] = 1000000; const u = refA(big);
+        if ('ok' in u) { const c = itemCount(u); args[intIdx] = pick([c - 1, c, c + 1, c, 0, 1, 2]); if (args[intIdx] < 0) args[intIdx] = 0; }
+      }
+      const a = refA(args), b = refB(args);
+      if (!(('ok' in a) || ('raises' in a)) || canon(a) !== canon(b) || unsettled(job.specText, args).length) continue;
+      if (edge) eN++; else gN++;
+      runs.forEach((r, k) => { const x = r.run(args); if (x.open !== undefined || ((('ok' in x) || ('raises' in x)) && canon(x) !== canon(a))) { if (edge) esep[k]++; else gsep[k]++; } });
+    }
+    process.send({ result: { general: gN, edge: eN, calcs: runs.map((r, k) => ({ line: r.line, mode: r.mode, general: gsep[k], edge: esep[k] })) } });
+    process.exit(0);
+  }
   const sizeCells = cells.filter((c) => /_count$/.test(String(c.kind)));
   const sizeIdx = sizeCells.length ? params.findIndex((p) => p.name === sizeCells[0].param) : -1;
   const hash = (t) => { let h1 = 0x811c9dc5, h2 = 0x1b873593; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 + c, 2246822519) >>> 0; h2 ^= h2 >>> 13; } return (h1 >>> 0) * 2097152 + (h2 >>> 11); };

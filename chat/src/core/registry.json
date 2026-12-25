@@ -363,7 +363,7 @@
    "kind": "part",
    "slug": "src/main/make/patrons/gate.js",
    "owner": "via.rails",
-   "revision": "4692bd283e84fe54f17726391b4d68430d13bb857a4d24cdfd49a36f2628e772"
+   "revision": "05dde955c3db1fa400a351ba8494893963e96cb467778a5ecf67c150fd0a837d"
   },
   {
    "key": "via:c10bfdb36a23580c3831",
@@ -468,7 +468,7 @@
    "kind": "part",
    "slug": "src/main/make/testgen/breaks.js",
    "owner": "via.rails",
-   "revision": "cb126bc253c847ffa8a7818e520b5578afae84645cd1a025ffd9e0d95995d7c3"
+   "revision": "e4a57bb0859bb89bdfbcaeee2761e9966cafbbe18e11d3380acaa25be3325089"
   },
   {
    "key": "via:e06b773b96cb5cdf621d",
@@ -476,6 +476,13 @@
    "slug": "src/main/make/testgen/calculator.js",
    "owner": "via.rails",
    "revision": "03c7757256eb8f22fef5ebbb8cc20ebb9564832d6f4effb9bf8a2302da1bda6f"
+  },
+  {
+   "key": "via:bfbdee238bbf90882cd2",
+   "kind": "part",
+   "slug": "src/main/make/testgen/calstore.js",
+   "owner": "via.rails",
+   "revision": "c5d226f67f445c9f6b5f2ccb8f037704ac857723e88c8e8c1928cd3ed1e02c0c"
   },
   {
    "key": "via:4d1169f3dc5f2810e1a9",
@@ -489,7 +496,7 @@
    "kind": "part",
    "slug": "src/main/make/testgen/index.js",
    "owner": "via.rails",
-   "revision": "21e0cf76adfdf4d989fe1072a7a318bec1241a33bfc2f62c9c2f00b82b43b7ab"
+   "revision": "373c821e110398aeedc11c2fc15b40c70a694cf886d68d917c90ca0103af1240"
   },
   {
    "key": "via:32a248c68df446ff7be9",
@@ -524,7 +531,7 @@
    "kind": "part",
    "slug": "src/main/make/testgen/search.js",
    "owner": "via.rails",
-   "revision": "3c09308f8d618334dac7e67ada10032c0457de12b06b7fb540edaf7766e67fde"
+   "revision": "7ae2e3877441568d98dcde3b07eb4425063570c950744e8734f57bc19251f60a"
   },
   {
    "key": "via:d3aee5247e605de6a92b",
