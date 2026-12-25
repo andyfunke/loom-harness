@@ -64,7 +64,7 @@ async function heal({ outDir, codeFile, testsDir, module, specText, ask, python 
   return { heals, kept, ended };
 }
 
-async function ship({ jobDir, specText, module, engineResult, python, ask, planted = false }) {
+async function ship({ jobDir, specText, module, engineResult, python, ask, planted = process.env.LOOM_RUN_LABEL === 'planted' }) {
   const outDir = path.join(jobDir, 'ship');
   fs.mkdirSync(path.join(outDir, 'tests'), { recursive: true });
   const report = readJson(path.join(jobDir, 'testgen', 'report.json'), null);
@@ -110,7 +110,8 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
   const closedBy = {};
   for (const t of (report && report.tests) || []) for (const k of t.closed || []) (closedBy[k] = closedBy[k] || []).push(t.id);
   const openKeys = new Set(((report && report.open) || []).map((o) => o.key || o));
-  for (const o of obl) add('obligation', o.key, ruleKey[o.rule] || root, openKeys.has(o.key) ? 'open' : (closedBy[o.key] ? 'closed' : 'open'), stage('raw'), sha(JSON.stringify(o)), { closed_by: closedBy[o.key] || [] });
+  const askedKeys = new Set(((report && report.asked) || []).map((o) => o.key));
+  for (const o of obl) add('obligation', o.key, ruleKey[o.rule] || root, openKeys.has(o.key) ? 'open' : askedKeys.has(o.key) ? 'asked' : (closedBy[o.key] ? 'closed' : 'open'), stage('raw'), sha(JSON.stringify(o)), { closed_by: closedBy[o.key] || [] });
   const testKeys = {};
   for (const t of (report && report.tests) || []) testKeys[t.id] = add('test', t.id, root, 'written', stage('raw'), sha(JSON.stringify(t)), { basis: t.basis, source: t.source });
   const fileKeys = {};
@@ -120,6 +121,7 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
 
   const engineDone = engineResult && /finished|delivered/.test(String(engineResult.headline || engineResult.status || '')) || delivered;
   const openCount = nodes.filter((n) => n.kind === 'obligation' && n.state === 'open').length;
+  const askedCount = nodes.filter((n) => n.kind === 'obligation' && n.state === 'asked').length;
   const questions = (report && report.questions) || [];
   const flaws = [];
   if (!codeFile) flaws.push({ what: 'the engine produced no code', spec_line: 'all' });
@@ -143,7 +145,7 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
     '',
     '## What works',
     `- ${all.length - red.length} of ${all.length} test methods are green on the shipped code (${unique} are distinct by body; the rest repeat a check the engine asks each case to carry, for example the signature check).`,
-    `- ${by('obligation') - openCount} of ${by('obligation')} obligations are closed by a test.`,
+    `- ${by('obligation') - openCount - askedCount} of ${by('obligation')} obligations are closed by a test; ${askedCount} are asked of the person because the spec does not say.`,
     '',
     '## What is flawed',
     ...(flaws.length ? flaws.map((f) => `- ${f.what} (spec line: ${f.spec_line})`) : ['- Nothing found.']),

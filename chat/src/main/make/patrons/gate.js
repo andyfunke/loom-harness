@@ -50,7 +50,7 @@ function hostFacts(work) {
   } catch { /* none */ }
   try {
     const r = JSON.parse(fs.readFileSync(path.join(work, 'testgen', 'report.json'), 'utf8'));
-    out.push(`test step: ${JSON.stringify(r.counts)}; open obligations ${(r.open || []).length}; spec questions ${(r.questions || []).length}; expected answers by basis: ${JSON.stringify((r.tests || []).reduce((a, t) => { a[t.basis] = (a[t.basis] || 0) + 1; return a; }, {}))} (agreement means two independent reference functions gave the same answer)`);
+    out.push(`test step: ${JSON.stringify(r.counts)}; open obligations ${(r.open || []).length}; obligations asked of the person because the spec does not settle them ${(r.asked || []).length}; spec questions ${(r.questions || []).length}; expected answers by basis: ${JSON.stringify((r.tests || []).reduce((a, t) => { a[t.basis] = (a[t.basis] || 0) + 1; return a; }, {}))} (agreement means two independent reference functions gave the same answer)`);
   } catch { /* none */ }
   try {
     const m = JSON.parse(fs.readFileSync(path.join(work, 'mutation', 'study.json'), 'utf8'));

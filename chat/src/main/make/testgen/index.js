@@ -92,11 +92,15 @@ async function runTestgen(frame, ctx, files) {
       report.closedBlanks = (report.closedBlanks || 0) + inputs.length;
     }
   }
-  report.open = [...open].map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
+  // An obligation about a character the spec never names is asked of the person, not counted as an unclosed gap.
+  const askedKinds = new Set(['curly_quote']);
+  report.asked = [...open].filter((k) => askedKinds.has(String(byKey[k].kind).split('#')[0])).map((k) => ({ key: k, ...byKey[k], reason: 'the spec does not say how this character counts; asked of the person' }));
+  const askedKeys = new Set(report.asked.map((a) => a.key));
+  report.open = [...open].filter((k) => !askedKeys.has(k)).map((k) => ({ key: k, ...byKey[k], reason: 'no input shown to close it that the reference functions agree on' }));
   // tests
   const tests = [...picked.values()].map((p, i) => ({ id: 't' + String(i).padStart(3, '0') + '_' + sha8(calc.canon(p.cand.args)), args: p.cand.args, call: p.cand.call, answer: p.answer, closed: [...p.closed], source: p.cand.source, sentence: sentence(spec, ob.list, p.cand, p.answer.answer, new Set(p.closed)), basis: p.answer.basis, checks: p.answer.checks }));
   report.tests = tests.map((t) => ({ id: t.id, sentence: t.sentence, source: t.source, basis: t.basis, closed: t.closed, answer: t.answer.answer }));
-  report.counts = { obligations: ob.list.length, closed: ob.list.length - open.size, open: open.size, tests: tests.length, questions: report.questions.length };
+  report.counts = { obligations: ob.list.length, closed: ob.list.length - open.size, open: report.open.length, asked: report.asked.length, tests: tests.length, questions: report.questions.length };
   ob.byKey = byKey;
   return { report, tests, spec, module, cb, work, ob, rulesText };
 }

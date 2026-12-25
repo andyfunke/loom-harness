@@ -363,7 +363,7 @@
    "kind": "part",
    "slug": "src/main/make/patrons/gate.js",
    "owner": "via.rails",
-   "revision": "45293de8e58cdc19b298da0db0777ebb7f865c68fb02103fd8bbeb4df0e87c67"
+   "revision": "8ab80f13add6d730359a5a4f3ec8d38ae03072428a979aa3ca70c267282a9b88"
   },
   {
    "key": "via:c10bfdb36a23580c3831",
@@ -454,7 +454,7 @@
    "kind": "part",
    "slug": "src/main/make/ship.js",
    "owner": "via.rails",
-   "revision": "1aa69ade8349c0002567362b03f1186df31f51b2f48fbf0e55c32aea2deccb06"
+   "revision": "86bb21004d1757d69eb839b4eee3e49a8ef1db968a2bbf7b4bd0f58adb51614b"
   },
   {
    "key": "via:0c67a09db67ad994ae95",
@@ -475,14 +475,14 @@
    "kind": "part",
    "slug": "src/main/make/testgen/catalogue.js",
    "owner": "via.rails",
-   "revision": "9afaeffdfc55b6504c88ad290d288f149362c1a2102d0cd7c31d5ed3bc7caec2"
+   "revision": "d90d66b4dc3b8ee5d80ef8731cf0bca258c08b508f81f9ddce9ba785b71e8339"
   },
   {
    "key": "via:c6c4818967b0cb478f96",
    "kind": "part",
    "slug": "src/main/make/testgen/index.js",
    "owner": "via.rails",
-   "revision": "fcf1f776226e819e5c2bccfbed2490212973e155b5fc5e6570696bd6f985b77a"
+   "revision": "194a5f8238fa873059c77c1730c5deb6a29dbfb6410ad12d53fd4aabc380d785"
   },
   {
    "key": "via:32a248c68df446ff7be9",
