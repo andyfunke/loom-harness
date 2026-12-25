@@ -24,8 +24,11 @@ const hybrid = {
     const rootWriter = f.operator === 'megistus.root_integration_testgen';
     const rootScope = f.scope === 'ROOT';
     const cacheKey = ctx.specText;
-    let res = reports.get(cacheKey + '|' + ctx.work);
-    if (!res) { res = await tg.runTestgen(f, ctx); reports.set(cacheKey + '|' + ctx.work, res); }
+    // one run of the test step per spec: a second position that arrives while it runs waits for the same run, and keeps itself alive meanwhile
+    let pending = reports.get(cacheKey + '|' + ctx.work);
+    if (!pending) { pending = tg.runTestgen(f, ctx); reports.set(cacheKey + '|' + ctx.work, pending); pending.catch(() => reports.delete(cacheKey + '|' + ctx.work)); }
+    const tick = setInterval(() => { if (ctx.alive) { try { ctx.alive(); } catch { /* the position may be over */ } } }, 4000);
+    let res; try { res = await pending; } finally { clearInterval(tick); }
     if (res.fallback) { fs.writeFileSync(path.join(ctx.work, 'testgen', 'report.json'), JSON.stringify(res.report, null, 1)); return fallback(f, ctx, res.report.fallback); }
     const cases = tg.casesOf(f, ctx);
     const d = files.buildDir(ctx, rootScope || rootWriter ? 'ROOT' : (f.scope && /^card:/.test(f.scope) ? f.scope.split(':')[1] : ctx.cards[0]));
