@@ -25,6 +25,23 @@ function leaves(t) {
 
 const code = (value) => ({ kind: 'code', run: () => ({ value }) });
 
+// Enumerate by code from the spec's own lines: one case per rule line, in spec order. The same spec bytes give the same
+// tree. Only a spec that code cannot read goes to the model.
+const enumeratePosition = (old) => ({
+  ...old,
+  kind: 'hybrid',
+  run: async (f, ctx) => {
+    const spec = require('../testgen/spec').readSpec(ctx.specText);
+    if (ctx.enumerateBy !== 'model' && spec.ok && spec.rules.length) {
+      const tree = { title: `${spec.fn.name} cases`, children: [{ title: 'One case per rule line', children: spec.rules.map((r) => ({ title: r.text.replace(/\s+/g, ' ').slice(0, 110), spec: r.id })) }] };
+      ctx.cases[f.scope] = tree;
+      return { value: ctx.store('cases', tree), records: true, actor: 'code', evidence: 'enumerated by code from the spec lines' };
+    }
+    const value = await ctx.askModel(old.request(f, ctx), old.parse, 'enumerate');
+    return { ...old.fill(value, f, ctx), actor: 'worker:' + ctx.lastCall, evidence: 'worker:' + ctx.lastCall };
+  },
+});
+
 const positions = {
   'chiron.install': { kind: 'code', run: () => ({ value: 'verified', evidence: 'verified package' }) },
   'horus.admit': { kind: 'code', run: (f, ctx) => ({ value: sha(ctx.specText), evidence: 'spec sha256 ' + sha(ctx.specText) }) },
@@ -58,6 +75,7 @@ const positions = {
 const files = require('./files');
 const tgp = require('./testgen-position');
 const withOld = (old) => ({ ...tgp.hybrid, request: old.request, parse: old.parse, fill: old.fill });
+positions['hecate.enumerate'] = enumeratePosition(positions['hecate.enumerate']);
 positions['megistus.testgen'] = withOld(files.testgen);
 positions['horus.born'] = files.born;
 for (const [k, v] of Object.entries({ 'megistus.lower_plan': files.lowerPlan, 'megistus.lower_code': files.lowerCode, 'horus.swarm_collect': files.swarmCollect, 'horus.epoch_join': files.epochJoin, 'horus.epoch_qualify': files.epochQualify, 'horus.run_suite': files.runSuite, })) positions[k] = v;

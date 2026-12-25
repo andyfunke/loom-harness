@@ -94,6 +94,8 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
   const red = all.filter((m) => m.state === 'red');
   const rootTests = listFiles(path.join(jobDir, 'build', 'ROOT', 'tests')).filter((x) => /\.py$/.test(x)).length;
 
+  const central = readJson(path.join(jobDir, 'build', 'report', 'report.json'), null);
+  const pc = (central && central.flow && central.flow.counts) || null;
   const nodes = [];
   const add = (kind, id, parent, state, t, receipt, extra = {}) => {
     const key = sha(`${kind}|${id}|${parent || ''}`).slice(0, 12);
@@ -129,7 +131,7 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
 
   fs.writeFileSync(path.join(outDir, 'ast.jsonl'), nodes.map((n) => JSON.stringify(n)).join('\n') + '\n');
   const receipts = { planted, engine: engineResult ? { headline: engineResult.headline || engineResult.status } : null, testgen: report ? { counts: report.counts, obligationsHash: report.obligationsHash } : null,
-    kept: kept.map((k) => ({ file: k.file, receipt: k.receipt })), canaries: { nodes: nodes.length, laid: nodes.length, fired: nodes.length - unfinished, unfinished }, heals };
+    kept: kept.map((k) => ({ file: k.file, receipt: k.receipt })), canaries: { product_code: pc, nodes: nodes.length, laid: nodes.length, fired: nodes.length - unfinished, unfinished }, heals };
   fs.writeFileSync(path.join(outDir, 'receipts.json'), JSON.stringify(receipts, null, 2));
   const by = (k) => nodes.filter((n) => n.kind === k).length;
   const page = [
@@ -154,7 +156,8 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
     '## Counts',
     `- Test files kept: ${kept.length}. Root-level copies the engine asks for: ${rootTests} files, not shipped.`,
     `- Nodes on the AST: ${nodes.length} (spec lines ${by('spec_line')}, obligations ${by('obligation')}, tests ${by('test')}, test files ${by('test_file')}, functions ${by('function')}, heals ${by('heal')}, ship 1).`,
-    `- Canaries: laid ${nodes.length}, fired ${nodes.length - unfinished}, unfinished ${unfinished}.`,
+    `- Canaries on AST nodes: laid ${nodes.length}, fired ${nodes.length - unfinished}, unfinished ${unfinished}.`,
+    pc ? `- Canaries in product code: laid ${pc.laid}, fired ${pc.fired}, unfinished ${pc.never_fired}, red ${pc.red}, not run ${pc.not_run}, changed tests ${pc.changed_tests}.` : '- Canaries in product code: no central report was written.',
     `- Engine ended: ${engineDone ? 'yes' : 'no'}.`,
     '',
     'Raw receipts: receipts.json. AST: ast.jsonl.',

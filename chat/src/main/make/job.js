@@ -87,7 +87,7 @@ async function runEngine(job, conn, deps, { call, contextOf, baseUrl }) {
   const t0 = Date.now();
   let handlerMs = 0;
   const legisScripts = path.join(pkgDir, 'references', 'patrons', 'legis', 'scripts');
-  const host = makeHost({ work: jobDir, bornDoc, run, python: py, to, bornScript: to(path.join(legisScripts, 'born.py')), runSuite: to(path.join(legisScripts, 'run_suite.py')), reportScript: to(path.join(legisScripts, 'report.py')), rawDir: path.join(tdir, 'raw'), conn, call: deps.call ? call : withStream, specText: spec, cards: [meta.module], direction: (c) => directions[c] || '', emit: (e) => events.push(e), limits,
+  const host = makeHost({ work: jobDir, bornDoc, run, python: py, enumerateBy: job.enumerateBy, to, bornScript: to(path.join(legisScripts, 'born.py')), runSuite: to(path.join(legisScripts, 'run_suite.py')), reportScript: to(path.join(legisScripts, 'report.py')), rawDir: path.join(tdir, 'raw'), conn, call: deps.call ? call : withStream, specText: spec, cards: [meta.module], direction: (c) => directions[c] || '', emit: (e) => events.push(e), limits,
     contextLength: job.contextLength || (deps.conn ? null : await contextOf(baseUrl)), library: positions, observer: deps.observer || null });
   const seen = [];
   const tell = (o) => { if (deps.onPosition) { try { deps.onPosition(o); } catch { /* a viewer must not stop a run */ } } };

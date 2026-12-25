@@ -58,7 +58,8 @@ test('the central report gives test counts, canary counts by kind and heals; no 
   const central = { summary: { green: 5, red: 1, hollow: 0, not_run: 2 }, canaries: [{ kind: 'red' }, { kind: 'missing' }, { kind: 'missing' }, { kind: 'changed' }], heals: [], changes: [], model_calls: 0, green: false };
   const r = buildRunReport({ positions: [], records: [], engineResult: null, central });
   assert.deepEqual(r.tests, { green: 5, red: 1, hollow: 0, not_run: 2, all_green: false });
-  assert.deepEqual(r.canaries, { total: 4, by_kind: { red: 1, missing: 2, changed: 1 }, tests_changed: 1, note: 'none laid in product code by this run; counts are those the central report raised' });
+  assert.deepEqual(r.canaries.problem_canaries, { red: 1, missing: 2, changed: 1 });
+  assert.equal(r.canaries.laid, 0);
   assert.deepEqual(r.fixes.mechanical_fired, { fired: 0, held: 0 });
   assert.deepEqual(r.fixes.model_fired, { fired: 0, held: 0 });
 });
