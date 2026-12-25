@@ -96,6 +96,7 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
 
   const central = readJson(path.join(jobDir, 'build', 'report', 'report.json'), null);
   const pc = (central && central.flow && central.flow.counts) || null;
+  const mut = readJson(path.join(jobDir, 'mutation', 'study.json'), null);
   const nodes = [];
   const add = (kind, id, parent, state, t, receipt, extra = {}) => {
     const key = sha(`${kind}|${id}|${parent || ''}`).slice(0, 12);
@@ -131,7 +132,7 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
 
   fs.writeFileSync(path.join(outDir, 'ast.jsonl'), nodes.map((n) => JSON.stringify(n)).join('\n') + '\n');
   const receipts = { planted, engine: engineResult ? { headline: engineResult.headline || engineResult.status } : null, testgen: report ? { counts: report.counts, obligationsHash: report.obligationsHash } : null,
-    kept: kept.map((k) => ({ file: k.file, receipt: k.receipt })), canaries: { product_code: pc, nodes: nodes.length, laid: nodes.length, fired: nodes.length - unfinished, unfinished }, heals };
+    kept: kept.map((k) => ({ file: k.file, receipt: k.receipt })), mutation_study: mut ? { total: mut.total, survived: mut.survived, killed: mut.killed, timed_out: mut.timed_out, ms: mut.ms, code_sha256: mut.code_sha256 } : null, canaries: { product_code: pc, nodes: nodes.length, laid: nodes.length, fired: nodes.length - unfinished, unfinished }, heals };
   fs.writeFileSync(path.join(outDir, 'receipts.json'), JSON.stringify(receipts, null, 2));
   const by = (k) => nodes.filter((n) => n.kind === k).length;
   const page = [
@@ -152,6 +153,9 @@ async function ship({ jobDir, specText, module, engineResult, python, ask, plant
     '',
     '## Questions the spec left open',
     ...(questions.length ? questions.map((q) => `- ${typeof q === 'string' ? q : JSON.stringify(q)}`) : ['- None.']),
+    '',
+    '## Mutation study',
+    ...(mut ? [`- ${mut.total} mutants of the built function by a fixed operator list, no model: ${mut.survived} survived, ${mut.killed} killed, ${mut.timed_out} timed out, ${mut.not_valid_code} not valid code (${mut.ms} ms). Canary lines were not mutated (${mut.instrumentation_mutants_not_run} skipped).`, ...mut.mutants.filter((m) => m.result !== 'killed').map((m) => `- ${m.result}: line ${m.line}, ${m.kind}, ${m.change}`), `- Replay of the kept tests on the same code bytes: ${mut.replay.same ? 'same result' : 'RESULTS DIFFER'}.`] : ['- Not run.']),
     '',
     '## Counts',
     `- Test files kept: ${kept.length}. Root-level copies the engine asks for: ${rootTests} files, not shipped.`,

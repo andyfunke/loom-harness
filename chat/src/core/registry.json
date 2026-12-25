@@ -324,6 +324,13 @@
    "revision": "36d3cd894dd5d6064afe3d5c945637517c5cdecf2f36d8bd4849675eb1899482"
   },
   {
+   "key": "via:85a8ad82a78720aee770",
+   "kind": "part",
+   "slug": "src/main/make/mutation.js",
+   "owner": "via.rails",
+   "revision": "8069cda45e7ce58ad5f6b0ecf9c84607dbb4b82ecd9f2396838d9df5da0ce8bb"
+  },
+  {
    "key": "via:1a25f10801f0df70541b",
    "kind": "part",
    "slug": "src/main/make/package.js",
@@ -356,14 +363,14 @@
    "kind": "part",
    "slug": "src/main/make/patrons/gate.js",
    "owner": "via.rails",
-   "revision": "70f4724b583a760167176b74ec82cf2816ec0cc2c62a68538660122c09e720f9"
+   "revision": "45293de8e58cdc19b298da0db0777ebb7f865c68fb02103fd8bbeb4df0e87c67"
   },
   {
    "key": "via:c10bfdb36a23580c3831",
    "kind": "part",
    "slug": "src/main/make/patrons/index.js",
    "owner": "via.rails",
-   "revision": "494d2a0572516c88ceb64fd5502f0a3ac2f9cd686af42ffb0f1ba49d5873f62e"
+   "revision": "92c8c813dca60122ae07ede2ac493659fe358fba23a9a5a615e8ed33d68db6ae"
   },
   {
    "key": "via:ca604ed190ea463c745e",
@@ -447,7 +454,7 @@
    "kind": "part",
    "slug": "src/main/make/ship.js",
    "owner": "via.rails",
-   "revision": "e196ca6ee77c237a51b37d85f861ae0102c380f0486bff06c7975f6f06ac5c91"
+   "revision": "1aa69ade8349c0002567362b03f1186df31f51b2f48fbf0e55c32aea2deccb06"
   },
   {
    "key": "via:0c67a09db67ad994ae95",
@@ -461,7 +468,7 @@
    "kind": "part",
    "slug": "src/main/make/testgen/calculator.js",
    "owner": "via.rails",
-   "revision": "4b8dfc3455e9032949d3e31ede523ab94870ceda91616dc5576bac6770525842"
+   "revision": "7983fa8635d7e324fefb23f12350cfe209fa2aa66295f8ffef80d7f4ed6bd2ec"
   },
   {
    "key": "via:4d1169f3dc5f2810e1a9",

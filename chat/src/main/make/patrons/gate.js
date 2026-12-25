@@ -35,6 +35,33 @@ const procedure = (f) => { try { return fs.readFileSync(f.procedure, 'utf8').sli
 const seen = new Map();
 const nonGreenOf = (text) => { try { const v = JSON.parse(text); const c = v.row_counts || v.summary || {}; return Object.entries(c).filter(([k]) => k !== 'green').reduce((n, [, x]) => n + (Number(x) || 0), 0); } catch { return null; } };
 
+// Facts the host computed itself, handed to the judge as facts and not as a verdict: the born marks (each test green on the
+// right code and red on a decoy), what the test step closed, and why root copies of card tests exist.
+function hostFacts(work) {
+  if (!work) return '';
+  const out = [];
+  try {
+    for (const feature of fs.readdirSync(path.join(work, 'build'))) {
+      const f = path.join(work, 'build', feature, 'born-out', `born-${feature}.json`);
+      if (!fs.existsSync(f)) continue;
+      const b = JSON.parse(fs.readFileSync(f, 'utf8'));
+      out.push(`born ${feature}: ${JSON.stringify(b.summary)}; marks ${(b.marks || []).length}, cases ${(b.cases || []).length}`);
+    }
+  } catch { /* none */ }
+  try {
+    const r = JSON.parse(fs.readFileSync(path.join(work, 'testgen', 'report.json'), 'utf8'));
+    out.push(`test step: ${JSON.stringify(r.counts)}; open obligations ${(r.open || []).length}; spec questions ${(r.questions || []).length}; expected answers by basis: ${JSON.stringify((r.tests || []).reduce((a, t) => { a[t.basis] = (a[t.basis] || 0) + 1; return a; }, {}))} (agreement means two independent reference functions gave the same answer)`);
+  } catch { /* none */ }
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(work, 'mutation', 'study.json'), 'utf8'));
+    out.push(`MUTATION STUDY (run by code, fixed operator list, no model; survivors first; a timeout is not a kill): ${m.total} mutants of the built function: ${m.survived} survived, ${m.killed} killed, ${m.timed_out} timed out, ${m.not_valid_code} not valid code; ${m.instrumentation_mutants_not_run} mutants of canary instrumentation lines were not run; took ${m.ms} ms; code sha256 ${m.code_sha256.slice(0, 12)}, kept tests sha256 ${m.tests_sha256.slice(0, 12)}`);
+    for (const x of m.mutants.filter((r) => r.result !== 'killed')) out.push(`  ${x.result}: line ${x.line}, ${x.kind}, ${x.change}`);
+    out.push(`REPLAY (same tests, same code bytes, run twice): first ${m.replay.first.slice(0, 12)}, second ${m.replay.second.slice(0, 12)}, ${m.replay.same ? 'same result' : 'RESULTS DIFFER'}; mutants killed per kept test file: ${JSON.stringify(m.kills_by_test_file)}`);
+  } catch { out.push('mutation study: not run'); }
+  out.push('root_ test files are copies of card tests: the engine requires tests from both writers for every root case, so each root case carries one copy.');
+  return out.length ? `\nHOST FACTS (computed by code, not a verdict):\n- ${out.join('\n- ')}\n` : '';
+}
+
 function gate(code) {
   return {
     kind: 'model',
@@ -44,7 +71,7 @@ function gate(code) {
       return {
         system: 'You are Megistus, judging one gate. You change no file. Reply with one JSON object only.',
         user: `${ctx.direction(code) || ''}\n${f.read_only || ''}\n${f.judge_from || ''}\n\nReply {"G1":..,"G2":..,"G3":..,"G4":..,"G5":..,"G6":..,"notes":"what failed, naming the test, file and line, for each judgment that is not PASS","spec_gaps":[]} with each G a PASS, FAIL or UNAFFECTED. UNAFFECTED is only for a judgment carried from an earlier pass (carried here: ${(f.carried || []).join(', ') || 'none'}); every other judgment is PASS or FAIL, and the engine counts only PASS.\n` +
-          `\nREPORT:\n${report || '(no report in this frame)'}\n\nPROCEDURE:\n${procedure(f)}\n\nSPEC:\n${ctx.specText}`,
+          `${hostFacts(ctx.work)}\nREPORT:\n${report || '(no report in this frame)'}\n\nPROCEDURE:\n${procedure(f)}\n\nSPEC:\n${ctx.specText}`,
         maxTokens: 700, schema };
     },
     parse: (text, f) => {

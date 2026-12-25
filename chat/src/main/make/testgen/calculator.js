@@ -107,9 +107,21 @@ async function buildCalculators({ spec, ask, retries = 2, note = () => {} }) {
 
 // Settle disagreements and compute answers. -> per input { answer, basis, checks, open }
 // basis: 'agreement' | 'agreement+checks' | 'check' (one calculator broke a direct check) | 'referee'; or open with reason.
+// Characters whose treatment a spec rarely settles: typographic quotes, numeric characters that are not decimal digits,
+// format and combining marks. Code decides before any calculator runs whether an input carries one the spec text does
+// not name, so the same inputs are left open every time, whatever the calculators happen to say.
+const UNSETTLED = /[\p{Pi}\p{Pf}\p{No}\p{Nl}\p{Cf}\p{Mn}]/u;
+function unsettled(specText, args) {
+  const seen = [];
+  const walk = (v) => { if (typeof v === 'string') for (const ch of v) { if (UNSETTLED.test(ch) && !specText.includes(ch) && !seen.includes(ch)) seen.push(ch); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+  walk(args); return seen;
+}
+
 async function answerAll({ spec, calc, inputs, referee }) {
   const results = [];
   for (const args of inputs) {
+    const odd = unsettled(spec.text || '', args);
+    if (odd.length) { results.push({ args, open: `the spec does not say how ${odd.map((c) => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(', ')} counts` }); continue; }
     const a = calc.A ? runSolve(calc.A, args) : { crash: 'no calculator A' };
     const b = calc.B ? runSolve(calc.B, args) : { crash: 'no calculator B' };
     const ca = directChecks(spec, args, a), cb = directChecks(spec, args, b);
