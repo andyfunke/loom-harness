@@ -25,6 +25,23 @@ function leaves(t) {
 
 const code = (value) => ({ kind: 'code', run: () => ({ value }) });
 
+// Enumerate by code from the spec's own lines: one case per rule line, in spec order. The same spec bytes give the same
+// tree. Only a spec that code cannot read goes to the model.
+const enumeratePosition = (old) => ({
+  ...old,
+  kind: 'hybrid',
+  run: async (f, ctx) => {
+    const spec = require('../testgen/spec').readSpec(ctx.specText);
+    if (ctx.enumerateBy !== 'model' && spec.ok && spec.rules.length) {
+      const tree = { title: `${spec.fn.name} cases`, children: [{ title: 'One case per rule line', children: spec.rules.map((r) => ({ title: r.text.replace(/\s+/g, ' ').slice(0, 110), spec: r.id })) }] };
+      ctx.cases[f.scope] = tree;
+      return { value: ctx.store('cases', tree), records: true, actor: 'code', evidence: 'enumerated by code from the spec lines' };
+    }
+    const value = await ctx.askModel(old.request(f, ctx), old.parse, 'enumerate');
+    return { ...old.fill(value, f, ctx), actor: 'worker:' + ctx.lastCall, evidence: 'worker:' + ctx.lastCall };
+  },
+});
+
 const positions = {
   'chiron.install': { kind: 'code', run: () => ({ value: 'verified', evidence: 'verified package' }) },
   'horus.admit': { kind: 'code', run: (f, ctx) => ({ value: sha(ctx.specText), evidence: 'spec sha256 ' + sha(ctx.specText) }) },
@@ -56,10 +73,32 @@ const positions = {
 };
 
 const files = require('./files');
-positions['megistus.testgen'] = files.testgen;
+const fs = require('fs');
+const path = require('path');
+const tgp = require('./testgen-position');
+const withOld = (old) => ({ ...tgp.hybrid, request: old.request, parse: old.parse, fill: old.fill });
+positions['hecate.enumerate'] = enumeratePosition(positions['hecate.enumerate']);
+positions['megistus.testgen'] = withOld(files.testgen);
 positions['horus.born'] = files.born;
-for (const [k, v] of Object.entries({ 'megistus.lower_plan': files.lowerPlan, 'megistus.lower_code': files.lowerCode, 'horus.swarm_collect': files.swarmCollect, 'horus.epoch_join': files.epochJoin, 'horus.epoch_qualify': files.epochQualify, 'horus.run_suite': files.runSuite, 'megistus.root_integration_testgen': files.rootTestgen })) positions[k] = v;
-positions['megistus.gates'] = require('./gate').gate('megistus.gates');
+for (const [k, v] of Object.entries({ 'megistus.lower_plan': files.lowerPlan, 'megistus.lower_code': files.lowerCode, 'horus.swarm_collect': files.swarmCollect, 'horus.epoch_join': files.epochJoin, 'horus.epoch_qualify': files.epochQualify, 'horus.run_suite': files.runSuite, })) positions[k] = v;
+positions['megistus.root_integration_testgen'] = withOld(files.rootTestgen);
+// The judge sees a mutation study of the built function, run first by code. Its raw numbers go to the judge as host facts.
+const withStudy = (g) => ({ ...g, kind: 'hybrid', run: async (f, ctx) => {
+  try {
+    for (const feature of fs.readdirSync(path.join(ctx.work, 'build')).filter((x) => x !== 'ROOT' && x !== 'report')) {
+      const codeFile = path.join(ctx.work, 'build', feature, 'src', feature + '.py');
+      const testsDir = path.join(ctx.work, 'build', feature, 'tests');
+      if (!fs.existsSync(codeFile) || !fs.existsSync(testsDir)) continue;
+      const study = await require('../mutation').study({ codeFile, testsDir, module: feature });
+      fs.mkdirSync(path.join(ctx.work, 'mutation'), { recursive: true });
+      fs.writeFileSync(path.join(ctx.work, 'mutation', 'study.json'), JSON.stringify(study, null, 2));
+      break;
+    }
+  } catch (e) { try { fs.mkdirSync(path.join(ctx.work, 'mutation'), { recursive: true }); fs.writeFileSync(path.join(ctx.work, 'mutation', 'error.txt'), String(e && e.message)); } catch { /* none */ } }
+  const value = await ctx.askModel(g.request(f, ctx), g.parse, 'gate');
+  return { ...g.fill(value, f, ctx, 'worker:' + ctx.lastCall), actor: 'worker:' + ctx.lastCall, evidence: 'worker:' + ctx.lastCall };
+} });
+positions['megistus.gates'] = withStudy(require('./gate').gate('megistus.gates'));
 positions['megistus.test_gate'] = require('./gate').gate('megistus.test_gate');
 positions['examiner.independent'] = require('./examiner').examiner;
 { const d = require('./delivery'); positions['horus.root_join'] = d.rootJoin; positions['horus.reduce'] = d.reduce; positions['horus.deliver'] = d.deliver; positions['horus.partial'] = d.partial; }

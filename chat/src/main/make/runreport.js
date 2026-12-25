@@ -35,7 +35,10 @@ function buildRunReport({ positions, records, engineResult, timing = null, centr
     tests = { green: s.green ?? 0, red: s.red ?? 0, hollow: s.hollow ?? 0, not_run: s.not_run ?? 0, all_green: central.green === true };
     const by = {};
     for (const c of central.canaries || []) by[c.kind] = (by[c.kind] || 0) + 1;
-    canaries = { total: (central.canaries || []).length, by_kind: by, tests_changed: by.changed || 0, note: 'none laid in product code by this run; counts are those the central report raised' };
+    const fc = (central.flow && central.flow.counts) || {};
+    // The central report lists problem canaries in `canaries` (empty when none) and keeps the laid and fired counts in flow.counts.
+    canaries = { total: fc.laid ?? 0, laid: fc.laid ?? 0, fired: fc.fired ?? 0, unfinished: fc.never_fired ?? 0, red: fc.red ?? s.red ?? 0, not_run: fc.not_run ?? 0, tests_changed: fc.changed_tests ?? 0,
+      gone_quiet: fc.gone_quiet ?? null, problem_canaries: by, note: 'laid and fired counts are the central report\'s flow counts for canaries laid in product code' };
     const heals = central.heals || [];
     if (!heals.length) fixes = { mechanical_fired: { fired: 0, held: 0 }, model_fired: { fired: 0, held: 0 } };
     else {

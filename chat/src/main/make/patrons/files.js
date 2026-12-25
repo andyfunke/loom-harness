@@ -229,4 +229,4 @@ const runSuite = { kind: 'code', run: async (f, ctx) => {
   return out;
 } };
 
-module.exports = { buildDir, rootTestgen, lowerPlan, lowerCode, swarmCollect, epochJoin, epochQualify, runSuite, srcFiles, testgen, born, epochOf, buildDir, leavesOf, moduleOf };
+module.exports = { writeAll, buildDir, rootTestgen, lowerPlan, lowerCode, swarmCollect, epochJoin, epochQualify, runSuite, srcFiles, testgen, born, epochOf, buildDir, leavesOf, moduleOf };

@@ -10,7 +10,7 @@ const examiner = {
   kind: 'model',
   request: (f, ctx) => {
     let report = '';
-    try { if (f.report && f.report.sha256) report = fs.readFileSync(path.join(f.reference_store, f.report.sha256), 'utf8').slice(0, 9000); } catch { /* none */ }
+    try { if (f.report && f.report.sha256) report = require('./gate').compactReport(fs.readFileSync(path.join(f.reference_store, f.report.sha256), 'utf8'), 9000); } catch { /* none */ }
     return { system: 'You are an independent examiner. You did not write the product. You change no file. Reply with one JSON object only.',
       user: `${ctx.direction('examiner.independent') || ''}\n${f.read_only || ''}\n${f.judge_from || ''}\n\nReply {"no_material_defect": true|false, "summary": "...", "findings": [{"id":"F1","owner":"<epoch name>","text":"..."}]}. With no material defect, findings is empty. A finding names the epoch that owns it.\n\nREPORT:\n${report || '(no report in this frame)'}\n\nSPEC:\n${ctx.specText}`,
       maxTokens: 700, schema };

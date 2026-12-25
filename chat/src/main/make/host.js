@@ -5,13 +5,13 @@ const { positions } = require('./patrons');
 const { LIMITS } = require('./limits');
 const { makeRecord, rawSave } = require('./telemetry');
 
-function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
-  let calls = 0, stored = 0;
+function makeHost({ conn, call = callModel, specText, cards, direction = () => '', emit = () => {}, limits = LIMITS, library = positions, contextLength, rawDir = null, work = null, bornDoc = '', run = null, python = 'python3', enumerateBy = 'code', to = null, bornScript = null, runSuite = null, reportScript = null, observer = null }) {
+  let calls = 0, stored = 0, breakCalls = 0;
   const log = [];
   const records = [];
   const store = (prefix, body) => { const name = `${prefix}-${stored++}`; pending[name] = body; return name; };
   let pending = {};
-  const ctx = { specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, observer, setReport: (b) => { handle.report = b; } };
+  const ctx = { enumerateBy, specText, cards, direction, store, cases: {}, work, bornDoc, run, python, to, bornScript, runSuite, reportScript, observer, setReport: (b) => { handle.report = b; } };
 
   async function model(code, pos, frame, info) {
     let refused = null;
@@ -81,6 +81,18 @@ function makeHost({ conn, call = callModel, specText, cards, direction = () => '
     const base = { ticket: frame.ticket, evidence: code, output: frame.output, value: null, consumed: true, current: true, revision: frame.revision, claim: frame.address };
     let extra;
     if (pos.kind === 'code') extra = await pos.run(frame, ctx);
+    else if (pos.kind === 'hybrid') {
+      // code first; the model is asked only for what code cannot settle, each ask validated like any model position
+      ctx.alive = () => info.activity('token');
+      // Calls that write broken calculators for the break check have a budget of their own, so they never use up the calls the run needs to write code.
+      ctx.askModel = async (req, parse, label) => {
+        const isBreak = /^break/.test(String(label || '')); const before = calls;
+        if (isBreak && breakCalls >= (limits.breakCalls ?? 150)) throw new Error('break-check call limit: ' + (limits.breakCalls ?? 150) + ' calls used');
+        try { const r = await model(`${code}`, { request: () => req, parse }, frame, info); ctx.lastCall = r.callNo; return r.value; }
+        finally { if (isBreak) { breakCalls += calls - before; calls = before; } }
+      };
+      extra = { evidence: code, actor: 'code', ...(await pos.run(frame, ctx)) };
+    }
     else {
       const { value, callNo } = await model(code, pos, frame, info);
       extra = { evidence: 'worker:' + callNo, actor: 'worker:' + callNo, ...pos.fill(value, frame, ctx, 'worker:' + callNo) };

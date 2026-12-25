@@ -66,7 +66,7 @@ test('engine mode builds the manifest and the boxed command, and records each po
   const dir = tmp();
   const spec = path.join(dir, 'spec.md');
   fs.writeFileSync(spec, 'One Python module `wordfreq.py` with one public function.\n\n    top_words(text: str) -> list\n\n- R1. x\n');
-  const f = write(dir, { mode: 'engine', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', baseUrl: 'http://127.0.0.1:1234/v1', maxCalls: 10 });
+  const f = write(dir, { mode: 'engine', enumerateBy: 'model', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', baseUrl: 'http://127.0.0.1:1234/v1', maxCalls: 10 });
   let launched;
   const r = await runJob(f, {
     resolveModel: async () => 'gemma', contextOf: async () => 20480,
@@ -91,7 +91,7 @@ test('engine mode writes the telemetry as plain files: calls.jsonl, environment.
   const dir = tmp();
   const spec = path.join(dir, 'spec.md');
   fs.writeFileSync(spec, 'One Python module `wordfreq.py` with one public function.\n\n    top_words(text: str) -> list\n\n- R1. x\n');
-  const f = write(dir, { mode: 'engine', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', baseUrl: 'http://127.0.0.1:1234/v1', maxCalls: 10, echoCheck: true });
+  const f = write(dir, { mode: 'engine', enumerateBy: 'model', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', baseUrl: 'http://127.0.0.1:1234/v1', maxCalls: 10, echoCheck: true });
   const TREE = { title: 'wf', children: [{ title: 'g', children: [{ title: 'a case', spec: 'R1' }] }] };
   let n = 0;
   const call = async (o) => {
@@ -127,7 +127,7 @@ test('engine mode stops before the engine starts when preflight finds missing to
   const dir = tmp();
   const spec = path.join(dir, 'spec.md');
   fs.writeFileSync(spec, 'One Python module `wordfreq.py` with one public function.\n\n    top_words(text: str) -> list\n\n- R1. x\n');
-  const f = write(dir, { mode: 'engine', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', preflight: true });
+  const f = write(dir, { mode: 'engine', enumerateBy: 'model', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', preflight: true });
   let started = false;
   const r = await runJob(f, { resolveModel: async () => 'g', contextOf: async () => 1,
     ensurePackage: async () => ({ chironDir: path.join(dir, 'c'), pkgDir: path.join(dir, 'p') }),

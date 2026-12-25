@@ -16,7 +16,7 @@ function setup(extra = {}) {
   const dir = tmp();
   const spec = path.join(dir, 'spec.md');
   fs.writeFileSync(spec, SPEC);
-  const job = { mode: 'engine', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', baseUrl: 'http://127.0.0.1:1234/v1', maxCalls: 10, preflight: false, ...extra };
+  const job = { mode: 'engine', enumerateBy: 'model', specPath: spec, jobDir: path.join(dir, 'j'), engineDir: path.join(dir, 'eng'), box: 'none', python: 'python3', baseUrl: 'http://127.0.0.1:1234/v1', maxCalls: 10, preflight: false, ...extra };
   const file = path.join(dir, 'job.json');
   fs.writeFileSync(file, JSON.stringify(job));
   const ensurePackage = async () => ({ chironDir: path.join(dir, 'eng/chiron/skills/chiron-constellation'), pkgDir: path.join(dir, 'eng/pkg') });
