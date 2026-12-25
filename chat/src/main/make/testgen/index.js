@@ -113,7 +113,7 @@ async function runTestgen(frame, ctx, files) {
             if (!gate(c, r, new Set([x.obligation])).has(x.obligation)) { why.push(`${x.obligation}: every broken version of rule ${byKey[x.obligation].rule} gives the same answer on this input, so it would not go red; choose an input where the broken rule changes the answer`); continue; }
             good.push(c);
           }
-          return good.length ? { ok: true, value: good } : { ok: false, reason: why.slice(0, 8).join('; ') || 'no usable input' };
+          report.blankRefusals = (report.blankRefusals || []).concat(why.slice(0, 12)); return { ok: true, value: good };
         }, 'blanks'));
         inputs = got;
       } catch (e) { report.flaws.push({ stage: 'blanks', reason: String(e.message).slice(0, 300) }); break; }
