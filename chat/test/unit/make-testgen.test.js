@@ -34,3 +34,12 @@ test('the same spec gives the same obligation list with distinct keys', () => {
   assert.equal(new Set(a.list.map((o) => o.key)).size, a.list.length);
   assert.ok(a.list.length > 10);
 });
+
+// A character the spec names (itself or as U+XXXX) is not left open before the calculators run.
+test('a character named by code point in the spec is not marked unsettled', async () => {
+  const { answerAll } = require('../../src/main/make/testgen/calculator');
+  const solve = 'function solve(a){ return [[a[0], 1]]; }';
+  const run = async (text) => (await answerAll({ spec: (() => { const full = SPEC + '\n- A5. ' + text + '\n'; return { ...readSpec(full), text: full }; })(), calc: { A: solve, B: solve }, inputs: [['it\u2019s', 10]], referee: async () => null }))[0];
+  assert.match((await run('Nothing said.')).open, /does not say how U\+2019/);
+  assert.doesNotMatch(String((await run('U+2019 counts as an apostrophe.')).open), /does not say how/);
+});

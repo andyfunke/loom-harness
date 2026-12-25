@@ -113,7 +113,7 @@ async function buildCalculators({ spec, ask, retries = 2, note = () => {} }) {
 const UNSETTLED = /[\p{Pi}\p{Pf}\p{No}\p{Nl}\p{Cf}\p{Mn}]/u;
 function unsettled(specText, args) {
   const seen = [];
-  const walk = (v) => { if (typeof v === 'string') for (const ch of v) { if (UNSETTLED.test(ch) && !specText.includes(ch) && !seen.includes(ch)) seen.push(ch); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+  const walk = (v) => { if (typeof v === 'string') for (const ch of v) { if (UNSETTLED.test(ch) && !specText.includes(ch) && !specText.includes('U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')) && !seen.includes(ch)) seen.push(ch); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
   walk(args); return seen;
 }
 
