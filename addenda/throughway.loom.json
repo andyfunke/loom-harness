@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "id": "throughway",
+  "name": "Throughway",
+  "version": "1.0.0",
+  "description": "Inspect and replay an ordered observation journal.",
+  "layout": "timeline",
+  "permissions": [
+    "observations",
+    "selection"
+  ]
+}

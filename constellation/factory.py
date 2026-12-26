@@ -1,0 +1,337 @@
+"""Local Constellation intake, pinned Horus dispatch and evidence-bearing holds."""
+from concurrent.futures import Future
+from datetime import datetime, timezone
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import os
+import queue
+import re
+import threading
+import uuid
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(uuid.uuid4().hex + '.pending')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf8')
+    os.replace(tmp, path)
+
+
+def load_script(name, path):
+    entry = importlib.util.spec_from_file_location('loom_constellation_' + name, path)
+    if entry is None or entry.loader is None:
+        raise ImportError(str(path))
+    module = importlib.util.module_from_spec(entry)
+    entry.loader.exec_module(module)
+    return module
+
+
+class Factory:
+    def __init__(self, resources):
+        self.package = Path(resources['package'])
+        self.skill = Path(resources['skill'])
+        self.root = Path(resources['data_root']) / 'jobs'
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.dispatch = load_script('dispatch', self.skill / 'scripts/dispatch.py')
+        self.modules = self.dispatch.verify(self.package)
+        legis = self.package / 'references/patrons/legis/scripts'
+        self.slices = load_script('slices', legis / 'slices.py')
+        self.compiler = load_script('legis', legis / 'legis.py')
+        self.slots = max(1, int(resources.get('worker_slots', 1)))
+
+    def procedure(self, module):
+        item = self.modules[module]
+        data = (self.package / item['entry']).read_bytes()
+        if not any(v['path'] == item['entry'] and sha(data) == v['sha256'] for v in item['files'].values()):
+            raise ValueError('Procedure revision changed')
+        return data.decode('utf8')
+
+    def admit(self, raw):
+        execution = 'local-' + uuid.uuid4().hex
+        job = self.root / execution
+        job.mkdir()
+        (job / 'source.md').write_bytes(raw)
+        text = raw.decode('utf8')
+        manifest = self.slices.manifest(text, 'resident', sha(raw), execution)
+        gen = self.slices.admit(text, job / 'ast', 'resident')
+        if gen['gaps'] or gen['unassigned']:
+            raise ValueError('Admission held: ' + '; '.join(gen['gaps'] + gen['unassigned']))
+        self.check_graph(manifest)
+        program = self.compiler.compile_rail(manifest)
+        store = self.slices.Store(job / 'ast')
+        for name in gen['slices']:
+            self.slices.packet(store, name)
+        if len(gen['slices']) != 1 + len(manifest['cards']) + len(manifest['crossings']):
+            raise ValueError('Inconsistent card or handoff multiplicity')
+        write_json(job / 'manifest.json', manifest)
+        write_json(job / 'rail.json', program)
+        p = dict(sha256=sha(raw), execution=execution, cards=len(manifest['cards']),
+                 edges=len(manifest['crossings']), instructions=len(program['nodes']),
+                 genesis=self.slices.genesis(job / 'ast'))
+        write_json(job / 'admission.json', p)
+        return p
+
+    @staticmethod
+    def check_graph(manifest):
+        cards = manifest['cards']
+        if not cards or len(cards) != len(set(cards)):
+            raise ValueError('Expected distinct epoch cards')
+        pending = {c:set() for c in cards}
+        for link in manifest['crossings']:
+            pending[link['to']].add(link['from'])
+        while pending:
+            ready = {c for c, deps in pending.items() if not deps}
+            if not ready:
+                raise ValueError('Unresolved prerequisite cycle')
+            pending = {c:deps-ready for c,deps in pending.items() if c not in ready}
+
+    def inspect(self,p):
+        if not re.fullmatch('local-[0-9a-f]{32}',p['execution']):
+            raise ValueError('Invalid execution identifier')
+        job=self.root/p['execution']
+        statefile=job/'run.json'
+        if not statefile.is_file():
+            return dict(p,status='unstarted')
+        state=json.loads(statefile.read_bytes())
+        pending={k:v['operator'] for k,v in state.get('active',{}).items()}
+        for lane in state.get('deferred',{}).values():
+            pending.update({k:v['operator'] for k,v in lane.get('active',{}).items()})
+        return dict(p,status='complete' if state.get('complete') else 'held',tickets=pending,
+                    settled=len(state['accepted']),
+                    deferred={n:v.get('reason') for n,v in state.get('deferred',{}).items()})
+
+    def execute(self, p, raw, model, event, resume=False, retry=''):
+        if not re.fullmatch('local-[0-9a-f]{32}', p['execution']):
+            raise ValueError('Invalid job identity')
+        job = self.root / p['execution']
+        if sha(raw) != p['sha256'] or (job / 'source.md').read_bytes() != raw:
+            raise ValueError('Changed source since approval')
+        manifest = self.slices.manifest(raw.decode(), 'resident', sha(raw), p['execution'])
+        if (json.loads((job/'manifest.json').read_bytes()) != manifest
+                or self.slices.genesis(job / 'ast') != p['genesis']
+                or json.loads((job/'rail.json').read_bytes()) != self.compiler.compile_rail(manifest)):
+            raise ValueError('Changed admission since approval')
+        if (job/'run.json').exists()!=resume:
+            raise ValueError('Execution state does not match requested start or resume.')
+        if resume:
+            details=self.inspect(p)
+            if details['status']!='held':
+                raise ValueError('Only held runs may resume.')
+            tickets=details['tickets']
+            if not isinstance(tickets,dict) or (retry and retry not in tickets):
+                raise ValueError('This ticket is not pending in the selected run.')
+        if not resume:
+            write_json(job/'binding.json',dict(authority=sha(raw),genesis=p['genesis'],
+                                               program=sha((job/'rail.json').read_bytes())))
+        elif json.loads((job/'binding.json').read_bytes())!=dict(authority=sha(raw),genesis=p['genesis'],
+                                                              program=sha((job/'rail.json').read_bytes())):
+            raise ValueError('The original execution binding changed.')
+        channel = queue.Queue()
+        def forward(name, *args):
+            future = Future()
+            channel.put((name, args, future))
+            return future.result()
+        adapter = Recipient(self, job, manifest, forward)
+        # Native Horus workers ask the granting thread for capabilities. No raw host
+        # context, credential, or thread-local grant is copied into model code.
+        runner = threading.Thread(target=adapter.run,args=(resume,retry), daemon=True)
+        runner.start()
+        while runner.is_alive() or not channel.empty():
+            try:
+                name, args, future = channel.get(timeout=.1)
+            except queue.Empty:
+                continue
+            try:
+                future.set_result((model if name=='model' else event)(*args))
+            except Exception as exc:
+                future.set_exception(exc)
+        runner.join()
+        if not adapter.result:
+            raise RuntimeError('Host lost before terminal evidence. Inspect '+str(job))
+        return adapter.result
+
+
+class Recipient:
+    def __init__(self, factory, job, manifest, forward):
+        self.factory, self.job, self.manifest = factory, job, manifest
+        self.forward = forward
+        self.result = None
+        self.store = factory.slices.Store(job/'ast')
+        self.lock = threading.Lock()
+
+    def record(self, name):
+        if not re.fullmatch('[0-9a-f]{32}-[a-z.-]+',name):
+            return None
+        p = self.job / 'records' / name
+        if not p.is_file(): return None
+        data = p.read_bytes()
+        return dict(bytes=data, sha256=sha(data))
+
+    def log(self, op, frame, status, **fields):
+        row = dict(utc=datetime.now(timezone.utc).isoformat(), op=op, status=status,
+                   ticket=frame['ticket'], phase=frame['phase'], scope=frame['scope'],
+                   address=frame['address'], revision=frame['revision'], **fields)
+        with self.lock, (self.job/'observations.jsonl').open('a', encoding='utf8') as f:
+            f.write(json.dumps(row, ensure_ascii=False)+'\n')
+        self.forward('event', op, status, row)
+
+    def run(self,resume,retry):
+        try:
+            def reconcile(ticket,row):
+                # A missing reply is never proof that a provider charge or write did not happen.
+                pure={'chiron.install','horus.admit','horus.epochs','horus.port_contract',
+                      'horus.swarm_dispatch','horus.settle','ada.checkpoint'}
+                unsafe=(self.job/'effects'/ticket).exists()
+                sent=(self.job/'inference'/ticket).exists()
+                permit=(row['operator'] in pure and not unsafe and not sent)
+                if ticket==retry and sent and not unsafe and not self.record(ticket+'-execute'):
+                    permit=True
+                self.forward('event','reconcile','repeat' if permit else 'held',
+                             dict(ticket=ticket,operator=row['operator'],possible_request=sent,possible_write=unsafe))
+                return permit
+            actors = {a:self.actor(a) for a in [*self.factory.modules, 'chiron-constellation',
+                                                'bound reader', 'bound runner', 'independent examiner']}
+            self.engine = self.factory.dispatch.bind(
+                self.factory.package, self.manifest, self.job, actors,
+                record=self.record, tools=lambda actor, op:['Read','Write'],
+                resume=resume,reconcile=reconcile)
+            (self.engine.resume if resume else self.engine.run)(self.factory.slots)
+            reason = 'No independent delivery receipt.'
+        except Exception as exc:
+            reason = str(exc)
+        state = json.loads((self.job/'run.json').read_bytes()) if (self.job/'run.json').is_file() else {}
+        self.result = dict(ok=False, status='held', job=self.job.name, accepted=len(state.get('accepted',{})),
+                           text='Construction held · '+reason+'\nEvidence: '+str(self.job))
+        write_json(self.job/'attempts'/(uuid.uuid4().hex+'.json'),self.result)
+        write_json(self.job/'disposition.json', self.result)
+
+    def tool(self,f,scope,reply):
+        package=self.factory.package
+        script=Path(f['script']['path']).resolve()
+        adapter=package.parent/'recovery/engine_adapter.py'
+        if sha(adapter.read_bytes())!='c636d4733f4f75cf4421988642157ea45b1d03b9b6a1dd3ecfa4dbd603f727b7':
+            raise ValueError('Changed engine adapter')
+        self.factory.dispatch.verify(package)
+        relative=script.relative_to((package/'references/patrons').resolve()).as_posix()
+        # Only input analysis and pure source generation. Oracle test execution
+        # requires a separately isolated runner with an actual grant.
+        if f['tool']=='english' and relative=='legis/scripts/english.py' and f.get('do')=='holes':
+            if Path(f['folder']).resolve()!=(self.job/'rows').resolve():
+                raise ValueError('Unexpected analysis path')
+        elif (f['tool']=='engine' and relative=='codegen/engine.py'
+              and re.fullmatch('[a-z][a-z0-9_]*',f.get('emit',''))):
+            module='emit/'+f['emit']+'.py'
+            if module not in self.factory.modules['codegen']['files']:
+                raise ValueError('Unbound emitter')
+        else:
+            raise RuntimeError('Isolated execution recipient required for '+relative)
+        write_json(self.job/'effects'/f['ticket'],dict(operation=f['operator'],scope=scope))
+        data=load_script('adapter',adapter).execute(
+            f,own_dir=self.job/'source'/sha(scope.encode()),spec=self.engine.spec_file(),
+            language='python',paths=[self.job/'source'/sha(c.encode()) for c in self.manifest['cards']],
+            tests_dir=self.job/'tests'/sha(scope.encode()),active=f.get('activity'),timeout=60)
+        if data.get('error'):raise RuntimeError(data['error'])
+        reply.update({k:v for k,v in data.items() if k!='value'})
+        return data['value']
+
+    def actor(self, actor):
+        def act(op, frame):
+            self.log(op,frame,'dispatch',recipient=actor)
+            try:
+                if frame.get('standing_rules'): Path(frame['standing_rules']).read_bytes()
+                if frame['revision'] != self.manifest['authority']:
+                    raise ValueError('Stale worker revision')
+                if frame['phase']=='execute':
+                    frame['read_instruction']()
+                reply = dict(ticket=frame['ticket'],actor=actor+'/'+op,revision=frame['revision'])
+                if frame.get('agent'): reply['agent']=frame['agent']['id']
+                value = self.perform(op, actor, frame, reply)
+                name = frame['ticket']+'-'+frame['phase']
+                write_json(self.job/'records'/name,dict(actor=actor,operator=op,result=value))
+                self.log(op,frame,'returned',record=name)
+                return dict(reply,output=frame['output'],current=True,consumed=True,value=value,evidence=name)
+            except Exception as exc:
+                self.log(op,frame,'held',cause=str(exc))
+                raise
+        return act
+
+    def perform(self, op, actor, f, reply):
+        if actor=='lovelace':
+            if f['phase'] not in ('select','admit','review'):raise ValueError('Unknown checkpoint')
+            if f['phase']=='review':
+                r=f['result']
+                if not (r.get('current') and r.get('consumed') and r.get('evidence') and not r.get('error')):
+                    raise ValueError('Insufficient current evidence')
+                if not self.record(r['evidence']):raise ValueError('Unresolved recipient evidence')
+            reply.update(decision='dispatch' if f['phase']=='select' else 'accept',
+                         imminent=f['output'],epochal=f.get('job') or 'qualification')
+            return dict(address=f['address'],phase=f['phase'])
+        if op=='chiron.install': return list(self.factory.dispatch.verify(self.factory.package))
+        if op=='horus.admit':
+            if sha((self.job/'source.md').read_bytes()) != f['revision']: raise ValueError('Source changed')
+            return self.manifest
+        if op=='horus.port_contract':
+            rows=self.factory.slices.split((self.job/'source.md').read_bytes().decode())
+            return [p['row'] for p in rows if p['kind']=='row' and p['columns'][0] in ('Port','Consumer')]
+        if op=='horus.epochs':
+            if set(self.manifest['cards'])-self.engine.packets.keys():raise ValueError('Unresolved epoch')
+            return self.manifest
+        if op=='horus.settle':
+            def resolve(v):
+                return f['read_reference'](v) if isinstance(v,dict) and 'sha256' in v else v
+            return dict(cut=list(resolve(f.get('cut',{}))),open=self.engine.open_findings(),
+                        residuals=resolve(f.get('residuals')))
+        scope=f['scope'].partition(':')[2] or 'ROOT'
+        if op=='horus.swarm_dispatch':
+            return dict(owner=scope,slice=self.engine.packets[scope][0],job=f['job'])
+        if f.get('tool'):
+            return self.tool(f,scope,reply)
+        if op not in ('hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
+                      'megistus.lower_plan','megistus.lower_code'):
+            raise RuntimeError('No qualified recipient for '+op+'. Retain current work.')
+        ref,pieces = self.factory.slices.packet(self.store,scope)
+        context:dict = dict(source=self.factory.slices.joined(pieces),operator=op,
+                       instruction=f['reply_contract']['instruction'],scope=scope,
+                       spec_lines=f.get('spec_lines'),sentences=f.get('sentences'),turned_back=f.get('turned_back'))
+        if op.startswith('megistus.lower'):
+            context['tests']={p.name:p.read_text(encoding='utf8') for p in (self.job/'tests'/sha(scope.encode())).glob('*')}
+            if not context['tests']:raise ValueError('Missing epoch tests')
+        if op=='megistus.lower_code':
+            context['plan']=json.loads((self.job/'plans'/sha(scope.encode())).read_bytes())
+        target = ('Return the case tree as JSON.' if op=='hecate.enumerate' else
+                  'Return the plan as a JSON object.' if op=='megistus.lower_plan' else
+                  'Return a JSON object mapping safe simple filenames to full UTF-8 text. No directories.')
+        doctrine=Path(f['procedure']).read_text(encoding='utf8') if f.get('doctrine') else ''
+        write_json(self.job/'inference'/f['ticket'],dict(operation=op,scope=scope))
+        content=self.forward('model',[dict(role='system',content=doctrine+'\n'+target),
+                                      dict(role='user',content=json.dumps(context,ensure_ascii=False))])
+        result=json.loads(content)
+        if not isinstance(result,dict) or not result:raise ValueError('Expected a nonempty object')
+        write_json(self.job/'effects'/f['ticket'],dict(operation=op,scope=scope))
+        if op=='hecate.enumerate':
+            key=f['ticket']+'-sentences'
+            write_json(self.job/'records'/key,result)
+            return key
+        if op=='megistus.lower_plan':
+            write_json(self.job/'plans'/sha(scope.encode()),result)
+            return result
+        folder=self.job/('source' if op=='megistus.lower_code' else 'tests')/sha(scope.encode())
+        folder.mkdir(parents=True,exist_ok=True)
+        if any(not re.fullmatch(r'[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+',n)
+               or Path(n).is_reserved() or not isinstance(v,str) for n,v in result.items()):
+            raise ValueError('Invalid model file response')
+        files=[]
+        for name,body in result.items():
+            file=folder/name
+            if file.is_symlink() or file.resolve().parent!=folder.resolve():
+                raise ValueError('Invalid output location')
+            file.write_text(body,encoding='utf8')
+            files.append(str(file))
+        reply['files']=files
+        return dict(slice=ref,files=files)

@@ -1,0 +1,1 @@
+"""Resident local Constellation payload."""

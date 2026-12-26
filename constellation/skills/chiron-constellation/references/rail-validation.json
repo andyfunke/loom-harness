@@ -1,0 +1,12 @@
+{
+  "node_count": 30,
+  "edge_count": 99,
+  "port_count": 61,
+  "guards": 39,
+  "hooks": 12,
+  "reachable_with_hooks": 30,
+  "unreachable": [],
+  "bad_edges": [],
+  "unrouted_defects": [],
+  "scope": "Static rail including CC-01.1. Host execution requires independent observation."
+}

@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "id": "atlas",
+  "name": "Atlas",
+  "version": "1.0.0",
+  "description": "Inspect relationships and follow observed returns.",
+  "layout": "graph",
+  "permissions": [
+    "observations",
+    "selection"
+  ]
+}

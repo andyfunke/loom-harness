@@ -1,0 +1,1256 @@
+{
+ "edition": "receipts-1",
+ "contracts": {
+  "IN.tools": {
+   "io": "in",
+   "kind": "limits"
+  },
+  "IN.budget": {
+   "io": "in",
+   "kind": "limits"
+  },
+  "IN.pins": {
+   "io": "in",
+   "kind": "authority"
+  },
+  "IN.told": {
+   "io": "in",
+   "kind": "shape"
+  },
+  "IN.battery": {
+   "io": "in",
+   "kind": "evidence"
+  },
+  "R.run": {
+   "io": "out",
+   "kind": "evidence"
+  },
+  "R.bound": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply with this ticket, your evidence, and consumed true."
+  },
+  "R.output": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply output exactly as the frame names it, and a value."
+  },
+  "R.readonce": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "Read your instruction exactly once."
+  },
+  "R.current": {
+   "io": "out",
+   "kind": "authority",
+   "text": "Reply current true only if you worked on the revision in the frame."
+  },
+  "R.revision": {
+   "io": "out",
+   "kind": "authority",
+   "text": "Reply the frame revision, copied exactly."
+  },
+  "R.noenum": {
+   "io": "out",
+   "kind": "order",
+   "text": "Do not call Triple Hecate or expand cases."
+  },
+  "R.rules": {
+   "io": "out",
+   "kind": "spec",
+   "text": "Follow the standing rules you were given."
+  },
+  "A.author": {
+   "io": "out",
+   "kind": "independence",
+   "text": "Name yourself in actor."
+  },
+  "F.files": {
+   "io": "out",
+   "kind": "files",
+   "text": "Name every file you wrote or changed, by absolute path."
+  },
+  "C.frozen": {
+   "io": "out",
+   "kind": "spec",
+   "text": "Change no frozen test."
+  },
+  "G.claim": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply claim equal to the address of this step."
+  },
+  "G.judgments": {
+   "io": "out",
+   "kind": "spec",
+   "text": "Judge G1 to G6 separately."
+  },
+  "G.records": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "Back every PASS with a stored gate record for this ticket and revision."
+  },
+  "G.readonly": {
+   "io": "out",
+   "kind": "independence",
+   "text": "Change no file you judge."
+  },
+  "enum.tree": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Store one suite of English sentences and reply its reference; every sentence names a spec line and says what is seen."
+  },
+  "born.marks": {
+   "io": "out",
+   "kind": "spec"
+  },
+  "suite.frozen": {
+   "io": "out",
+   "kind": "authority",
+   "text": "Run the frozen suite and reply its reference in suite."
+  },
+  "suite.green": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "Report every case; none may fail."
+  },
+  "suite.blank_red": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "With the entry blanked, run the same cases."
+  },
+  "suite.independent": {
+   "io": "out",
+   "kind": "independence",
+   "text": "The runner must not be a producer."
+  },
+  "report.complete": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "The report lists every card, ROOT and every crossing."
+  },
+  "report.green": {
+   "io": "out",
+   "kind": "evidence"
+  },
+  "exam.witness": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "Reply the reference of your stored examination record."
+  },
+  "exam.independent": {
+   "io": "out",
+   "kind": "independence",
+   "text": "The examiner must not be a producer."
+  },
+  "deliver.no_findings": {
+   "io": "out",
+   "kind": "order"
+  },
+  "deliver.effect": {
+   "io": "out",
+   "kind": "evidence",
+   "text": "Reply the reference of the stored record of what the recipient received."
+  },
+  "audit.findings": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply findings with owners, or no_material_defect true. Grant no repair."
+  },
+  "L.select": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply decision dispatch, imminent and epochal."
+  },
+  "L.decision": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply an allowed decision word with its fields."
+  },
+  "L.admit": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply decision accept and current true."
+  },
+  "L.disposition": {
+   "io": "out",
+   "kind": "evidence"
+  },
+  "supergit.keyed": {
+   "io": "out",
+   "kind": "evidence"
+  },
+  "arch.coverage": {
+   "io": "out",
+   "kind": "evidence"
+  },
+  "observer.complete": {
+   "io": "out",
+   "kind": "evidence"
+  },
+  "audit.usable": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Name an allowed class and cite a witness."
+  },
+  "audit.delivered": {
+   "io": "out",
+   "kind": "order"
+  },
+  "chiron.guards": {
+   "io": "out",
+   "kind": "order"
+  },
+  "P.input": {
+   "io": "in",
+   "kind": "evidence"
+  },
+  "P.causal": {
+   "io": "in",
+   "kind": "order"
+  },
+  "P.obligations": {
+   "io": "out",
+   "kind": "spec"
+  },
+  "P.verdict": {
+   "io": "out",
+   "kind": "spec"
+  },
+  "audit.ruling": {
+   "io": "out",
+   "kind": "shape",
+   "text": "Reply cause as one of the allowed classes, owner as an epoch or handoff of this run, and why. Repair nothing."
+  }
+ },
+ "envelope": {
+  "execute": {
+   "ticket": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the ticket of the frame you were sent, copied exactly"
+   },
+   "evidence": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "what you looked at or did, in a sentence"
+   },
+   "consumed": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you read the instruction you were sent"
+   },
+   "output": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the output name of this step (the frame's `output`)"
+   },
+   "value": {
+    "type": "any",
+    "required": true,
+    "meaning": "what you produced, as this contract says"
+   },
+   "current": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you worked on the revision in the frame"
+   },
+   "revision": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the frame's `revision`, copied exactly"
+   }
+  },
+  "blank": {
+   "ticket": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the ticket of the frame you were sent, copied exactly"
+   },
+   "evidence": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "what you looked at or did, in a sentence"
+   },
+   "consumed": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you read the instruction you were sent"
+   },
+   "output": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the output name of this step (the frame's `output`)"
+   },
+   "value": {
+    "type": "any",
+    "required": true,
+    "meaning": "what you produced, as this contract says"
+   }
+  },
+  "select": {
+   "ticket": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the ticket of the frame you were sent, copied exactly"
+   },
+   "evidence": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "what you looked at or did, in a sentence"
+   },
+   "consumed": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you read the instruction you were sent"
+   }
+  },
+  "review": {
+   "ticket": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the ticket of the frame you were sent, copied exactly"
+   },
+   "evidence": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "what you looked at or did, in a sentence"
+   },
+   "consumed": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you read the instruction you were sent"
+   }
+  },
+  "admit": {
+   "ticket": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "the ticket of the frame you were sent, copied exactly"
+   },
+   "evidence": {
+    "type": "nonempty_str",
+    "required": true,
+    "meaning": "what you looked at or did, in a sentence"
+   },
+   "consumed": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you read the instruction you were sent"
+   },
+   "current": {
+    "type": "true",
+    "required": true,
+    "meaning": "true: you worked on the revision in the frame"
+   }
+  }
+ },
+ "positions": {
+  "chiron.install": {
+   "instruction": "Carry out chiron.install as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.admit": {
+   "instruction": "Carry out horus.admit as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.epochs": {
+   "instruction": "Carry out horus.epochs as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "hecate.enumerate": {
+   "instruction": "Write this entry's test suite in plain English, from its specification slice only. The suite covers the whole feature. No reduction, convergence, judgment or repeat. One leaf is one test: {\"title\": THE TEST AS ONE PLAIN SENTENCE, \"spec\": THE SPEC LINE IT COMES FROM, named exactly as in `spec_lines`, \"given\": THE STARTING SITUATION, \"when\": THE ONE THING THAT HAPPENS, \"then\": WHAT IS SEEN IF THE SENTENCE IS TRUE, \"absent\": WHAT MUST NOT BE SEEN (optional), \"values\": [THE EXACT VALUES THE SENTENCE STATES]}. A sentence that only forbids something must also say in `then` what is seen. Take every value from the specification; invent none. Write the tree {\"title\": TEXT, \"children\": [...]} to one file and return its reference; a branch you cut yourself is {\"title\": TEXT, \"cut\": true}. Write as many sentences as the slice has things to say, and none twice. When the frame holds `turned_back`, write only those sentences again, each with its \"number\", mended for the reason given; leave the rest out. Reply `value`: the reference of the stored tree.",
+   "reply": {},
+   "contracts": [
+    "enum.tree"
+   ]
+  },
+  "megistus.testgen": {
+   "instruction": "Lower each sentence in `sentences` into one executable test. Put the sentence's number in the test's name: `def test_p03_...` in Python, a title starting `P03 ` in TypeScript. Set up what is given, do what happens, and assert what is seen, with every entry of the sentence's `values` written out in the test. Check what is there with an exact value: where the answer is False or None use assertIs (assert.strictEqual in TypeScript), because a check that something is absent also passes when nothing is built. Where a sentence has `absent`, check that too, after the check of what is seen. Never skip a test and never swallow a failure. Write no code, no made-up right or wrong answer, and no file beside the tests. When the frame holds `turned_back`, mend only those tests and sentences, for the reasons given, and leave every other test byte for byte. Reply `files`: the absolute path of every test file you wrote or changed.",
+   "reply": {
+    "files": {
+     "type": "abs_paths",
+     "required": true,
+     "meaning": "the absolute path of every file you wrote or changed; at least one"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "F.files"
+   ]
+  },
+  "horus.born": {
+   "instruction": "Horus does this step itself and dispatches no worker. It reads two booleans off each English sentence, or off each lowered test, with testgen.py: born red (it should fail while nothing is built) and born green (it would pass while nothing is built). What is turned back goes to its writer once. Then the suite is frozen and what is still turned back is listed as open.",
+   "reply": {},
+   "contracts": [
+    "born.marks"
+   ]
+  },
+  "megistus.plan": {
+   "instruction": "Judge this one claim by the six judgments G1 to G6, separately. Report only: change no file you judge (a judge that edits is refused). Reply each of G1 to G6 as PASS, FAIL, MISSING_EVIDENCE or STALE, `claim`, `actor` (your name), `records` for each PASS, and `notes` for each judgment that is not PASS. Say MISSING_EVIDENCE only for something the frame does not give you; the frame lists what it gives you. UNAFFECTED is allowed only for a judgment the frame lists in `carried`.",
+   "reply": {
+    "G1": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "necessity"
+    },
+    "G2": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "sufficiency"
+    },
+    "G3": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "discrimination"
+    },
+    "G4": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "composition"
+    },
+    "G5": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "reconstruction"
+    },
+    "G6": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "closure"
+    },
+    "claim": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "the frame's `address`, copied exactly: the one claim you judged"
+    },
+    "records": {
+     "type": "dict",
+     "required": true,
+     "meaning": "for each judgment you pass: G -> the reference of the stored record that backs it; none for a judgment that is not PASS"
+    },
+    "notes": {
+     "type": "str",
+     "required": false,
+     "meaning": "for each judgment that is not PASS: what is missing or wrong, naming the test, file and line"
+    },
+    "spec_gaps": {
+     "type": "list",
+     "required": false,
+     "meaning": "[{judgment, note}] where only the specification can settle it"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    }
+   },
+   "contracts": [
+    "G.claim",
+    "G.judgments",
+    "G.records",
+    "G.readonly"
+   ]
+  },
+  "megistus.code": {
+   "instruction": "Judge this one claim by the six judgments G1 to G6, separately. Report only: change no file you judge (a judge that edits is refused). Reply each of G1 to G6 as PASS, FAIL, MISSING_EVIDENCE or STALE, `claim`, `actor` (your name), `records` for each PASS, and `notes` for each judgment that is not PASS. Say MISSING_EVIDENCE only for something the frame does not give you; the frame lists what it gives you. UNAFFECTED is allowed only for a judgment the frame lists in `carried`.",
+   "reply": {
+    "G1": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "necessity"
+    },
+    "G2": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "sufficiency"
+    },
+    "G3": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "discrimination"
+    },
+    "G4": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "composition"
+    },
+    "G5": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "reconstruction"
+    },
+    "G6": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "closure"
+    },
+    "claim": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "the frame's `address`, copied exactly: the one claim you judged"
+    },
+    "records": {
+     "type": "dict",
+     "required": true,
+     "meaning": "for each judgment you pass: G -> the reference of the stored record that backs it; none for a judgment that is not PASS"
+    },
+    "notes": {
+     "type": "str",
+     "required": false,
+     "meaning": "for each judgment that is not PASS: what is missing or wrong, naming the test, file and line"
+    },
+    "spec_gaps": {
+     "type": "list",
+     "required": false,
+     "meaning": "[{judgment, note}] where only the specification can settle it"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    }
+   },
+   "contracts": [
+    "G.claim",
+    "G.judgments",
+    "G.records",
+    "G.readonly"
+   ]
+  },
+  "horus.run_suite": {
+   "instruction": "Run the frozen suite. Reply `cases`: [{id, result}] with result passed, failed or skipped; `suite`: the frozen tests reference from the frame; and `actor`: your name. Run it again when the frame says `blank`.",
+   "reply": {
+    "cases": {
+     "type": "nonempty_list",
+     "required": true,
+     "meaning": "[{id, result}], result one of passed, failed, skipped; ids unique; not empty"
+    },
+    "suite": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "the frozen tests reference from the frame, copied exactly"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    }
+   },
+   "contracts": [
+    "suite.frozen",
+    "suite.green",
+    "suite.independent"
+   ],
+   "blank_contracts": [
+    "suite.frozen",
+    "suite.blank_red"
+   ],
+   "report": {
+    "instruction": "Run the central report over the frozen suites. Reply report: the reference of the stored report, and actor.",
+    "reply": {
+     "report": {
+      "type": "ref",
+      "required": true,
+      "meaning": "the stored central report"
+     },
+     "actor": {
+      "type": "nonempty_str",
+      "required": true,
+      "meaning": "your name"
+     }
+    },
+    "contracts": [
+     "report.complete",
+     "report.green",
+     "suite.independent"
+    ]
+   },
+   "part": {
+    "instruction": "Run the report's tests for the features in `only` and their handoffs, to try one repair. Reply report: the reference of the stored rows, and actor.",
+    "reply": {
+     "report": {
+      "type": "ref",
+      "required": true,
+      "meaning": "the stored central report"
+     },
+     "actor": {
+      "type": "nonempty_str",
+      "required": true,
+      "meaning": "your name"
+     }
+    },
+    "contracts": [
+     "suite.independent"
+    ]
+   }
+  },
+  "horus.epoch_join": {
+   "instruction": "Carry out horus.epoch_join as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.epoch_qualify": {
+   "instruction": "Carry out horus.epoch_qualify as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "janus.compare": {
+   "instruction": "Compare the rival readings and reply `value`: the work all survivors share and one discriminating observation, or a hold.",
+   "reply": {},
+   "contracts": []
+  },
+  "ariadne.audit": {
+   "instruction": "Name the defects you find, each with the card that owns it. Reply `findings`: [{id, owner}] with owner one of the cards, or `no_material_defect`: true when there is none. Grant no repair.",
+   "reply": {
+    "findings": {
+     "type": "list",
+     "required": false,
+     "meaning": "[{id, owner}], owner a card of this run; absent only when no_material_defect is true"
+    },
+    "no_material_defect": {
+     "type": "bool",
+     "required": false,
+     "meaning": "true when you find no material defect"
+    }
+   },
+   "contracts": [
+    "audit.findings"
+   ],
+   "ruling": {
+    "instruction": "Name what broke first, the epoch or handoff that owns it and the function, from the slice, what was built from it, the offender and every earlier attempt. Say Evidence Defect if the test contradicts the slice, and Spec Hole if the slice does not settle it. Repair nothing. Reply `cause`, `owner`, `node`, `why`; `gap` for a Spec Hole; `test` for an Evidence Defect.",
+    "reply": {
+     "cause": {
+      "type": "nonempty_str",
+      "required": true,
+      "meaning": "one of Never-Built, Regression (Direct), Regression (Collateral), Evidence Defect, Substrate Drift, Spec Hole (Undisclosed), Spec Hole (Undetermined)"
+     },
+     "owner": {
+      "type": "nonempty_str",
+      "required": true,
+      "meaning": "the epoch, or the handoff by its id, whose files are wrong"
+     },
+     "node": {
+      "type": "str",
+      "required": false,
+      "meaning": "file::function that is wrong"
+     },
+     "why": {
+      "type": "nonempty_str",
+      "required": true,
+      "meaning": "what broke first, with the witness"
+     },
+     "gap": {
+      "type": "str",
+      "required": false,
+      "meaning": "for a Spec Hole: what the slice does not say"
+     },
+     "test": {
+      "type": "str",
+      "required": false,
+      "meaning": "for an Evidence Defect: the test that contradicts the slice"
+     }
+    },
+    "contracts": [
+     "audit.ruling"
+    ]
+   }
+  },
+  "horus.flash": {
+   "instruction": "Repair what makes the offenders fail. You hold the original slice, the frozen tests, what was built from it, and the offenders. Work in the folder you are given and run the tests there. Never change a test. One cause may stand behind several offenders. When earlier attempts are listed, do not repeat them. Reply `files`: for every file you changed, its path in the product and the path of your copy; `actor`; and `notes`: what was wrong.",
+   "reply": {
+    "files": {
+     "type": "file_map",
+     "required": true,
+     "meaning": "{path in the product: absolute path of your changed copy}"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    },
+    "notes": {
+     "type": "str",
+     "required": false,
+     "meaning": "what was wrong and what you changed, for the next one should this not hold"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "A.author",
+    "F.files",
+    "C.frozen"
+   ]
+  },
+  "horus.defer": {
+   "instruction": "Carry out horus.defer as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.resume": {
+   "instruction": "Carry out horus.resume as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.root_join": {
+   "instruction": "Carry out horus.root_join as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.reduce": {
+   "instruction": "Carry out horus.reduce as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.deliver": {
+   "instruction": "Deliver the artifact and reply `recipient_effect`: the reference of the stored record (kind effect) of what the recipient received.",
+   "reply": {
+    "recipient_effect": {
+     "type": "ref",
+     "required": true,
+     "meaning": "the stored record (kind effect) with this ticket and revision, verdict PASS"
+    }
+   },
+   "contracts": [
+    "IN.battery",
+    "deliver.no_findings",
+    "deliver.effect"
+   ]
+  },
+  "horus.reproduce": {
+   "instruction": "Carry out horus.reproduce as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.settle": {
+   "instruction": "Carry out horus.settle as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.partial": {
+   "instruction": "Carry out horus.partial as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": [
+    "IN.battery"
+   ]
+  },
+  "horus.port_contract": {
+   "instruction": "Carry out horus.port_contract as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.root_integration_testgen": {
+   "instruction": "These are the integration tests for the whole product, and nothing else. Lower each sentence in `sentences` into one executable test. Put the sentence's number in the test's name: `def test_p03_...` in Python, a title starting `P03 ` in TypeScript. Set up what is given, do what happens, and assert what is seen, with every entry of the sentence's `values` written out in the test. Check what is there with an exact value: where the answer is False or None use assertIs (assert.strictEqual in TypeScript), because a check that something is absent also passes when nothing is built. Where a sentence has `absent`, check that too, after the check of what is seen. Never skip a test and never swallow a failure. Write no code, no made-up right or wrong answer, and no file beside the tests. When the frame holds `turned_back`, mend only those tests and sentences, for the reasons given, and leave every other test byte for byte. Reply `files`: the absolute path of every test file you wrote or changed.",
+   "reply": {
+    "files": {
+     "type": "abs_paths",
+     "required": true,
+     "meaning": "the absolute path of every file you wrote or changed; at least one"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "F.files"
+   ]
+  },
+  "horus.swarm_dispatch": {
+   "instruction": "Carry out horus.swarm_dispatch as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.swarm_collect": {
+   "instruction": "Carry out horus.swarm_collect as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "horus.wire": {
+   "instruction": "Wire the features together as the frame says. Reply `files` (every file you changed, possibly none) and `actor`.",
+   "reply": {
+    "files": {
+     "type": "abs_paths",
+     "required": true,
+     "meaning": "the absolute path of every file you wrote or changed; at least one"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "A.author",
+    "F.files",
+    "C.frozen"
+   ]
+  },
+  "megistus.wire_gate": {
+   "instruction": "Judge this one claim by the six judgments G1 to G6, separately. Report only: change no file you judge (a judge that edits is refused). Reply each of G1 to G6 as PASS, FAIL, MISSING_EVIDENCE or STALE, `claim`, `actor` (your name), `records` for each PASS, and `notes` for each judgment that is not PASS. Say MISSING_EVIDENCE only for something the frame does not give you; the frame lists what it gives you. UNAFFECTED is allowed only for a judgment the frame lists in `carried`.",
+   "reply": {
+    "G1": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "necessity"
+    },
+    "G2": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "sufficiency"
+    },
+    "G3": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "discrimination"
+    },
+    "G4": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "composition"
+    },
+    "G5": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "reconstruction"
+    },
+    "G6": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "closure"
+    },
+    "claim": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "the frame's `address`, copied exactly: the one claim you judged"
+    },
+    "records": {
+     "type": "dict",
+     "required": true,
+     "meaning": "for each judgment you pass: G -> the reference of the stored record that backs it; none for a judgment that is not PASS"
+    },
+    "notes": {
+     "type": "str",
+     "required": false,
+     "meaning": "for each judgment that is not PASS: what is missing or wrong, naming the test, file and line"
+    },
+    "spec_gaps": {
+     "type": "list",
+     "required": false,
+     "meaning": "[{judgment, note}] where only the specification can settle it"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    }
+   },
+   "contracts": [
+    "G.claim",
+    "G.judgments",
+    "G.records",
+    "G.readonly"
+   ]
+  },
+  "horus.intervene": {
+   "instruction": "Carry out horus.intervene as your procedure says. Reply value: what you produced.",
+   "reply": {},
+   "contracts": []
+  },
+  "examiner.independent": {
+   "instruction": "Examine the delivered artifact against the specification, independently of every producer. Reply `independent_witness`: the reference of the stored record of your examination, and `actor`. Where steps are not satisfied, reply `unsatisfied` instead: [{name, epoch, why}].",
+   "reply": {
+    "independent_witness": {
+     "type": "ref",
+     "required": true,
+     "meaning": "the stored record (kind witness) with this ticket and revision, verdict PASS, and your actor"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    },
+    "unsatisfied": {
+     "type": "list",
+     "required": false,
+     "meaning": "[{name, epoch, why}]: each step not satisfied, the epoch at fault if you can tell, and what was seen"
+    }
+   },
+   "contracts": [
+    "exam.witness",
+    "exam.independent"
+   ]
+  },
+  "megistus.up": {
+   "instruction": "Trace actual consumption upward and challenge parent sufficiency Reply `value`: the counterexample, or the support you found.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.down": {
+   "instruction": "Return the smallest bounded correction downward and revisit changed dependencies Reply `value`: the correction, or the confirmation.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.gates": {
+   "instruction": "Judge this one claim by the six judgments G1 to G6, separately. Report only: change no file you judge (a judge that edits is refused). Reply each of G1 to G6 as PASS, FAIL, MISSING_EVIDENCE or STALE, `claim`, `actor` (your name), `records` for each PASS, and `notes` for each judgment that is not PASS. Say MISSING_EVIDENCE only for something the frame does not give you; the frame lists what it gives you. UNAFFECTED is allowed only for a judgment the frame lists in `carried`.",
+   "reply": {
+    "G1": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "necessity"
+    },
+    "G2": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "sufficiency"
+    },
+    "G3": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "discrimination"
+    },
+    "G4": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "composition"
+    },
+    "G5": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "reconstruction"
+    },
+    "G6": {
+     "type": "enum:PASS|FAIL|MISSING_EVIDENCE|STALE|UNAFFECTED",
+     "required": true,
+     "meaning": "closure"
+    },
+    "claim": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "the frame's `address`, copied exactly: the one claim you judged"
+    },
+    "records": {
+     "type": "dict",
+     "required": true,
+     "meaning": "for each judgment you pass: G -> the reference of the stored record that backs it; none for a judgment that is not PASS"
+    },
+    "notes": {
+     "type": "str",
+     "required": false,
+     "meaning": "for each judgment that is not PASS: what is missing or wrong, naming the test, file and line"
+    },
+    "spec_gaps": {
+     "type": "list",
+     "required": false,
+     "meaning": "[{judgment, note}] where only the specification can settle it"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    }
+   },
+   "contracts": [
+    "G.claim",
+    "G.judgments",
+    "G.records",
+    "G.readonly"
+   ]
+  },
+  "megistus.lower_plan": {
+   "instruction": "Write the plan for this entry from its specification slice. Reply `value`: the plan.",
+   "reply": {
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": []
+  },
+  "megistus.lower_code": {
+   "instruction": "Write the code that makes the frozen tests pass. Change no test. Reply `files`: the absolute path of every file you wrote, and `actor`: your name.",
+   "reply": {
+    "files": {
+     "type": "abs_paths",
+     "required": true,
+     "meaning": "the absolute path of every file you wrote or changed; at least one"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "A.author",
+    "F.files",
+    "C.frozen"
+   ]
+  },
+  "megistus.trace_wire": {
+   "instruction": "Reply `value` as the frame asks.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.root": {
+   "instruction": "State the root claim. Reply value.",
+   "reply": {},
+   "contracts": []
+  },
+  "ada.checkpoint": {
+   "instruction": "Horus offers a position to select only after every address it requires has settled. The frame's `prerequisites` field shows, for each of those addresses, its status, the record that settled it and its result. At a select phase reply decision \"dispatch\", `imminent` (what the step will hand on) and `epochal` (the job it belongs to). At a review phase reply decision \"accept\", \"repeat\" (with `counterexample`), \"heal\" (with `owner`), or a branch name (with `new_premise`).",
+   "reply": {},
+   "contracts": []
+  },
+  "legis.holes": {
+   "instruction": "Read what the rows and the types of the specification settle and list the spots they leave open. Reply `value`: the reference of that list. No worker is used.",
+   "reply": {
+    "error": {
+     "type": "str",
+     "required": false,
+     "meaning": "why it could not be done; the run goes on as without this step"
+    }
+   },
+   "contracts": []
+  },
+  "hecate.sentences": {
+   "instruction": "Write this feature's tests as plain English sentences, expand them until nothing the slice says is missing, then reduce them, naming what you dropped and why. Work from the sentences and the slice in your task. Reply `value` in the shape your task shows.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.rules": {
+   "instruction": "Lower each sentence to the half of a row that says the rule, or say that it is no row. Work from the sentences and the slice in your task. Reply `value` in the shape your task shows.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.cases": {
+   "instruction": "Lower each sentence to the half of a row that shows it: the case, its adverse twin and its invariant twin. You never see the rules. Work from the sentences and the slice in your task. Reply `value` in the shape your task shows.",
+   "reply": {},
+   "contracts": []
+  },
+  "megistus.screens": {
+   "instruction": "Lower the sentences about what an operation shows to the rows of its screen, in the form your task gives. A program writes the code from them. A look that no sentence settles is your free choice. Reply `value` in the shape your task shows.",
+   "reply": {},
+   "contracts": []
+  },
+  "legis.ask": {
+   "instruction": "Read both halves of the rows together and list the inputs on which a wrong rule would show. Reply `value`: the reference of the questions. No worker is used.",
+   "reply": {
+    "error": {
+     "type": "str",
+     "required": false,
+     "meaning": "why it could not be done; the run goes on as without this step"
+    }
+   },
+   "contracts": []
+  },
+  "megistus.answers": {
+   "instruction": "Answer each question from the sentences alone. You never see the rules. Work from the sentences and the slice in your task. Reply `value` in the shape your task shows.",
+   "reply": {},
+   "contracts": []
+  },
+  "legis.rows": {
+   "instruction": "Freeze the rows on which rules, cases and answers agree and store them. Reply `value`: the reference of the rows, of their store and of the sentences left. No worker is used.",
+   "reply": {
+    "error": {
+     "type": "str",
+     "required": false,
+     "meaning": "why it could not be done; the run goes on as without this step"
+    }
+   },
+   "contracts": []
+  },
+  "codegen.emit": {
+   "instruction": "Run the engine on this feature's rows. Reply `value`: what the engine printed, and `files`: every file it laid in. No worker is used.",
+   "reply": {
+    "error": {
+     "type": "str",
+     "required": false,
+     "meaning": "why it could not be done; the run goes on as without this step"
+    }
+   },
+   "contracts": []
+  },
+  "oracle.check": {
+   "instruction": "Compile the feature and lay in the one repair that fits the first cause. Reply `value`: what the engine printed, and `files`: every file it changed. No worker is used.",
+   "reply": {
+    "error": {
+     "type": "str",
+     "required": false,
+     "meaning": "why it could not be done; the run goes on as without this step"
+    }
+   },
+   "contracts": []
+  },
+  "oracle.choose": {
+   "instruction": "Several repairs fit what the compiler says. Reply `pick` with the name of the one that does what the slice says. If none does, reply no pick and write the repair in your copy. Change no test and no file listed in `filled`. Reply `files`: for every file you changed, its path in the product and the path of your copy; and `actor`.",
+   "reply": {
+    "pick": {
+     "type": "str",
+     "required": false,
+     "meaning": "the name of the repair that is right"
+    },
+    "files": {
+     "type": "file_map",
+     "required": false,
+     "meaning": "{path in the product: absolute path of your changed copy}"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "A.author",
+    "C.frozen"
+   ]
+  },
+  "oracle.node": {
+   "instruction": "No listed repair fits what the compiler says. Repair the feature in your copy so that it does what the slice says. Change no test and no file listed in `filled`. Reply `files`: for every file you changed, its path in the product and the path of your copy; and `actor`.",
+   "reply": {
+    "files": {
+     "type": "file_map",
+     "required": false,
+     "meaning": "{path in the product: absolute path of your changed copy}"
+    },
+    "actor": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "who you are, as a name; a judge, runner or examiner of this work must be someone else"
+    },
+    "overflow": {
+     "type": "bool",
+     "required": false,
+     "meaning": "the host sets it when it cut the agent off"
+    },
+    "pieces": {
+     "type": "int",
+     "required": false,
+     "meaning": "the host counts the finished pieces on disk"
+    }
+   },
+   "contracts": [
+    "A.author",
+    "C.frozen"
+   ]
+  }
+ },
+ "lovelace": {
+  "select": {
+   "instruction": "Select the next dispatch. Reply decision \"dispatch\", imminent and epochal.",
+   "reply": {
+    "decision": {
+     "type": "str",
+     "required": true,
+     "meaning": "dispatch"
+    },
+    "imminent": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "what the step hands on"
+    },
+    "epochal": {
+     "type": "nonempty_str",
+     "required": true,
+     "meaning": "the job"
+    }
+   },
+   "contracts": [
+    "L.select",
+    "L.disposition"
+   ]
+  },
+  "review": {
+   "instruction": "Review the settled result. Reply decision accept, repeat (with counterexample), heal (with owner and readers; finding only when that owner has several open findings), or a branch name (with new_premise; released also release_condition).",
+   "reply": {
+    "decision": {
+     "type": "str",
+     "required": true,
+     "meaning": "the disposition"
+    }
+   },
+   "contracts": [
+    "L.decision",
+    "L.disposition"
+   ]
+  },
+  "admit": {
+   "instruction": "Admit the job. Reply decision \"accept\" and current true.",
+   "reply": {
+    "decision": {
+     "type": "str",
+     "required": true,
+     "meaning": "accept"
+    }
+   },
+   "contracts": [
+    "L.admit",
+    "L.disposition"
+   ]
+  }
+ }
+}

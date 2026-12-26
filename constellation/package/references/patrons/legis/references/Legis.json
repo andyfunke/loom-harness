@@ -1,0 +1,411 @@
+{
+  "edition": "Legis 1.0",
+  "operator": "legis.compile",
+  "operators": {
+    "chiron.install": {
+      "recipient": "chiron-constellation",
+      "output": "universe"
+    },
+    "horus.admit": {
+      "recipient": "horus",
+      "output": "commission"
+    },
+    "horus.epochs": {
+      "recipient": "horus",
+      "output": "epoch"
+    },
+    "hecate.enumerate": {
+      "recipient": "triple-hecate",
+      "output": "case_list"
+    },
+    "megistus.testgen": {
+      "recipient": "trismegistus",
+      "output": "test_candidate"
+    },
+    "horus.born": {
+      "recipient": "horus",
+      "output": "born_marks",
+      "script": "testgen.py"
+    },
+    "megistus.plan": {
+      "recipient": "trismegistus",
+      "output": "qualified_plan"
+    },
+    "megistus.code": {
+      "recipient": "trismegistus",
+      "output": "candidate_code"
+    },
+    "horus.run_suite": {
+      "recipient": "bound runner",
+      "output": "suite_run",
+      "script": "run_suite.py"
+    },
+    "horus.epoch_join": {
+      "recipient": "horus",
+      "output": "epoch_candidate"
+    },
+    "horus.epoch_qualify": {
+      "recipient": "horus",
+      "output": "epoch_delivery"
+    },
+    "ada.checkpoint": {
+      "recipient": "lovelace",
+      "output": "continuation_decision"
+    },
+    "janus.compare": {
+      "recipient": "janus",
+      "output": "rival_ruling"
+    },
+    "ariadne.audit": {
+      "recipient": "ariadne",
+      "output": "finding"
+    },
+    "horus.flash": {
+      "recipient": "horus",
+      "output": "changed_premise"
+    },
+    "horus.defer": {
+      "recipient": "horus",
+      "output": "saved_continuation"
+    },
+    "horus.resume": {
+      "recipient": "horus",
+      "output": "resume_frame"
+    },
+    "horus.root_join": {
+      "recipient": "horus",
+      "output": "root_qualified"
+    },
+    "horus.reduce": {
+      "recipient": "horus",
+      "output": "release_snapshot"
+    },
+    "horus.deliver": {
+      "recipient": "horus",
+      "output": "artifact"
+    },
+    "horus.reproduce": {
+      "recipient": "horus",
+      "output": "descendant_artifact"
+    },
+    "horus.settle": {
+      "recipient": "horus",
+      "output": "settled_cut"
+    },
+    "horus.partial": {
+      "recipient": "horus",
+      "output": "artifact"
+    },
+    "horus.port_contract": {
+      "recipient": "horus",
+      "output": "expected_ports"
+    },
+    "megistus.root_integration_testgen": {
+      "recipient": "trismegistus",
+      "output": "integration_tests"
+    },
+    "horus.swarm_dispatch": {
+      "recipient": "horus",
+      "output": "epoch_dispatch"
+    },
+    "horus.swarm_collect": {
+      "recipient": "horus",
+      "output": "swarm_deliveries"
+    },
+    "horus.wire": {
+      "recipient": "horus",
+      "output": "wired_candidate"
+    },
+    "megistus.wire_gate": {
+      "recipient": "trismegistus",
+      "output": "qualified_wiring"
+    },
+    "horus.intervene": {
+      "recipient": "horus",
+      "output": "recovery_effect"
+    },
+    "examiner.independent": {
+      "recipient": "independent examiner",
+      "output": "examiner_report"
+    },
+    "megistus.up": {
+      "recipient": "trismegistus",
+      "output": "counterexample_or_support"
+    },
+    "megistus.down": {
+      "recipient": "trismegistus",
+      "output": "correction_or_confirmation"
+    },
+    "megistus.gates": {
+      "recipient": "trismegistus",
+      "output": "six_current_passes"
+    },
+    "megistus.lower_plan": {
+      "recipient": "trismegistus",
+      "output": "plan_candidate"
+    },
+    "megistus.lower_code": {
+      "recipient": "trismegistus",
+      "output": "implementation_candidate"
+    },
+    "megistus.trace_wire": {
+      "recipient": "trismegistus",
+      "output": "wire_trace"
+    },
+    "megistus.root": {
+      "recipient": "trismegistus",
+      "output": "root_claim"
+    },
+    "legis.holes": {
+      "recipient": "bound runner",
+      "output": "open_spots"
+    },
+    "hecate.sentences": {
+      "recipient": "triple-hecate",
+      "output": "sentences"
+    },
+    "megistus.rules": {
+      "recipient": "trismegistus",
+      "output": "half_rows"
+    },
+    "megistus.cases": {
+      "recipient": "trismegistus",
+      "output": "row_cases"
+    },
+    "megistus.screens": {
+      "recipient": "trismegistus",
+      "output": "screen_rows"
+    },
+    "legis.ask": {
+      "recipient": "bound runner",
+      "output": "row_questions"
+    },
+    "megistus.answers": {
+      "recipient": "trismegistus",
+      "output": "row_answers"
+    },
+    "legis.rows": {
+      "recipient": "bound runner",
+      "output": "frozen_rows"
+    },
+    "codegen.emit": {
+      "recipient": "bound runner",
+      "output": "engine_files"
+    },
+    "oracle.check": {
+      "recipient": "bound runner",
+      "output": "compiler_answer"
+    },
+    "oracle.choose": {
+      "recipient": "horus",
+      "output": "repair_pick"
+    },
+    "oracle.node": {
+      "recipient": "horus",
+      "output": "repair"
+    }
+  },
+  "Execution": {
+    "Admission": {
+      "after": [],
+      "lanes": [
+        [
+          "ROOT",
+          "chiron.install horus.admit horus.port_contract horus.epochs"
+        ],
+        [
+          "CUT",
+          "horus.settle ariadne.audit",
+          "ROOT"
+        ]
+      ]
+    },
+    "Testgen": {
+      "after": [
+        "Admission"
+      ],
+      "lanes": [
+        [
+          "ROOT",
+          "hecate.enumerate horus.born megistus.root_integration_testgen horus.born"
+        ],
+        [
+          "EACH_CARD",
+          "horus.swarm_dispatch hecate.enumerate horus.born megistus.testgen horus.born"
+        ],
+        [
+          "CUT",
+          "horus.settle ariadne.audit",
+          "ROOT",
+          "EACH_CARD"
+        ]
+      ]
+    },
+    "Build": {
+      "after": [
+        "Admission",
+        "Testgen"
+      ],
+      "follows": "Testgen",
+      "lanes": [
+        [
+          "EACH_CARD",
+          "horus.swarm_dispatch @plan @code horus.run_suite horus.epoch_join horus.epoch_qualify"
+        ],
+        [
+          "CUT",
+          "horus.settle ariadne.audit",
+          "EACH_CARD"
+        ]
+      ]
+    },
+    "Wiring": {
+      "after": [
+        "Build"
+      ],
+      "follows": "Build",
+      "lanes": [
+        [
+          "EACH_EDGE",
+          "horus.wire"
+        ],
+        [
+          "ROOT",
+          "horus.swarm_collect",
+          "EACH_EDGE"
+        ],
+        [
+          "GRAPH",
+          "@wire",
+          "ROOT"
+        ],
+        [
+          "CUT",
+          "horus.settle ariadne.audit",
+          "ROOT",
+          "EACH_EDGE",
+          "GRAPH"
+        ]
+      ]
+    },
+    "Examination": {
+      "after": [
+        "Wiring"
+      ],
+      "lanes": [
+        [
+          "ROOT",
+          "horus.run_suite examiner.independent @root horus.root_join"
+        ],
+        [
+          "CUT",
+          "horus.settle ariadne.audit",
+          "ROOT"
+        ]
+      ]
+    },
+    "Delivery": {
+      "after": [
+        "Examination"
+      ],
+      "lanes": [
+        [
+          "ROOT",
+          "horus.reduce"
+        ],
+        [
+          "CUT",
+          "horus.settle ariadne.audit",
+          "ROOT"
+        ],
+        [
+          "DELIVER",
+          "horus.deliver",
+          "CUT"
+        ]
+      ]
+    }
+  },
+  "Healing": {
+    "entry": "Red tests, an examiner's finding or a failed last judgment, each placed at the epoch or handoff that owns it",
+    "swarm": "horus.flash",
+    "flash": "ariadne.audit horus.flash",
+    "return": "The caller runs again on the healed files"
+  },
+  "loops": {
+    "plan": "megistus.lower_plan megistus.up megistus.down megistus.plan",
+    "code": "megistus.lower_code megistus.up megistus.down megistus.code",
+    "wire": "megistus.trace_wire megistus.up megistus.down megistus.wire_gate",
+    "root": "megistus.root megistus.up megistus.down megistus.gates"
+  },
+  "branches": {
+    "material_rivals": "janus.compare",
+    "stall": "horus.intervene",
+    "blocked": "horus.defer",
+    "released": "horus.resume",
+    "terminal_hold": "horus.partial",
+    "descendants_required": "horus.reproduce"
+  },
+  "directions": {
+    "megistus.testgen": "Lower each English sentence you are given into one test, with the sentence's number in the test's name. Work on one sentence at a time: write its test into the file, then go to the next. Assert exactly what the sentence says is seen, with its numbers written out. Hand over no made-up answer and no second file. A test that would pass with nothing built is sent back to you once, with the reason. Write no code.",
+    "hecate.enumerate": "Write this entry's test suite in plain English, from its specification slice only. One leaf is one test, written as one sentence with what is given, when what happens, and then what is seen. Write what is seen, not only what must not happen. Every sentence is about what the running feature does, never about the specification, its tables and open points, who builds what, or where files are written. `values` holds the exact numbers that are seen. No reduction, convergence, judgment or repeat. Write one bounded case list to a file and return its reference.",
+    "megistus.up": "Trace actual consumption upward and challenge parent sufficiency",
+    "megistus.down": "Return the smallest bounded correction downward and revisit changed dependencies",
+    "horus.flash": "Repair what makes the offenders fail. You hold the original slice, the frozen tests, what was built from it, and the offenders. Work in the folder you are given and run the tests there. Never change a test. One cause may stand behind several offenders. When earlier attempts are listed, do not repeat them.",
+    "ariadne.audit": "Name what broke first, the epoch or handoff that owns it and the function, from the slice, what was built from it, the offender and every earlier attempt. Say Evidence Defect if the test contradicts the slice, and Spec Hole if the slice does not settle it. Repair nothing.",
+    "codegen.emit": "An engine has written this feature's files from its rows. They are listed in `filled`: read them, change none. What it left open is in `spots`. Write each open spot in the one file that spot names, and nothing else. Where a spot asks `pick`, reply under `picks` the name of its operation with one of its `choices`; reply null if none is right, and write that spot in its file.",
+    "oracle.choose": "Several repairs fit what the compiler says. Reply `pick` with the name of the one that does what the slice says. If none does, reply no pick and write the repair in your copy. Change no test and no file listed in `filled`.",
+    "oracle.node": "No listed repair fits what the compiler says. Repair the feature in your copy so that it does what the slice says. Change no test and no file listed in `filled`."
+  },
+  "guards": {
+    "megistus": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+    ]
+  },
+  "handoff": {
+    "execution_fault": "offenders by owner → Healing.swarm, survivors → Healing.flash",
+    "repeat": "counterexample + changed premise → restart enclosing macro",
+    "rejoin": "each result is tried by Horus, kept or put back → the caller's lane from its first position",
+    "admission": "all positions accepted or named → Nexus",
+    "overflow": "finished pieces stay → the rest back in the queue for a fresh agent"
+  },
+  "swarm": {
+    "per_epoch": 0.8,
+    "spares": 2,
+    "seconds": {
+      "testgen": 385,
+      "featuregen": 242,
+      "wiring": 48,
+      "healing": 72
+    },
+    "effort": {
+      "testgen": "low",
+      "featuregen": "medium",
+      "wiring": "medium",
+      "healing": "medium"
+    }
+  },
+  "Engines": {
+    "purpose": "Steps beside the rail for what rows settle. Horus hands out the job and runs the checks, Archimedes says whether one answer fits, an engine writes it. One that fails or is switched off leaves its part of the rail as it was",
+    "rows": {
+      "before": "Testgen",
+      "steps": "legis.holes hecate.sentences megistus.rules megistus.cases megistus.screens legis.ask megistus.answers legis.rows",
+      "otherwise": "the English Testgen writes the suite"
+    },
+    "code": {
+      "before": "megistus.lower_plan",
+      "steps": "codegen.emit",
+      "otherwise": "the builder writes everything"
+    },
+    "repair": {
+      "before": "horus.epoch_join horus.run_suite",
+      "steps": "oracle.check oracle.choose oracle.node",
+      "otherwise": "Healing"
+    }
+  }
+}
