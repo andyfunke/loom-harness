@@ -187,7 +187,8 @@ class Conversation:
                 answers[i]=value.strip() if isinstance(value,str) else ''
                 observations[i]=intelligence.observe(ticket,operation,messages,resource,value)
                 self.event('intelligence','observation',dict(binding=pair['binding'],index=i,operation=operation,
-                    ticket=ticket,observation=observations[i],usage=result.get('usage')),before)
+                    ticket=ticket,observation=observations[i],usage=result.get('usage'),
+                    elapsed_ms=result['elapsed_ms'],estimated_usd=intelligence.expense(resource['details'],result.get('usage'))),before)
                 self.persist()
         if grant:
             decision=intelligence.choose(ticket,messages,answers,observations)

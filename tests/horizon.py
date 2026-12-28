@@ -113,3 +113,11 @@ assert bad['effect']=='contradiction' and good['effect']=='corresponds'
 assert intelligence.choose('t',[],{}, {0:bad})['status']=='held'
 assert intelligence.choose('t',[],{0:'ok',1:'bad'},{0:good,1:bad})['target']=='0'
 print('L07 bound observation passed')
+
+
+rates=dict(usd_per_million_input=1,usd_per_million_output=2)
+assert intelligence.expense(rates,None) is None
+assert intelligence.expense(rates,dict(prompt_tokens=2,completion_tokens=4))==0.00001
+with patch('http.client.HTTPConnection',Provider):
+    assert h.call('infer',messages=[])['elapsed_ms']>=0
+print('L08 measured return passed')

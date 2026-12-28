@@ -27,3 +27,14 @@ def choose(ticket,messages,answers,observations):
                  proposed=str(target),options=[] if target is None else [str(target)],
                  witnesses=polaris.digest(observations))
     return governer.authorize(request,rule='require usable format, prefer agreement then authorized review')
+
+
+def expense(details,usage):
+    if not isinstance(usage,dict):return None
+    amounts=[]
+    for direction,field in [('input','prompt_tokens'),('output','completion_tokens')]:
+        price=details.get('usd_per_million_'+direction)
+        tokens=usage.get(field)
+        if price is None or type(tokens)!=int or tokens<0:return None
+        amounts.append(price*tokens)
+    return sum(amounts)/1000000

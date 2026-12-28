@@ -254,7 +254,17 @@ class Host:
         if op=='resource':
             base=Path(__file__).resolve().parent/'constellation'
             return dict(intelligence=self.eligible(),data_root=str(self.root),package=str(base/'package'),skill=str(base/'skills/chiron-constellation'),cpu=os.cpu_count(),disk_free=shutil.disk_usage(self.root).free,platform=platform.system(),gpu=None,npu=None)
-        if op in ('infer','models'):return self.provider(d,key)
+        if op=='models':return self.provider(d,key)
+        if op=='infer':
+            started=time.monotonic()
+            try:
+                answer=self.provider(d,key)
+            except Exception:
+                self.event(key,op,'uncertain',parent=self.ctx.id,ticket=d.get('ticket'),
+                           elapsed_ms=round(1000*(time.monotonic()-started)))
+                raise
+            answer['elapsed_ms']=round(1000*(time.monotonic()-started))
+            return answer
         if op in ('store','load','list'):
             with self.lock,self.db:
                 if op=='list':return dict(keys=[r[0] for r in self.db.execute('select k from kv') if r[0].startswith(d.get('prefix',''))])
