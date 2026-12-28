@@ -43,3 +43,23 @@ if mode=='local':
     assert reply['ok'] and reply['text'].strip()=='5',reply['text'][:150]
     assert routes==[loopback],routes
     print('L25 local only',routes,'5')
+
+
+frontier=['generativelanguage.googleapis.com','gemini-3.1-pro-preview']
+url='https://'+frontier[0]+'/v1beta/openai'
+prompt='A=7 and B=3. Tickets arrive B,B,A. Return each ticket value once at first occurrence in arrival order. Output only comma separated digits.'
+def external_case(paired):
+    assert not h.inventory() and not h.db.execute('select 1 from kv').fetchone()
+    try:
+        assert send(op='settings',endpoint=url,model=frontier[1],remote=True,secret=os.environ.pop('GEMINI_API_KEY'))['ok']
+        if paired:select_local(check_with=url)
+        reply=send(prompt)
+        assert reply['ok'] and reply['text'].strip()=='3,7',reply['text'][:150]
+        assert routes==([loopback,frontier] if paired else [frontier]),routes
+        return reply
+    finally:
+        h.revoke(url)
+        assert not h.db.execute("select 1 from endpoints where length(secret)>0").fetchone()
+if mode=='remote':
+    external_case(False)
+    print('L26 frontier only',routes,'3,7')
