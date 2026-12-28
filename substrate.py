@@ -149,12 +149,14 @@ class Host:
         # Resolve only explicit absolute PATH entries. Never run a discovery candidate.
         dirs=[Path(d) for d in os.get_exec_path() if d and Path(d).is_absolute()]
         result={'python':str(Path(sys.executable).resolve().with_name('python.exe'))}
-        for name in ('node','java','dotnet','ruby','php','go','rustc'):
+        for name in ('node','java','dotnet','ruby','php','go','rustc','gcc','clang','cl','link','javac','cargo','cmake','msbuild'):
             for folder in dirs:
                 candidate=folder/(name+'.exe')
                 if candidate.is_file():
                     result[name]=str(candidate.resolve())
                     break
+        csc=Path(os.environ.get('WINDIR','C:/Windows'))/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+        if csc.is_file():result['csc']=str(csc)
         return result
 
     def eligible(self):

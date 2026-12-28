@@ -164,7 +164,7 @@ print('L10 paired routing passed')
 runtimes=send('/runtimes')['runtimes']
 assert Path(runtimes['python']).is_file()
 with patch.dict(os.environ,{'PATH':'.'}):
-    assert set(h.runtimes())=={'python'}
+    assert set(h.runtimes())-{'csc'}=={'python'}
 print('L11 runtimes',sorted(runtimes))
 
 
@@ -190,3 +190,9 @@ installed=send('/install-wheels',attachments=[str(wheel)])
 assert installed['ok'],installed
 assert subprocess.check_output([interpreter,'-I','-B','-c','import loom_demo; print(loom_demo.number)']).strip()==b'17'
 print('L13 offline installation passed')
+
+
+if 'csc' in runtimes:
+    assert Path(runtimes['csc']).is_file()
+    assert b'Compiler' in subprocess.check_output([runtimes['csc'],'/help'])
+print('L14 compiler probe passed')
