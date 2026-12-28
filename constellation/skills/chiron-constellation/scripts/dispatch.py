@@ -100,12 +100,32 @@ def bind(package, manifest, workspace, actors, **host):
             # Horus already cut the procedure to this operator; do not hand back the whole file.
             if 'doctrine' not in frame:
                 frame['procedure'] = str(Path(package)/modules[actor]['entry'])
-            frame['commit'] = modules[actor]['commit']
+            module = modules[actor]
+            # A construction cut may intentionally use the older Horus-locked profile.
+            profile = module['files'].get('PROCEDURE.md', {}) if (
+                'doctrine' in frame and manifest.get('commission') != 'workshop') else {}
+            frame['commit'] = profile.get('commit', module['commit'])
         if not callable(bindings.get(actor)):
             raise scope['Hold']('unbound recipient '+actor)
         return bindings[actor](code,frame)
 
-    return scope['Run'](patrons,manifest,workspace,invoke,standing_rules=rules,**host)
+    runner = scope['Run']
+    governor = host.pop('governor', None)
+    if governor is not None:
+        from governor import governed
+        runner = governed(runner, governor, scope['Hold'])
+    elif manifest.get('execution')=='workshop':
+        # Retry only atomic checkpoint persistence, never the worker or its effects.
+        class WorkshopRun(runner):
+            def save(self):
+                import time
+                for attempt in range(9):
+                    try:return super().save()
+                    except PermissionError:
+                        if attempt==8:raise
+                        time.sleep(min(.02*2**attempt,.5))
+        runner=WorkshopRun
+    return runner(patrons,manifest,workspace,invoke,standing_rules=rules,**host)
 
 
 def execute(package, manifest, workspace, actors, capacity=None, **host):

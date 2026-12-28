@@ -164,22 +164,31 @@
     },
     "janus": {
       "repo": "andyfunke/janus",
-      "commit": "fc68899c7bec3ebd21ea911a0a5c3ba883100f94",
-      "entry": "references/patrons/janus/PROCEDURE.md",
+      "commit": "5f4f0ba0a008d8f113f38ae7d66c4ad3b77ff3b1",
+      "entry": "references/patrons/janus/WORKSHOP.md",
       "files": {
         "CONTRACT.md": {
           "path": "references/patrons/janus/CONTRACT.md",
           "repository_path": "skills/janus/CONTRACT.md",
           "sha256": "3babcc2942df96bffdccd2d26c565f1275c1d87bf0f875b19e6596392fd44a29",
           "bytes": 9382,
-          "git_blob": "445855c28025477f71c0b5a1207fb400cdd65ab3"
+          "git_blob": "445855c28025477f71c0b5a1207fb400cdd65ab3",
+          "commit": "fc68899c7bec3ebd21ea911a0a5c3ba883100f94"
         },
         "PROCEDURE.md": {
           "path": "references/patrons/janus/PROCEDURE.md",
           "repository_path": "skills/janus/SKILL.md",
           "sha256": "6698b0d739a074e75560738872cdb4db96b653f6985f027599d0b0e8b27226c2",
           "bytes": 6831,
-          "git_blob": "59fad1f4ba68119fa95911861d2ede4fd20df550"
+          "git_blob": "59fad1f4ba68119fa95911861d2ede4fd20df550",
+          "commit": "fc68899c7bec3ebd21ea911a0a5c3ba883100f94"
+        },
+        "WORKSHOP.md": {
+          "path": "references/patrons/janus/WORKSHOP.md",
+          "repository_path": "skills/janus/SKILL.md",
+          "sha256": "668748ce138c99cd41a44a645fd33e000259491d2ebeb7b5e7f24e4768cedb65",
+          "bytes": 6913,
+          "git_blob": "65319edc2efe3deb31d3e31278ec31e3b89a563f"
         }
       }
     },
@@ -269,22 +278,24 @@
     },
     "triple-hecate": {
       "repo": "andyfunke/triple-hecate",
-      "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605",
-      "entry": "references/patrons/triple-hecate/PROCEDURE.md",
+      "commit": "e4b0f8324d500c771400379dad6e273ff06974c6",
+      "entry": "references/patrons/triple-hecate/WORKSHOP.md",
       "files": {
         "assets/cell-catalogue.tsv": {
           "path": "references/patrons/triple-hecate/assets/cell-catalogue.tsv",
           "repository_path": "skills/triple-hecate/assets/cell-catalogue.tsv",
           "sha256": "a6ae920b26ba2d6ffb1e340fad9abc36eaf32d970c96d7679a162dbe1c8e9771",
           "bytes": 33417,
-          "git_blob": "eb33d365c6093fe3156248b83b5d6a8449155026"
+          "git_blob": "eb33d365c6093fe3156248b83b5d6a8449155026",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "PROCEDURE.md": {
           "path": "references/patrons/triple-hecate/PROCEDURE.md",
           "repository_path": "skills/triple-hecate/SKILL.md",
           "sha256": "b0c53063adada6c06f0bad8237eca75ffab9657922e72290f38f2dc78a59325a",
           "bytes": 16847,
-          "git_blob": "7c7108c9e183c6d239b0c3b608d823d6e1c6c956"
+          "git_blob": "7c7108c9e183c6d239b0c3b608d823d6e1c6c956",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "references/doctrine.md": {
           "path": "references/patrons/triple-hecate/references/doctrine.md",
@@ -300,35 +311,40 @@
           "repository_path": "skills/triple-hecate/references/legacy/ecta-spec.md",
           "sha256": "7573689e9616e7122e20b7c42400bd8b8089679b778ae30610c0e0b61044e4ac",
           "bytes": 42876,
-          "git_blob": "1f830f2eed804a20fc1a6d197c8eb7003caee62a"
+          "git_blob": "1f830f2eed804a20fc1a6d197c8eb7003caee62a",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "references/legacy/three-tier-doctrine.md": {
           "path": "references/patrons/triple-hecate/references/legacy/three-tier-doctrine.md",
           "repository_path": "skills/triple-hecate/references/legacy/three-tier-doctrine.md",
           "sha256": "97194d0030b4f6979a9ab232dd199f7ed40931f3dd27d8272481484324215b03",
           "bytes": 14407,
-          "git_blob": "2b6eca82ea0aaeae5f753e345a7950ee228b3afb"
+          "git_blob": "2b6eca82ea0aaeae5f753e345a7950ee228b3afb",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "references/triple_hecate.md": {
           "path": "references/patrons/triple-hecate/references/triple_hecate.md",
           "repository_path": "skills/triple-hecate/references/triple_hecate.md",
           "sha256": "a1a15e4362e44ed2d4ced31c433cfc481c3013c71931a4128b2bb245f9a1c227",
           "bytes": 37336,
-          "git_blob": "af33f8dd47b29498fb732322cd67e0a4161323b0"
+          "git_blob": "af33f8dd47b29498fb732322cd67e0a4161323b0",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "scripts/build_cell_catalogue.py": {
           "path": "references/patrons/triple-hecate/scripts/build_cell_catalogue.py",
           "repository_path": "skills/triple-hecate/scripts/build_cell_catalogue.py",
           "sha256": "9d7889ff492d7800a5fd01e01139711398b09373e037f7e0b0ab29ff3fc617f6",
           "bytes": 1597,
-          "git_blob": "42f01de2f0d6360515ebc48f4af2c83828152a19"
+          "git_blob": "42f01de2f0d6360515ebc48f4af2c83828152a19",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "scripts/hecate_hash.py": {
           "path": "references/patrons/triple-hecate/scripts/hecate_hash.py",
           "repository_path": "skills/triple-hecate/scripts/hecate_hash.py",
           "sha256": "aba3fe0dbd7dc16676828b11626966526d1507e5547a7c61aa39278454cf3248",
           "bytes": 294,
-          "git_blob": "b77f4ea836553f4d7991115a59f1fbb9d0837bb4"
+          "git_blob": "b77f4ea836553f4d7991115a59f1fbb9d0837bb4",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "scripts/index.py": {
           "path": "references/patrons/triple-hecate/scripts/index.py",
@@ -389,7 +405,8 @@
           "repository_path": "skills/triple-hecate/supergit.json",
           "sha256": "5b2e3b8f5475be08f383a00a5c4d66accadf80287f4ee62561b145346c8cc1fd",
           "bytes": 48,
-          "git_blob": "25b5b52e5770d7c5081ecc302eafc0851631a6b1"
+          "git_blob": "25b5b52e5770d7c5081ecc302eafc0851631a6b1",
+          "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605"
         },
         "SUPERGIT.md": {
           "path": "references/patrons/triple-hecate/SUPERGIT.md",
@@ -399,6 +416,13 @@
           "git_blob": "3c4d0ea0ac271f1ce1252c65b5feb1e96098a288",
           "repo": "andyfunke/supergit",
           "commit": "fe0e965351efcf8777651894783e77f3f55f4c85"
+        },
+        "WORKSHOP.md": {
+          "path": "references/patrons/triple-hecate/WORKSHOP.md",
+          "repository_path": "skills/triple-hecate/SKILL.md",
+          "sha256": "5231e03dc4bf028703e58eba8e4b5a1fe94cb2ad71cfc5de541c0bbac60aa388",
+          "bytes": 17769,
+          "git_blob": "9db1b67e1a9bf20539607962957ec418227d1ebb"
         }
       }
     },
@@ -991,6 +1015,55 @@
           "git_blob": "55417f4e9158de12c16ee2340b6ef0fa96c33f23"
         }
       }
+    },
+    "daedalus": {
+      "files": {
+        "PROCEDURE.md": {
+          "path": "references/patrons/daedalus/PROCEDURE.md",
+          "repository_path": "skills/daedalus/SKILL.md",
+          "sha256": "9ea947aa926249ace28e6aa081130202d814558d1134fb03a5fbee9aebdaec0e",
+          "bytes": 3671,
+          "git_blob": "a5cc081a320226ec6d75b11ef0e55fbc8a1dd6ed"
+        },
+        "scripts/handshake.py": {
+          "path": "references/patrons/daedalus/scripts/handshake.py",
+          "repository_path": "skills/daedalus/scripts/handshake.py",
+          "sha256": "454d704d0eff120e45f4a1edee65c14c48b647ff3a0fea8feaa475abc1af79df",
+          "bytes": 4775,
+          "git_blob": "ea076e30a526413061a73b5841b5b4213616ec7c"
+        },
+        "references/doctrine.md": {
+          "path": "references/patrons/daedalus/references/doctrine.md",
+          "repository_path": "skills/daedalus/references/doctrine.md",
+          "sha256": "91cf381bf66d5a81182bf60dad98ae16218e6c3231009f89414e847f417fc042",
+          "bytes": 3174,
+          "git_blob": "dbbd70a81e9035766e24be40e6703d4cb0bc6e76"
+        }
+      },
+      "repo": "andyfunke/daedalus",
+      "commit": "d0b58a2d147845c3d8c58bbcdb6da13e773423c9",
+      "entry": "references/patrons/daedalus/PROCEDURE.md"
+    },
+    "specgen": {
+      "files": {
+        "README.md": {
+          "path": "references/patrons/specgen/README.md",
+          "repository_path": "README.md",
+          "sha256": "ced129e14db68417c3ef47ef9c30af2fecf117dea0cc348e856b529ece7608b2",
+          "bytes": 5476,
+          "git_blob": "b9a14d8d97ebe87c6f359027a3211639f2da2120"
+        },
+        "specgen.py": {
+          "path": "references/patrons/specgen/specgen.py",
+          "repository_path": "specgen.py",
+          "sha256": "45cc95f7215c6d85b8d6e69f77a08079a6f68439eed9b4ac6b03c57d3a2b2d37",
+          "bytes": 6288,
+          "git_blob": "deaed6ab90dea6c2d326af5637eb3a65aded9732"
+        }
+      },
+      "repo": "andyfunke/specgen",
+      "commit": "ac1d54a3cd55062caf2b9639bdddb9c19d540a27",
+      "entry": "references/patrons/specgen/README.md"
     }
   },
   "objects": [
@@ -999,7 +1072,8 @@
     "archimedes",
     "testgen",
     "codegen",
-    "oraclecompiler"
+    "oraclecompiler",
+    "specgen"
   ],
   "supervisor": "horus"
 }

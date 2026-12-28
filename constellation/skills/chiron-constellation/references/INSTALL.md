@@ -6,6 +6,8 @@ For session installation, use the [entry procedure](../SKILL.md) and [Horus cont
 
 ## 1. Resolve the complete universe
 
+For a premise, follow [Workshop](workshop.md) for the scoped host binding. For construction, follow [host binding](host-binding.md). Discovery, materialization, verification and binding are distinct from admission and execution. Before reporting a run, locate its native tickets, receiving reads, returns and recorded products. Never infer execution from an installation receipt.
+
 Read `constellation-lock.json` and the local literal `compendium.md` and `compendium-index.json`, when bundled. Resolve each selected module from its indexed entry and immutable Git revision. Retrieve missing package files from the exact registered GitHub repository, commit and repository path using the user's authorized host facility. Verify exact content against the declared SHA-256. Do not substitute a local mutable prompt merely by matching its God name.
 
 The compendium is a single indexed universe of literal procedure documents and supporting normative references. Its index maps each module and file to the byte range of its exact literal content. Identical content can share one indexed block; every original module pointer remains present. Mechanical object utilities stay addressable through their source records. The original procedures retain their own semantics and modes, so compilation never paraphrases or reconstructs a God.

@@ -36,3 +36,7 @@ On a confirmed cycle or settled lack of progress at any recovery.origins node, H
 Follow the selected conditional movement and observe its effect. Deliver ordinary results to the saved occurrence. Use the changed premise edge for reopening and the blocker edge for deferral. Record read and qualification separately. An unchanged ancestral obstruction returns to the current decision. A stall is never a successful terminal receipt.
 
 The optional scripts/convergence.py adapter checks one ordinary handoff using this rail. The caller supplies the real authorized host actions, a serialized durable state per occurrence, live revision checks and observation receipts. The callback receives the role and operand. Recheck authority and grants before effects. Return the current identity, program and move from Ada, then identity, program, effect and result from Horus. Handle holds, reconciliation and reopening through the procedures above. A callback error leaves its claim pending. No callback return alone grants qualification.
+
+## Execution boundary
+
+The host responds to live frames. Horus opens and closes exchanges and governs progress. Use the [construction dispatcher](host-binding.md) for an authorized build or [Workshop](workshop.md) for a draft. Follow only applicable branches. Preserve each failed receipt and distinguish a rule disposition from a worker call.

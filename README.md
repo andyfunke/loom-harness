@@ -10,6 +10,13 @@ The application stores per-user data under %LOCALAPPDATA%\Loom\Profile including
 
 ## Development
 
-Stage dependencies with `python -X utf8 -B stage.py CONSTELLATION_CHECKOUT MATERIALIZED_PACKAGE` at the pin in stage.py. A staged tree needs no further fetch. Use `python -X utf8 -B build.py NEW_OUTPUT_DIRECTORY` with Windows Framework64 C# compiler and standard CPython 3.12 on Windows x64. The setup program embeds the runtime. For isolated evaluation run LoomSetup-DEV.exe --extract NEW_DIRECTORY. This mode creates no shortcuts. Run runtime\python.exe -E -s -X utf8 -B loom.py --headless --data NEW_PROFILE from the extracted directory. Each JSON line supplies a distinct id and an op such as status, input, history, cancel or quit. For input include thread, text, and attachments as an array of selected absolute file paths. Test evidence is stored separately from application state.
+Close Loom and run these commands from a clean LoomDesktop checkout with Python 3.12 and Git.
+
+- `python -B stage.py --update` downloads current main from andyfunke/constellation on GitHub and runs that revision's recovery/materialize.py. Use this only when you trust upstream. Each repository and file follows constellation-lock.json, including file-specific revisions.
+- `python -B stage.py --restore` repeats the download at the commit recorded in constellation/revision.txt.
+- `python -B stage.py --verify` checks the local package offline. To stage offline from the recorded checkout and an already materialized package, run `python -B stage.py CONSTELLATION_CHECKOUT MATERIALIZED_PACKAGE`.
+
+The updater checks the candidate before replacing skills, package, recovery and revision.txt. It refuses local changes in these paths. Review and commit the resulting changes together. If an interrupted swap leaves .previous-constellation, reconcile the backup before retrying. Rebuild to include the new files in an installer. Startup needs no GitHub connection.
+ Use `python -X utf8 -B build.py NEW_OUTPUT_DIRECTORY` with Windows Framework64 C# compiler and standard CPython 3.12 on Windows x64. The setup program embeds the runtime. For isolated evaluation run LoomSetup-DEV.exe --extract NEW_DIRECTORY. This mode creates no shortcuts. Run runtime\python.exe -E -s -X utf8 -B loom.py --headless --data NEW_PROFILE from the extracted directory. Each JSON line supplies a distinct id and an op such as status, input, history, cancel or quit. For input include thread, text, and attachments as an array of selected absolute file paths. Test evidence is stored separately from application state.
 
 To remove an extracted development copy, close it and remove its version folder. Retain the profile unless intentionally clearing it. Managed uninstall and repair verification remain pending.

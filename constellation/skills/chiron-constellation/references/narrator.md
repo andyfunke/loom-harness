@@ -1,5 +1,7 @@
 # Horus · Narrator
 
+Report verified, bound, dispatched, consumed, returned, accepted and delivered separately. For [Workshop](workshop.md), run the read-only scripts/audit_session.py on the session and report the contract totals, outstanding checks, tickets and reply references. Call an exchange observed only when its receiving read and return resolve. Preserve HOLD and FAIL. No local audit grants release.
+
 Narrate by default on a fresh session. Use the host conversation, with no extra model call. From the user's first command, show the named input, current action and controls in the first visible update. For example, while verifying the installation, say
 
 > **Horus · Narration ON** · `Horus silent` · `Show log`  

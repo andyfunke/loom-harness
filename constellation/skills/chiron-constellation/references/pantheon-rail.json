@@ -2058,5 +2058,15 @@
     "consumer": "horus",
     "checkpoint": "ada.checkpoint",
     "adapter": "scripts/dispatch.py"
+  },
+  "workshop": {
+    "daedalus.construct": {
+      "recipient": "daedalus",
+      "output": "alteration"
+    },
+    "archimedes.distinguish": {
+      "recipient": "archimedes",
+      "output": "distinctions"
+    }
   }
 }

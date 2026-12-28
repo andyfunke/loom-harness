@@ -5,9 +5,9 @@
   "workspace": null,
   "authority": null,
   "doctrine_sha256": "a3a32f140542f62b63aa1d9c774d147689940a3f3561402524e9eb8a1bd6f064",
-  "rail_sha256": "19b1fc5d162d63bf740389782d602082f465871c5a95edce4d32de7c7b850c24",
-  "compendium_sha256": "9bc3131dfd3d62043d5a2ab55f9dbc64a8dff53f0be177186efdc79db8603f9b",
-  "source_register_sha256": "a496a51dad4817da042074d7dcb5de3e13bf13527ebd45afdf031e3513167d43",
+  "rail_sha256": "b1cb0791025ce0222d67dd70ba0dfd472a71ac3bfd62b905ecdedaa1f56e3dd6",
+  "compendium_sha256": "0e5bb1cabe2f30825d626c556f1f5d3f7a9b2c7b11294c3b4d83947c9e3a6df1",
+  "source_register_sha256": "29855a9fba00b57ce12b9c0fee8332423f310928f8d8072011735ebbdb2e0ef4",
   "bindings": {
     "chiron-ledgers": {
       "module": "chiron-ledgers",
@@ -46,9 +46,9 @@
       "module": "janus",
       "kind": "actor",
       "repo": "andyfunke/janus",
-      "commit": "fc68899c7bec3ebd21ea911a0a5c3ba883100f94",
-      "entry": "references/patrons/janus/PROCEDURE.md",
-      "entry_sha256": "6698b0d739a074e75560738872cdb4db96b653f6985f027599d0b0e8b27226c2",
+      "commit": "5f4f0ba0a008d8f113f38ae7d66c4ad3b77ff3b1",
+      "entry": "references/patrons/janus/WORKSHOP.md",
+      "entry_sha256": "668748ce138c99cd41a44a645fd33e000259491d2ebeb7b5e7f24e4768cedb65",
       "host_binding": null,
       "status": "unbound",
       "receipt": null
@@ -79,9 +79,9 @@
       "module": "triple-hecate",
       "kind": "actor",
       "repo": "andyfunke/triple-hecate",
-      "commit": "0857ec73b20a43ad9787dc6544cf699b3d752605",
-      "entry": "references/patrons/triple-hecate/PROCEDURE.md",
-      "entry_sha256": "b0c53063adada6c06f0bad8237eca75ffab9657922e72290f38f2dc78a59325a",
+      "commit": "e4b0f8324d500c771400379dad6e273ff06974c6",
+      "entry": "references/patrons/triple-hecate/WORKSHOP.md",
+      "entry_sha256": "5231e03dc4bf028703e58eba8e4b5a1fe94cb2ad71cfc5de541c0bbac60aa388",
       "host_binding": null,
       "status": "unbound",
       "receipt": null
@@ -159,6 +159,28 @@
       "commit": "3052c17a93e015ebda8159e620239a1fdfa383f6",
       "entry": "references/patrons/oraclecompiler/README.md",
       "entry_sha256": "48e744acf87e93e9cc528dd9ffa7e0dcc6ea1ecc33dc55231e3fa3096481f96a",
+      "host_binding": null,
+      "status": "unbound",
+      "receipt": null
+    },
+    "daedalus": {
+      "module": "daedalus",
+      "kind": "actor",
+      "repo": "andyfunke/daedalus",
+      "commit": "d0b58a2d147845c3d8c58bbcdb6da13e773423c9",
+      "entry": "references/patrons/daedalus/PROCEDURE.md",
+      "entry_sha256": "9ea947aa926249ace28e6aa081130202d814558d1134fb03a5fbee9aebdaec0e",
+      "host_binding": null,
+      "status": "unbound",
+      "receipt": null
+    },
+    "specgen": {
+      "module": "specgen",
+      "kind": "object",
+      "repo": "andyfunke/specgen",
+      "commit": "ac1d54a3cd55062caf2b9639bdddb9c19d540a27",
+      "entry": "references/patrons/specgen/README.md",
+      "entry_sha256": "ced129e14db68417c3ef47ef9c30af2fecf117dea0cc348e856b529ece7608b2",
       "host_binding": null,
       "status": "unbound",
       "receipt": null
