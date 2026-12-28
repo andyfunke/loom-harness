@@ -2,6 +2,16 @@
 
 This is a local integration build. Product qualification is open. Do not rely on it to qualify or release generated software.
 
+## LoomGen • GitHub counts
+
+With GitHub CLI installed and authenticated, configure your model and enable `/agent-tools on`. Ask “How many stars does andyfunke/loom-harness have on GitHub right now?” Check the exact executable and arguments in each approval. Use `/agent-tools off` to disable discovery.
+
+The first supported domain is a single GitHub repository's star or fork count. LoomGen can restore the explicit target, normalize CLI and REST fields, and turn a matching bare repository search into a direct read. A narrow standalone count question can supply a missing invocation even when the model returns prose. A conflicting repository or unsupported option stops the lookup. An unknown CLI field can request approval for `gh repo view --help` and send only the metric and validated field list through the configured chat route for one selection. The selection must match the expected field. Each process still requires approval. A failed or uncertain process is not automatically retried. Check its effects before repeating.
+
+For offline channel controls run `python -B tests/loomgen.py`. For a live trial, use a disposable Windows installation and a loopback model named `loom-lc` on port 1234. Set `LOOM_LIVE_GITHUB=loom-lc` and run `python -B tests/loomgen_live.py INSTALL FRESH_OUTPUT`. This permits a fixed set of read-only GitHub CLI calls against this public repository and records model output locally. Keep the output private.
+
+Run `python -B tests/loomgen_compare.py INSTALL FRESH_OUTPUT NEW_RESULTS` with that trial's output to replay the same first responses with repair disabled, mechanical recovery alone, and bounded local recovery. The comparison times downstream work only. One case reuses the live natural response and six inject controlled proposals. An unverified success means the channel reported success without an independently corresponding observation. An external reviewer is outside this local harness. Missing token usage and prices remain unknown.
+
 From a staged source tree on Windows with CPython 3.12 including Tk, start with `python -X utf8 -B loom.py`. In a packaged copy use Loom.exe. The app is local and starts without a provider. Choose Settings for an OpenAI-compatible endpoint. Only enable remote access if authorized to send the selected material and pay the provider. No subscription or key is inherited from the build session. No model is automatically loaded. The headless test interface also supports LOOM_ENDPOINT for an explicitly supplied loopback endpoint and LOOM_MODEL for the model name.
 
 Try /help, /source followed by material, /save example.txt, /runtime or /history. Attach a Jacquard file and send /admit to inspect it. Approval binds its digest. Only authorize a build for trusted material. /jobs lists jobs. Reconcile held work before retry. Inference requires a selected resource. Application execution is incomplete beyond the currently bound recipients. Generated programs are not automatically authorized for execution.
