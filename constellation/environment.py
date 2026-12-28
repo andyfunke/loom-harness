@@ -55,3 +55,12 @@ def install(c,paths):
                       '--no-deps','--disable-pip-version-check',*wheels],folder)
     execute(c,[binary,'-I','-B','-m','pip','--isolated','check'],folder)
     return result['stdout']
+
+
+def run_python(c,text):
+    binary=prepare(c)
+    folder=workspace(c)
+    program=folder/('run-'+hashlib.sha256(text.encode()).hexdigest()+'.py')
+    if program.resolve()!=program:raise PermissionError('Redirected program')
+    c.call('write',path=str(program),data=base64.b64encode(text.encode()).decode())
+    return execute(c,[binary,'-I','-B',program],folder)

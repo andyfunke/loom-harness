@@ -196,3 +196,12 @@ if 'csc' in runtimes:
     assert Path(runtimes['csc']).is_file()
     assert b'Compiler' in subprocess.check_output([runtimes['csc'],'/help'])
 print('L14 compiler probe passed')
+
+
+assert send('/python import loom_demo; print(loom_demo.number)')['text'].strip()=='17'
+other=send('/python import importlib.util; print(importlib.util.find_spec("loom_demo"))',thread='other')
+assert other['text'].strip()=='None',other
+h.approve_process=lambda request:False
+assert not send('/python print(4)')['ok']
+h.approve_process=lambda request:True
+print('L15 dependency isolation passed')

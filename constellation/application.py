@@ -267,6 +267,10 @@ class Conversation:
                                               resume=True,retry=ticket)
         if command=='/help':
             return self.reply(HELP)
+        if cmd=='/python':
+            if not arg:raise ValueError('Supply a program')
+            result=environment.run_python(self,arg)
+            return self.reply(result['stdout'],process=result)
         if command=='/install-wheels':
             return self.reply(environment.install(self,paths))
         if command=='/environment':
