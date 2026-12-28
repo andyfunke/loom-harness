@@ -11,7 +11,7 @@ import threading
 import uuid
 
 from .factory import Factory
-from . import intelligence, environment
+from . import intelligence, environment, loomgen
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -441,6 +441,9 @@ class Conversation:
             try:proposal=environment.proposed_files(response)
             except ValueError:proposal=None
             if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
+                count=loomgen.identify(text,proposal)
+                if count:
+                    proposal=count.proposal()
                 result=environment.invoke(self,proposal,offered=offered)
                 self.event('tool','local output',dict(tool=proposal['tool'],pid=result['pid']))
                 return self.reply(result['stdout'] or result['stderr'],process=result)

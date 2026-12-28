@@ -17,13 +17,24 @@ def workspace(conversation):
     return path
 
 
+class ProcessFailure(RuntimeError):
+    def __init__(self, result):
+        self.uncertain = result['cancelled'] or result['timed_out']
+        self.exit = result['exit']
+        diagnostic = result['stderr'] or result['stdout']
+        self.diagnostic = diagnostic if len(diagnostic) <= 8192 else (
+            diagnostic[:4096] + '\n[truncated]\n' + diagnostic[-4096:])
+        prefix = 'Process effect uncertain. Check before repeating. ' if self.uncertain else ''
+        super().__init__(prefix + (self.diagnostic or 'Process did not complete'))
+
+
 def execute(c,argv,cwd,timeout=180):
     result=c.call('process',argv=list(map(str,argv)),cwd=str(cwd),timeout=timeout)
     for key in ('stdout','stderr'):
         result[key]=base64.b64decode(result[key]).decode('utf8','replace')
     c.event('environment','returned',dict(exit=result['exit'],pid=result['pid'],elapsed_ms=result['elapsed_ms']))
     if result['cancelled'] or result['timed_out'] or result['exit']:
-        raise RuntimeError(result['stderr'][-1000:] or result['stdout'][-1000:] or 'Process did not complete')
+        raise ProcessFailure(result)
     return result
 
 
