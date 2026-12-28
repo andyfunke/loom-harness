@@ -174,3 +174,21 @@ def executable(c,source):
     archive.unlink()
     folder.rmdir()
     return artifact
+
+
+def requirements(c,paths):
+    manifests=[p for p in paths if Path(p).name=='requirements.txt']
+    if len(manifests)!=1:raise ValueError('Select requirements.txt and matching wheels')
+    items={Path(p).name:p for p in paths if p not in manifests}
+    selected=[]
+    for line in c.attachment(manifests[0]).decode('utf-8-sig').splitlines():
+        line=line.partition('#')[0].strip()
+        if not line:continue
+        match=re.fullmatch(r'([a-z0-9._-]+)==([a-z0-9.+!_-]+)',line,re.I)
+        if not match:raise ValueError('Use exact offline package==version pins')
+        name,version=match.groups()
+        prefix=name.lower().replace('-','_')+'-'+version.lower()+'-'
+        found=[x for x in items if x.lower().startswith(prefix) and x.endswith('.whl')]
+        if len(found)!=1:raise ValueError('Need exactly one matching wheel for '+line)
+        selected.append(items[found[0]])
+    return install(c,selected)
