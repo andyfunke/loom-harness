@@ -53,3 +53,12 @@ with patch('http.client.HTTPConnection',Provider):
 assert Provider.calls==[('127.0.0.1','GET','/v1/models',None)]
 assert len(h.inventory())==4 and h.settings()['model']=='B'
 print('L02 discovery passed')
+
+
+caps=dict(context=8192,structured=False,tools=True,usd_per_million_input=0)
+h.settings(dict(endpoint=local,model='B',capabilities=caps))
+assert next(x for x in h.inventory() if x['current'])['details']==caps
+for bad in [dict(context=0),dict(tools=1),dict(usd_per_million_input=-1),dict(fake=True)]:
+    rejects(lambda:h.settings(dict(endpoint=local,model='B',capabilities=bad)))
+assert {x['locality'] for x in h.inventory()}=={'external','local'}
+print('L03 capabilities passed')

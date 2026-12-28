@@ -68,6 +68,9 @@ class Host:
                 self.db.execute('insert or replace into endpoints values(?,?,?,?)',(url,req.get('model','').strip(),int(bool(req.get('remote'))),secret))
                 if req.get('model','').strip():
                     self.db.execute('insert or ignore into models(url,model) values(?,?)',(url,req['model'].strip()))
+                if 'capabilities' in req:
+                    self.db.execute('update models set details=? where url=? and model=?',
+                                    (self.describe(req['capabilities']),url,req['model'].strip()))
                 self.db.execute('delete from pair')
                 if req.get('check_with'):
                     other=req['check_with'].strip().rstrip('/')
@@ -99,6 +102,18 @@ class Host:
         if u.hostname not in ('127.0.0.1','localhost','::1') and not (remote and u.scheme=='https'):
             raise PermissionError('Remote inference requires HTTPS and explicit authorization')
         return u
+    @staticmethod
+    def describe(data):
+        allowed={'context','structured','tools','usd_per_million_input','usd_per_million_output'}
+        if not isinstance(data,dict) or set(data)-allowed:raise ValueError('Unknown model capability')
+        for k,v in data.items():
+            if k in ('structured','tools'):
+                if type(v)!=bool:raise ValueError(k)
+            elif k=='context':
+                if type(v)!=int or v<=0:raise ValueError(k)
+            elif type(v) not in (float,int) or not 0<=v<float('inf'):raise ValueError(k)
+        return json.dumps(data,allow_nan=False)
+
     def discover(self):
         config=self.settings()
         if os.getenv('LOOM_ENDPOINT') or not config['endpoint']:
@@ -117,7 +132,8 @@ class Host:
                 from models m join endpoints e on e.url=m.url left join current c on e.url=c.url
                 order by m.url,m.model''')
             return [dict(endpoint=url,model=model,remote=bool(remote),current=bool(current),
-                         id=digest(json.dumps([url,model]).encode()),details=json.loads(details))
+                         id=digest(json.dumps([url,model]).encode()),details=json.loads(details),
+                         locality="local" if urlsplit(url).hostname in ("localhost","127.0.0.1","::1") else "external")
                     for url,model,remote,current,details in rows]
 
     def pair(self):
