@@ -144,3 +144,18 @@ with patch('http.client.HTTPConnection',Structured),patch('http.client.HTTPSConn
     assert conv.model([], 'megistus.lower_plan','second')==Structured.answer
     assert len(Provider.calls)==3
 print('L09 conditional continuation passed')
+
+
+h.settings(pair)
+with patch('http.client.HTTPConnection',Provider),patch('http.client.HTTPSConnection',Provider):
+    Provider.calls.clear()
+    assert send('First question')['text']=='reviewed'
+    assert send('Next question')['text']=='reviewed'
+    assert [x[0] for x in Provider.calls]==['127.0.0.1','review.invalid']*2
+    assert Provider.calls[-1][-1]['messages']==Provider.calls[-2][-1]['messages']
+    class Broken(Provider):
+        def getresponse(self):raise TimeoutError
+    with patch('http.client.HTTPConnection',Broken):
+        assert not send('Uncertain')['ok']
+        assert len(Provider.calls)==5
+print('L10 paired routing passed')
