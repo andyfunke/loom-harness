@@ -121,3 +121,26 @@ assert intelligence.expense(rates,dict(prompt_tokens=2,completion_tokens=4))==0.
 with patch('http.client.HTTPConnection',Provider):
     assert h.call('infer',messages=[])['elapsed_ms']>=0
 print('L08 measured return passed')
+
+
+from constellation.application import Conversation
+class Structured(Provider):
+    answer='invalid'
+    def getresponse(self):
+        value=self.answer if self.host=='127.0.0.1' else '{"ok":true}'
+        r=io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=value))])).encode())
+        r.status=200
+        r.getheader=lambda k,d:d
+        return r
+h.settings(dict(pair,routes={'megistus.lower_plan':'adaptive'}))
+conv=Conversation(c.app,'test')
+conv.occurrence='request'
+with patch('http.client.HTTPConnection',Structured),patch('http.client.HTTPSConnection',Structured):
+    Provider.calls.clear()
+    assert conv.model([], 'megistus.lower_plan','same')=='{"ok":true}'
+    assert len(Provider.calls)==2
+    assert [e['detail']['ticket'] for e in conv.out if e['status']=='observation']==['same','same']
+    Structured.answer='{"local":true}'
+    assert conv.model([], 'megistus.lower_plan','second')==Structured.answer
+    assert len(Provider.calls)==3
+print('L09 conditional continuation passed')

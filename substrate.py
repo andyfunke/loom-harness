@@ -82,7 +82,7 @@ class Host:
                         raise PermissionError('Expected an external reviewer')
                     if os.getenv('LOOM_ENDPOINT'):raise PermissionError('Environment override active')
                     grants=req.get('routes',{'chat':'compare'})
-                    if not isinstance(grants,dict) or not grants or any(v not in ('local','reviewer','compare') for v in grants.values()):
+                    if not isinstance(grants,dict) or not grants or any(v not in ('local','reviewer','compare','adaptive') for v in grants.values()):
                         raise ValueError('Expected explicit operation grants')
                     if set(grants)-{'chat','hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
                                     'megistus.lower_plan','megistus.lower_code'}:
@@ -158,7 +158,7 @@ class Host:
                         'select model from endpoints where url=?',(row['endpoint'],)).fetchone()[0]:
                     role='reviewer'
                 else:continue
-                result.append(dict(row,role=role,operations=[k for k,v in routes.items() if v in (role,'compare')]))
+                result.append(dict(row,role=role,operations=[k for k,v in routes.items() if v in (role,'compare','adaptive')]))
             return result
 
     def pair(self):
@@ -175,7 +175,7 @@ class Host:
                 if not binding or binding!=pair.get('binding') or d.get('index') not in (0,1):
                     raise PermissionError('Expired connection grant')
                 grant=pair['routes'].get(d.get('operation'))
-                if grant not in ('compare',('local','reviewer')[d['index']]):
+                if grant not in ('compare','adaptive',('local','reviewer')[d['index']]):
                     raise PermissionError('Recipient outside operation grant')
                 url=pair['recipients'][d['index']]
                 model,remote,secret=self.db.execute('select model,remote,secret from endpoints where url=?',(url,)).fetchone()

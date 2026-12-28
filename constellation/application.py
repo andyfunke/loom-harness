@@ -169,13 +169,15 @@ class Conversation:
         self.persist()
         pair=self.call('pair') if operation else {}
         grant=pair.get('routes',{}).get(operation)
-        recipients={'local':[0],'reviewer':[1],'compare':[0,1],None:[None]}[grant]
+        recipients={'local':[0],'reviewer':[1],'compare':[0,1],'adaptive':[0,1],None:[None]}[grant]
         answers={}
         observations={}
         ticket=ticket or self.occurrence
         if grant:
             population={x['role']:x for x in self.call('resource')['intelligence']}
         for i in recipients:
+            if i==1 and grant=='adaptive' and observations[0]['effect']=='corresponds':
+                break
             route=dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket,
                        structured=operation!='chat',silent=True) if grant else {}
             if grant:
