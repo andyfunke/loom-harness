@@ -290,6 +290,7 @@ class Conversation:
             return self.reply(result['stdout'],process=result)
         if command=='/export-environment':return environment.snapshot(self)
         if command=='/restore-environment':return self.reply(environment.restore(self,paths))
+        if cmd=='/repair-project':return environment.repair(self,paths,arg)
         if command=='/dependencies':return self.reply(environment.requirements(self,paths))
         if command=='/install-wheels':
             return self.reply(environment.install(self,paths))
