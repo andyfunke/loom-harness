@@ -84,6 +84,9 @@ class Host:
                     grants=req.get('routes',{'chat':'compare'})
                     if not isinstance(grants,dict) or not grants or any(v not in ('local','reviewer','compare') for v in grants.values()):
                         raise ValueError('Expected explicit operation grants')
+                    if set(grants)-{'chat','hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
+                                    'megistus.lower_plan','megistus.lower_code'}:
+                        raise ValueError('Unknown operation grant')
                     self.db.execute('insert into pair values(?,?,?,?)',(uuid.uuid4().hex,url,other,json.dumps(grants)))
                 self.db.execute('delete from current')
                 self.db.execute('insert into current values(?)',(url,))
@@ -125,6 +128,12 @@ class Host:
             self.db.executemany('insert or ignore into models(url,model) values(?,?)',
                                 [(config['endpoint'],name) for name in names])
         return names
+
+    def revoke(self,url):
+        with self.lock,self.db:
+            self.db.execute('delete from pair where first_url=? or second_url=?',(url,url))
+            for table in ('models','current','endpoints'):
+                self.db.execute('delete from '+table+' where url=?',(url,))
 
     def inventory(self):
         with self.lock:

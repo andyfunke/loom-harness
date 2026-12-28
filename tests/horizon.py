@@ -62,3 +62,15 @@ for bad in [dict(context=0),dict(tools=1),dict(usd_per_million_input=-1),dict(fa
     rejects(lambda:h.settings(dict(endpoint=local,model='B',capabilities=bad)))
 assert {x['locality'] for x in h.inventory()}=={'external','local'}
 print('L03 capabilities passed')
+
+
+pair=dict(endpoint=local,model='B',check_with=external)
+rejects(lambda:h.settings(dict(pair,routes={'unknown':'reviewer'})))
+h.settings(pair)
+old=h.pair()['binding']
+assert send(op='revoke',endpoint=external)['ok']
+assert not h.pair() and not any(x['remote'] for x in h.inventory())
+rejects(lambda:h.call('infer',binding=old,index=1,operation='chat'))
+h.settings(dict(endpoint=external,model='R',remote=True))
+h.settings(pair)
+print('L04 revocation passed')

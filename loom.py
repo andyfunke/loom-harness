@@ -53,7 +53,10 @@ class Channel:
             try:
                 h.ctx.files={Path(p).resolve() for p in req.get('attachments',[])}
                 h.event(key,op,'started')
-                if op=='discover':
+                if op=='revoke':
+                    h.revoke(req['endpoint'])
+                    result=dict(ok=True,text='Connection removed')
+                elif op=='discover':
                     result=dict(ok=True,text='Discovered models',models=h.discover())
                 elif op=='inventory':
                     result=dict(ok=True,text='Models',models=h.inventory())
