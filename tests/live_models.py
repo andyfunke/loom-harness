@@ -63,3 +63,14 @@ def external_case(paired):
 if mode=='remote':
     external_case(False)
     print('L26 frontier only',routes,'3,7')
+
+
+if mode=='paired':
+    result=external_case(True)
+    observations=[row['detail'] for row in result['events'] if row['status']=='observation']
+    selection=next(row['detail'] for row in result['events'] if row['status']=='selection')
+    assert [row['index'] for row in observations]==[0,1]
+    assert all(row['ticket']==result['id']==selection['caller'] for row in observations)
+    assert all(row['observation']['effect']=='corresponds' for row in observations)
+    assert selection['status']=='authorized'
+    print('L27 mixed',routes,'3,7',selection['target'],[row['elapsed_ms'] for row in observations])
