@@ -41,7 +41,7 @@ Send text and attach files to chat. The configured inference resource receives y
  /events   Inspect recorded activity
  /runtime   Run the packaged interpreter's version probe
 
-Triple Hecate twice, Reduce, Compose, Megistus, Daedalus and Jacquard are direct procedure requests. Review generated specifications before approval. A held build has no qualified delivery."""
+Triple Hecate twice, Reduce, Compose, Megistus, Daedalus, Specgen and Jacquard are direct procedure requests. Review generated specifications before approval. A held build has no qualified delivery."""
 
 DIRECT = {
     'triple hecate twice': ['expand', 'expand'],
@@ -57,6 +57,7 @@ DIRECT = {
     'jacquard': ['jacquard'],
     'jacquard the resultant': ['jacquard'],
     'daedalus': ['daedalus'],
+    'specgen': ['specgen'],
 }
 PROCEDURES = {
     'expand': ('triple-hecate', 'Perform expansion only. Retain original claims and variants.'),
@@ -64,7 +65,8 @@ PROCEDURES = {
     'compose': ('triple-hecate', 'Compose the selected material into a coherent new document.'),
     'megistus': ('trismegistus', 'Lower the material to executable obligations. Include test oracles, return paths, and actual recipient checks.'),
     'jacquard': ('jacquard', 'Return only a self-contained UTF-8 Jacquard specification. Use contiguous rule IDs like LM-R01 • Title • LM-P01. Duty, a markdown Epoch table with named cards and nine fields joined by " ~ " (first field lists prerequisites or -), Port table with Producer, Consumer table with Producer and Port, and Row table with rubric IDs ending in -LM-P01 for each applicable card.'),
-    'daedalus': (None, 'Design the architecture from the selected requirements. Identify substrate, authority, modules, typed boundaries, failure paths, tradeoffs and testable end-to-end milestones.'),
+    'daedalus': ('daedalus', 'Apply the registered Daedalus procedure to the selected material.'),
+    'specgen': ('specgen', 'Apply the registered Specgen procedure to the selected material.'),
 }
 
 class Application:
@@ -174,7 +176,7 @@ class Conversation:
     def procedure(self,name):
         if name in PROCEDURES:
             module,goal=PROCEDURES[name]
-            directive=self.app.factory().procedure(module) if module else ''
+            directive=self.app.factory().procedure(module)
         elif name in self.state['custom']:
             directive=self.state['custom'][name]
             goal='Apply the user-installed text procedure to the selected material.'

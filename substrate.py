@@ -168,9 +168,17 @@ class Host:
                 b=decode(d['data'])
                 p.parent.mkdir(parents=True,exist_ok=True)
                 temp=p.with_name('.'+key+'.part')
-                with temp.open('xb') as out:
-                    out.write(b);out.flush();os.fsync(out.fileno())
-                os.replace(temp,p)
+                try:
+                    with temp.open('xb') as out:
+                        if out.write(b) != len(b):
+                            raise OSError('Incomplete file write')
+                        out.flush()
+                        os.fsync(out.fileno())
+                    if temp.read_bytes() != b:
+                        raise OSError('File verification failed')
+                    os.replace(temp,p)
+                finally:
+                    temp.unlink(missing_ok=True)
                 return dict(path=str(p),size=len(b),sha256=digest(b))
             if op in ('copy','move'):
                 dest=self.path(d['to'],True)
