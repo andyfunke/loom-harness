@@ -15,6 +15,7 @@ verifying the pinned dependency tree before dispatch, as Horus does at bind.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import runpy
@@ -82,8 +83,8 @@ def _run_engine(
             job.write(encoded)
             job_path = Path(job.name)
         completed = subprocess.run(
-            [sys.executable, "-B", str(script), str(job_path)],
-            cwd=own_dir,
+            [sys.executable, "-X", "utf8", "-B", str(script), str(job_path)],
+            cwd=own_dir, stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -127,6 +128,22 @@ def _run_engine(
         if not target.is_file():
             return {"value": said, "files": [],
                     "error": f"engine declared an output that is absent: {relative}"}
+        if isinstance(said['files'], dict) and script.parent.name == 'codegen':
+            expected = said['files'][relative]
+            raw = target.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != expected:
+                # Windows text translation can change bytes after CodeGen hashes the source.
+                source = raw.replace(b'\r\n', b'\n')
+                if os.name != 'nt' or hashlib.sha256(source).hexdigest() != expected:
+                    raise AdapterError('CodeGen digest mismatch')
+                with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as prepared:
+                    prepared.write(source)
+                try:
+                    os.replace(prepared.name, target)
+                finally:
+                    Path(prepared.name).unlink(missing_ok=True)
+                if hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+                    raise AdapterError('CodeGen delivery mismatch')
         files.append(str(target))
     for spot in said.get("open") or []:
         if isinstance(spot, dict) and spot.get("file"):
@@ -184,7 +201,7 @@ def execute(
         if do not in {"holes", "ask", "rows"}:
             raise AdapterError(f"unsupported Legis CLI step: {do!r}")
         folder = _required_path(frame.get("folder"), "frame.folder")
-        args = [sys.executable, "-B", str(script), do, str(spec_path)]
+        args = [sys.executable, "-X", "utf8", "-B", str(script), do, str(spec_path)]
         if do != "holes":
             feature = frame.get("feature")
             if not feature:
@@ -195,7 +212,7 @@ def execute(
         out_path, err_path = folder / "stdout.txt", folder / "stderr.txt"
         try:
             with out_path.open("w", encoding="utf-8") as out, err_path.open("w", encoding="utf-8") as err:
-                process = subprocess.Popen(args, cwd=folder, stdout=out, stderr=err)
+                process = subprocess.Popen(args, cwd=folder, stdin=subprocess.DEVNULL, stdout=out, stderr=err)
                 while process.poll() is None:
                     if active:
                         active("tool")

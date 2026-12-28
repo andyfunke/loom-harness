@@ -163,10 +163,28 @@ class Conversation:
         self.event('attachment','read',dict(name=Path(path).name,sha256=sha,bytes=len(raw)))
         return raw
 
-    def model(self,messages):
+    def model(self,messages,operation=None,ticket=None):
         before=self.event('intelligence','requested')
         self.persist()
-        result=self.call('infer',messages=messages)
+        pair=self.call('pair') if operation else {}
+        grant=pair.get('routes',{}).get(operation)
+        recipients={'local':[0],'reviewer':[1],'compare':[0,1],None:[None]}[grant]
+        answers=[]
+        for i in recipients:
+            route=dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket or self.occurrence,
+                       structured=operation!='chat',silent=True) if grant else {}
+            result=self.call('infer',messages=messages,**route)
+            if grant:
+                value=result.get('text')
+                if not isinstance(value,str) or not value.strip():raise ValueError('Empty paired response')
+                answers.append(value.strip())
+                self.event('intelligence','observation',dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket,
+                    answer=digest(value.encode()),usage=result.get('usage')),before)
+                self.persist()
+        if grant=='compare':
+            same=answers[0]==answers[1]
+            self.event('intelligence','comparison',dict(agree=same,selected=0 if same else 1),before)
+            result=dict(text=answers[0 if same else 1])
         text=result.get('text')
         if result.get('ok') is False or not isinstance(text,str) or not text.strip():
             raise ValueError('Inference returned no usable text.')
@@ -315,7 +333,7 @@ class Conversation:
             try: body=raw.decode()
             except UnicodeDecodeError: body='[Binary attachment retained locally. SHA-256 '+digest(raw)+']'
             content+='\n\nAttachment '+Path(path).name+'\n'+body
-        response=self.model(turns+[dict(role='user',content=content)])
+        response=self.model(turns+[dict(role='user',content=content)],'chat')
         self.add('user',content,original=text,attachments=files)
         item=self.add('assistant',response)
         self.event('conversation','consumed',item['id'])

@@ -35,6 +35,7 @@ class Host:
             PRAGMA journal_mode=WAL;
             CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY,v TEXT);
             CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, state TEXT, digest TEXT);
+            CREATE TABLE IF NOT EXISTS pair(id TEXT PRIMARY KEY,first_url TEXT,second_url TEXT,grants TEXT);
             CREATE TABLE IF NOT EXISTS endpoints(url TEXT PRIMARY KEY,model TEXT,remote INTEGER,secret TEXT);
             CREATE TABLE IF NOT EXISTS current(url TEXT);""")
         self.session=uuid.uuid4().hex
@@ -63,6 +64,20 @@ class Host:
                 if req.get('secret'):secret=encode(protect(req['secret'].encode()))
                 if req.get('forget'):secret=''
                 self.db.execute('insert or replace into endpoints values(?,?,?,?)',(url,req.get('model','').strip(),int(bool(req.get('remote'))),secret))
+                self.db.execute('delete from pair')
+                if req.get('check_with'):
+                    other=req['check_with'].strip().rstrip('/')
+                    row=self.db.execute('select model,remote from endpoints where url=?',(other,)).fetchone()
+                    if not row or not row[0] or not row[1] or not req.get('model','').strip():
+                        raise PermissionError('Pair requires two named models and an authorized reviewer')
+                    self.validate_url(url,False)
+                    if self.validate_url(other,True).hostname in ('localhost','127.0.0.1','::1'):
+                        raise PermissionError('Expected an external reviewer')
+                    if os.getenv('LOOM_ENDPOINT'):raise PermissionError('Environment override active')
+                    grants=req.get('routes',{'chat':'compare'})
+                    if not isinstance(grants,dict) or not grants or any(v not in ('local','reviewer','compare') for v in grants.values()):
+                        raise ValueError('Expected explicit operation grants')
+                    self.db.execute('insert into pair values(?,?,?,?)',(uuid.uuid4().hex,url,other,json.dumps(grants)))
                 self.db.execute('delete from current')
                 self.db.execute('insert into current values(?)',(url,))
             row=self.db.execute('select e.url,e.model,e.remote,e.secret from endpoints e join current c on c.url=e.url').fetchone()
@@ -80,8 +95,26 @@ class Host:
         if u.hostname not in ('127.0.0.1','localhost','::1') and not (remote and u.scheme=='https'):
             raise PermissionError('Remote inference requires HTTPS and explicit authorization')
         return u
+    def pair(self):
+        with self.lock:
+            if os.getenv('LOOM_ENDPOINT'):return {}
+            row=self.db.execute('select id,first_url,second_url,grants from pair join current on current.url=first_url').fetchone()
+            if not row:return {}
+            return dict(binding=row[0],recipients=list(row[1:3]),routes=json.loads(row[3]))
     def provider(self,d,key):
-        config=self.settings(private=True)
+        binding=d.get('binding')
+        with self.lock:
+            if 'binding' in d:
+                pair=self.pair()
+                if not binding or binding!=pair.get('binding') or d.get('index') not in (0,1):
+                    raise PermissionError('Expired connection grant')
+                grant=pair['routes'].get(d.get('operation'))
+                if grant not in ('compare',('local','reviewer')[d['index']]):
+                    raise PermissionError('Recipient outside operation grant')
+                url=pair['recipients'][d['index']]
+                model,remote,secret=self.db.execute('select model,remote,secret from endpoints where url=?',(url,)).fetchone()
+                config=dict(endpoint=url,model=model,remote=bool(remote),token=protect(decode(secret),True).decode() if secret else '')
+            else:config=self.settings(private=True)
         if not config['endpoint']:
             raise RuntimeError('No inference provider configured. Choose a resource in Settings.')
         u=self.validate_url(config['endpoint'],config['remote'])
@@ -90,6 +123,7 @@ class Host:
         if config['token']:headers['Authorization']='Bearer '+config['token']
         def request(method,path,data=None):
             self.check()
+            if binding and self.pair().get('binding')!=binding:raise PermissionError('Changed grant')
             conn.request(method,u.path.rstrip('/')+path,body=data,headers=headers)
             r=conn.getresponse()
             if r.status>=300:raise RuntimeError('Provider HTTP '+str(r.status))
@@ -101,7 +135,11 @@ class Host:
                 if 'messages' not in d:return dict(models=models)
                 if len(models)!=1: raise ValueError('Choose an available model in Settings')
                 model=models[0]
+            if binding:
+                self.event(key,'inference','dispatch',parent=self.ctx.id,binding=binding,index=d['index'],operation=d.get('operation'),ticket=d.get('ticket'),model=model,host=u.hostname)
             body=dict(model=model,messages=d['messages'],stream=True)
+            if binding and d.get('structured') and d['index']==1:
+                body['response_format']={'type':'json_object'}
             r=request('POST','/chat/completions',json.dumps(body,ensure_ascii=False).encode())
             self.event(key,'inference','connected',parent=self.ctx.id,status=r.status)
             if 'event-stream' not in r.getheader('Content-Type',''):
@@ -120,7 +158,7 @@ class Host:
                     if token:
                         parts.append(token)
                         self.event(key,'inference','fragment',parent=self.ctx.id,size=len(token))
-                        if self.ctx.stream:self.ctx.callback(dict(id=self.ctx.id,partial=True,text=token,ok=True))
+                        if self.ctx.stream and not d.get('silent'):self.ctx.callback(dict(id=self.ctx.id,partial=True,text=token,ok=True))
                     if item.get('finish_reason')=='stop':ended=True
             self.check()
             if not ended or not parts:raise RuntimeError('Incomplete provider stream')
@@ -145,6 +183,7 @@ class Host:
             self.event(key,op,'failed',parent=self.ctx.id,ok=False,reason=type(e).__name__)
             raise
     def execute(self,key,op,d):
+        if op=='pair':return self.pair()
         if op=='resource':
             base=Path(__file__).resolve().parent/'constellation'
             return dict(data_root=str(self.root),package=str(base/'package'),skill=str(base/'skills/chiron-constellation'),cpu=os.cpu_count(),disk_free=shutil.disk_usage(self.root).free,platform=platform.system(),gpu=None,npu=None)

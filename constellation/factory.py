@@ -215,7 +215,7 @@ class Recipient:
         package=self.factory.package
         script=Path(f['script']['path']).resolve()
         adapter=package.parent/'recovery/engine_adapter.py'
-        if sha(adapter.read_bytes())!='c636d4733f4f75cf4421988642157ea45b1d03b9b6a1dd3ecfa4dbd603f727b7':
+        if sha(adapter.read_bytes())!='62bb5c7a6975e8a53128457ceeb372d975670d6a595905842a73fc0f12932e78':
             raise ValueError('Changed engine adapter')
         self.factory.dispatch.verify(package)
         relative=script.relative_to((package/'references/patrons').resolve()).as_posix()
@@ -310,7 +310,7 @@ class Recipient:
         doctrine=Path(f['procedure']).read_text(encoding='utf8') if f.get('doctrine') else ''
         write_json(self.job/'inference'/f['ticket'],dict(operation=op,scope=scope))
         content=self.forward('model',[dict(role='system',content=doctrine+'\n'+target),
-                                      dict(role='user',content=json.dumps(context,ensure_ascii=False))])
+                                      dict(role='user',content=json.dumps(context,ensure_ascii=False))],op,f['ticket'])
         result=json.loads(content)
         if not isinstance(result,dict) or not result:raise ValueError('Expected a nonempty object')
         write_json(self.job/'effects'/f['ticket'],dict(operation=op,scope=scope))
