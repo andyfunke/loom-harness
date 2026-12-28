@@ -35,8 +35,10 @@ class Host:
             PRAGMA journal_mode=WAL;
             CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY,v TEXT);
             CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, state TEXT, digest TEXT);
+            CREATE TABLE IF NOT EXISTS models(url TEXT,model TEXT,details TEXT DEFAULT '{}',PRIMARY KEY(url,model));
             CREATE TABLE IF NOT EXISTS pair(id TEXT PRIMARY KEY,first_url TEXT,second_url TEXT,grants TEXT);
             CREATE TABLE IF NOT EXISTS endpoints(url TEXT PRIMARY KEY,model TEXT,remote INTEGER,secret TEXT);
+            INSERT OR IGNORE INTO models(url,model) SELECT url,model FROM endpoints WHERE model<>'';
             CREATE TABLE IF NOT EXISTS current(url TEXT);""")
         self.session=uuid.uuid4().hex
         self.seq=0
@@ -64,6 +66,8 @@ class Host:
                 if req.get('secret'):secret=encode(protect(req['secret'].encode()))
                 if req.get('forget'):secret=''
                 self.db.execute('insert or replace into endpoints values(?,?,?,?)',(url,req.get('model','').strip(),int(bool(req.get('remote'))),secret))
+                if req.get('model','').strip():
+                    self.db.execute('insert or ignore into models(url,model) values(?,?)',(url,req['model'].strip()))
                 self.db.execute('delete from pair')
                 if req.get('check_with'):
                     other=req['check_with'].strip().rstrip('/')
@@ -95,6 +99,15 @@ class Host:
         if u.hostname not in ('127.0.0.1','localhost','::1') and not (remote and u.scheme=='https'):
             raise PermissionError('Remote inference requires HTTPS and explicit authorization')
         return u
+    def inventory(self):
+        with self.lock:
+            rows=self.db.execute('''select m.url,m.model,e.remote,c.url is not null and e.model=m.model,m.details
+                from models m join endpoints e on e.url=m.url left join current c on e.url=c.url
+                order by m.url,m.model''')
+            return [dict(endpoint=url,model=model,remote=bool(remote),current=bool(current),
+                         id=digest(json.dumps([url,model]).encode()),details=json.loads(details))
+                    for url,model,remote,current,details in rows]
+
     def pair(self):
         with self.lock:
             if os.getenv('LOOM_ENDPOINT'):return {}

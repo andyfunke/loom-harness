@@ -53,7 +53,9 @@ class Channel:
             try:
                 h.ctx.files={Path(p).resolve() for p in req.get('attachments',[])}
                 h.event(key,op,'started')
-                if op=='settings':
+                if op=='inventory':
+                    result=dict(ok=True,text='Models',models=h.inventory())
+                elif op=='settings':
                     result=dict(ok=True,text='Provider settings',**h.settings(req))
                 else:result=self.app.handle(req)
                 h.check()
