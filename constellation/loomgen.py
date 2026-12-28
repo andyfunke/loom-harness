@@ -23,7 +23,7 @@ class Count:
         return dict(tool='gh', arguments=args)
 
 
-def identify(text, proposal):
+def identify(text, proposal, heal=None):
     if not re.search(r'\bgithub\b', text, re.I) or not re.search(
             r'\b(how many|number of|count|total)\b', text, re.I):
         return None
@@ -62,5 +62,40 @@ def identify(text, proposal):
             raise ValueError('Unsupported GitHub count arguments')
         field = tail[1].removeprefix('.')
         if field not in (*METRICS[count.metric], count.metric):
-            raise ValueError('Unresolved GitHub field')
+            if api or not heal or heal(count) != count.field:
+                raise ValueError('Unresolved GitHub field')
     return count
+
+
+def select(c, count, offered):
+    from . import environment
+    help_request = dict(tool='gh', arguments=['repo', 'view', '--help'])
+    help_text = environment.invoke(c, help_request, offered=offered)['stdout']
+    match = re.search(r'(?m)^JSON FIELDS[ \t]*\r?\n((?:[ \t]+[^\n]+\n?)+)', help_text)
+    if not match or len(match[1]) > 8192:
+        raise ValueError('Missing bounded GitHub field list')
+    fields = [s.strip() for s in match[1].split(',')]
+    if (count.field not in fields or len(fields) > 200 or
+            not all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,63}', s) for s in fields)):
+        raise ValueError('Unsupported GitHub field list')
+    # One inference, with no command, repository, error prose or process output.
+    message = ('Which available field represents the total number of repository ' +
+               count.metric + '? Copy one exact field name. Output that identifier alone.\n' +
+               '\n'.join(fields))
+    choice = c.model([dict(role='user', content=message)], 'chat',
+                     ticket=c.occurrence + '/field', quiet=True).strip()
+    if choice not in fields:
+        raise ValueError('Field outside the installed interface')
+    return choice
+
+
+def answer(count, result):
+    from .environment import proposed_files
+    value = proposed_files(result['stdout'].strip())
+    if not count.api:
+        if not isinstance(value, dict) or set(value) != {count.field}:
+            raise ValueError('Missing requested GitHub count')
+        value = value[count.field]
+    if type(value) is not int or value < 0:
+        raise ValueError('Expected a nonnegative GitHub count')
+    return f'{count.repo} has {value} {count.metric if value != 1 else count.metric[:-1]} on GitHub.'

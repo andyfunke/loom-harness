@@ -184,7 +184,7 @@ class Conversation:
         self.event('attachment','read',dict(name=Path(path).name,sha256=sha,bytes=len(raw)))
         return raw
 
-    def model(self,messages,operation=None,ticket=None):
+    def model(self,messages,operation=None,ticket=None,*,quiet=False):
         before=self.event('intelligence','requested')
         self.persist()
         pair=self.call('pair') if operation else {}
@@ -205,6 +205,7 @@ class Conversation:
             if grant:
                 resource=population[i]
                 if operation not in resource['operations']:raise PermissionError('Stale operation')
+            if quiet:route['silent']=True
             result=self.call('infer',messages=messages,**route)
             if grant:
                 if self.call('pair').get('binding')!=pair['binding']:
@@ -441,11 +442,15 @@ class Conversation:
             try:proposal=environment.proposed_files(response)
             except ValueError:proposal=None
             if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
-                count=loomgen.identify(text,proposal)
+                count=loomgen.identify(text,proposal,lambda node:loomgen.select(self,node,offered))
                 if count:
                     proposal=count.proposal()
+                    if loomgen.identify(text,proposal)!=count:
+                        raise ValueError('Changed GitHub request')
                 result=environment.invoke(self,proposal,offered=offered)
                 self.event('tool','local output',dict(tool=proposal['tool'],pid=result['pid']))
+                if count:
+                    return self.reply(loomgen.answer(count,result),process=result)
                 return self.reply(result['stdout'] or result['stderr'],process=result)
         self.add('user',content,original=text,attachments=files)
         item=self.add('assistant',response)

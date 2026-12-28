@@ -38,6 +38,8 @@ def check(folder, name, args, output=zero, *, query=prompt, failure='', expected
                 assert kw['messages'][-1]['content'] == query
                 text = json.dumps(dict(tool='gh', arguments=args))
             else:
+                assert kw['silent'] and repo not in str(kw['messages'])
+                assert 'forkCount' in str(kw['messages'])
                 text = answer
             return dict(text=text, elapsed_ms=3, usage=None)
         if op == 'process':
@@ -98,9 +100,14 @@ def battery(folder):
                          ('duplicate', '{"stargazerCount":3,"stargazerCount":0}')]:
         check(folder, name, good, output, success=not complete)
     if complete:
-        for name, answer, ok in [('heal', 'stargazerCount', True), ('wrongheal', 'forkCount', False)]:
+        for name, answer, ok in [('heal', 'stargazerCount', True), ('wrongheal', 'forkCount', False),
+                                 ('invented', 'notAField', False)]:
             check(folder, name, good[:4] + ['unknown_metric'], answer=answer,
                   calls=2, expected=[['repo', 'view', '--help']] + ([good] if ok else []), success=ok)
+        check(folder, 'negative', good, '{"stargazerCount":-1}', success=False)
+        check(folder, 'wrongrest', rest, '{"stargazers_count":0}', success=False)
+        check(folder, 'denyhelp', good[:4] + ['unknown_metric'], failure='denied',
+              expected=[['repo', 'view', '--help']], success=False)
     print('PASS', len(cases), 'channel cases and duplicate controls', stage)
 
 
