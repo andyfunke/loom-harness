@@ -99,6 +99,18 @@ class Host:
         if u.hostname not in ('127.0.0.1','localhost','::1') and not (remote and u.scheme=='https'):
             raise PermissionError('Remote inference requires HTTPS and explicit authorization')
         return u
+    def discover(self):
+        config=self.settings()
+        if os.getenv('LOOM_ENDPOINT') or not config['endpoint']:
+            raise ValueError('Choose a saved provider first')
+        result=self.call('models',expected=config['endpoint'])
+        names=sorted({v.strip() for v in result['models'] if isinstance(v,str) and v.strip()})
+        with self.lock,self.db:
+            if self.settings()!=config:raise PermissionError('Provider changed')
+            self.db.executemany('insert or ignore into models(url,model) values(?,?)',
+                                [(config['endpoint'],name) for name in names])
+        return names
+
     def inventory(self):
         with self.lock:
             rows=self.db.execute('''select m.url,m.model,e.remote,c.url is not null and e.model=m.model,m.details
@@ -128,6 +140,7 @@ class Host:
                 model,remote,secret=self.db.execute('select model,remote,secret from endpoints where url=?',(url,)).fetchone()
                 config=dict(endpoint=url,model=model,remote=bool(remote),token=protect(decode(secret),True).decode() if secret else '')
             else:config=self.settings(private=True)
+        if d.get('expected',config['endpoint'])!=config['endpoint']:raise PermissionError('Changed recipient')
         if not config['endpoint']:
             raise RuntimeError('No inference provider configured. Choose a resource in Settings.')
         u=self.validate_url(config['endpoint'],config['remote'])

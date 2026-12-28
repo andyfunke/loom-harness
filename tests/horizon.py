@@ -32,3 +32,24 @@ assert len(rows)==len({r['id'] for r in rows})==3
 assert [r['model'] for r in rows if r['current']]==['B']
 assert all('secret' not in r and 'token' not in r for r in rows)
 print('L01 registry passed')
+
+
+class Provider:
+    calls=[]
+    def __init__(self,host,*a,**kw):self.host=host
+    def request(self,method,path,body,headers):
+        self.method=method
+        self.calls.append((self.host,method,path,json.loads(body) if body else None))
+    def getresponse(self):
+        payload={'data':[{'id':s} for s in ['C','C','','B']]} if self.method=='GET' else {
+            'choices':[{'message':{'content':'local' if self.host=='127.0.0.1' else 'reviewed'}}]}
+        r=io.BytesIO(json.dumps(payload).encode())
+        r.status=200
+        r.getheader=lambda k,d:d
+        return r
+    def close(self):pass
+with patch('http.client.HTTPConnection',Provider):
+    assert send(op='discover')['models']==['B','C']
+assert Provider.calls==[('127.0.0.1','GET','/v1/models',None)]
+assert len(h.inventory())==4 and h.settings()['model']=='B'
+print('L02 discovery passed')
