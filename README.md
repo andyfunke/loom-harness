@@ -8,6 +8,24 @@ Try /help, /source followed by material, /save example.txt, /runtime or /history
 
 The application stores per-user data under %LOCALAPPDATA%\Loom\Profile including the interaction database, exports, jobs and metadata events. Keep that folder private. Use only one running instance per profile. Close before replacing a version. Extension packages are optional. Atlas and Throughway currently present graph and timeline views of available observations.
 
+## Desktop branch and quick start
+
+This Windows development branch is independent of the Electron workshop on main. No remote account is needed for local file delivery. In the editor try `/exe print(6 * 7)`, review the compiler prompt and choose Show in folder. Open the console executable from a terminal to see 42. The file bundles Python and its standard library for Windows x64. Third-party packages installed in a project are separate. Use `/preview` with one self-contained HTML document for a local preview file.
+
+### Connections
+
+Save an OpenAI-compatible base URL and model. Discover queries the active connection. For paired chat first save an authorized HTTPS reviewer and then save a localhost model with the reviewer selected. Both receive the same conversation and attachments. This can incur two charges. Removing a connection revokes its pair. Saving any connection resets custom routes. Unlisted operations continue on the current model. Discovery and authorization are separate.
+
+The JSON-lines settings operation accepts `check_with` as a saved reviewer URL and an optional `routes` map. Routes include chat, hecate.enumerate, megistus.testgen, megistus.root_integration_testgen, megistus.lower_plan and megistus.lower_code. Modes local and reviewer use one model. Compare checks both and picks the reviewer on disagreement when both pass the format check. Adaptive requests review only on an observable format failure. Structured construction requires a nonempty JSON object. This does not verify semantic correctness. Explicit construction grants can transmit project data, instructions, tests and generated files. Timeouts do not trigger automatic retries. The optional capabilities object accepts context, tools, structured, usd_per_million_input and usd_per_million_output. Prices are estimates and unavailable usage stays unknown.
+
+### Code and environments
+
+Use `/help` for commands. Python environments are per project and thread. They isolate dependencies only. Approved processes run as your Windows user and can access your files and network. Read the complete command and inspect any selected scripts, tests and packages before approval. Prefer trusted projects. The optional container command requires an installed Docker or Podman engine and an existing local image. Model tool proposals are off by default. Use `/agent-tools on` once per thread to expose tool names and require local approval before invocation. Tool output stays local. Text skills are thread-specific and carry no executable privileges.
+
+Offline dependency setup expects exact pins and selected matching wheel files including dependencies. Export and restore cover registered wheels for the same Python minor version. Only restore trusted archives into a fresh thread. For `/repair-project` the selected ZIP must contain flat Python files including test_*.py and no secrets. Source and tests go to the configured provider. The model can replace existing application files. A test pass is evidence from the supplied project, never an independent security check.
+
+For host integrations send a service operation with an occurrence ID and text containing a JSON tool and arguments array. Use processes to list states and cancel with target set to the occurrence ID. Service requests expire after one hour and require a host process approver. The default headless CLI has no process approver.
+
 ## Development
 
 Close Loom and run these commands from a clean LoomDesktop checkout with Python 3.12 and Git.

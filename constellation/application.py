@@ -41,6 +41,24 @@ Send text and attach files to chat. The configured inference resource receives y
  /retry JOB TICKET   Permit another inference attempt on that ticket. The earlier attempt may have been billed
  /events   Inspect recorded activity
  /runtime   Run the packaged interpreter's version probe
+ /runtimes   Discover local executables
+ /environment   Prepare this conversation's Python environment
+ /install-wheels   Install trusted attached Python wheels offline
+ /dependencies   Match an attached requirements.txt to attached wheels
+ /export-environment   Save the registered wheels for another project
+ /restore-environment   Load an attached trusted wheel archive
+ /python PROGRAM   Approve and execute Python in this project
+ /exe PROGRAM   Compile pasted, attached or selected Python into a console EXE
+ /preview HTML   Export self-contained HTML for local viewing
+ /repair-project GOAL   Send a trusted flat Python ZIP to the configured intelligence and test the proposed edit
+ /tools   List tools available with approval
+ /agent-tools on   Offer tool names to the model. Use off to revoke
+ /tool JSON   Run one approved tool with a tool name and arguments array
+ /container JSON   Run a local image with restricted options
+ /install-skill NAME   Attach a trusted text procedure
+ /inspect-skill NAME   Read a user procedure
+ /update-skill NAME   Replace one user procedure from an attachment
+ /remove-skill NAME   Remove a user procedure
 
 Triple Hecate twice, Reduce, Compose, Megistus, Daedalus, Specgen and Jacquard are direct procedure requests. Review generated specifications before approval. A held build has no qualified delivery."""
 
