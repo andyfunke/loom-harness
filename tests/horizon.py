@@ -102,3 +102,14 @@ population=send(op='status')['intelligence']
 assert {x['model'] for x in population}=={'B','R'}
 assert all(x['operations']==['chat'] and not {'token','secret'}&x.keys() for x in population)
 print('L06 resources passed')
+
+
+from constellation import intelligence
+def inspect(value):
+    return intelligence.observe('t','megistus.lower_plan',[],population[0],value)
+bad=inspect('not json')
+good=inspect('{"plan":"x"}')
+assert bad['effect']=='contradiction' and good['effect']=='corresponds'
+assert intelligence.choose('t',[],{}, {0:bad})['status']=='held'
+assert intelligence.choose('t',[],{0:'ok',1:'bad'},{0:good,1:bad})['target']=='0'
+print('L07 bound observation passed')

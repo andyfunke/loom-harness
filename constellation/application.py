@@ -11,6 +11,7 @@ import threading
 import uuid
 
 from .factory import Factory
+from . import intelligence
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -169,22 +170,31 @@ class Conversation:
         pair=self.call('pair') if operation else {}
         grant=pair.get('routes',{}).get(operation)
         recipients={'local':[0],'reviewer':[1],'compare':[0,1],None:[None]}[grant]
-        answers=[]
+        answers={}
+        observations={}
+        ticket=ticket or self.occurrence
+        if grant:
+            population={x['role']:x for x in self.call('resource')['intelligence']}
         for i in recipients:
-            route=dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket or self.occurrence,
+            route=dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket,
                        structured=operation!='chat',silent=True) if grant else {}
+            if grant:
+                resource=population[('local','reviewer')[i]]
+                if operation not in resource['operations']:raise PermissionError('Stale operation')
             result=self.call('infer',messages=messages,**route)
             if grant:
                 value=result.get('text')
-                if not isinstance(value,str) or not value.strip():raise ValueError('Empty paired response')
-                answers.append(value.strip())
-                self.event('intelligence','observation',dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket,
-                    answer=digest(value.encode()),usage=result.get('usage')),before)
+                answers[i]=value.strip() if isinstance(value,str) else ''
+                observations[i]=intelligence.observe(ticket,operation,messages,resource,value)
+                self.event('intelligence','observation',dict(binding=pair['binding'],index=i,operation=operation,
+                    ticket=ticket,observation=observations[i],usage=result.get('usage')),before)
                 self.persist()
-        if grant=='compare':
-            same=answers[0]==answers[1]
-            self.event('intelligence','comparison',dict(agree=same,selected=0 if same else 1),before)
-            result=dict(text=answers[0 if same else 1])
+        if grant:
+            decision=intelligence.choose(ticket,messages,answers,observations)
+            self.event('intelligence','selection',decision,before)
+            self.persist()
+            if decision['status']!='authorized':raise ValueError('No usable response')
+            result=dict(text=answers[int(decision['target'])])
         text=result.get('text')
         if result.get('ok') is False or not isinstance(text,str) or not text.strip():
             raise ValueError('Inference returned no usable text.')
