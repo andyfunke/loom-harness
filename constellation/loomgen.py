@@ -23,6 +23,19 @@ class Count:
         return dict(tool='gh', arguments=args)
 
 
+def recover_missing(text, offered):
+    """Lower an unambiguous, standalone read if generation omitted the invocation."""
+    if 'gh' not in offered:
+        return None
+    match = re.fullmatch(
+        rf'\s*(?:how many|(?:what is )?(?:the )?(?:number of|total))\s+'
+        rf'(stars|forks)\s+(?:does|for|on)\s+(?:https://github\.com/)?({REPO})'
+        r'(?: have)? on github(?: right now| today| currently)?[?.!]*\s*', text, re.I)
+    if not match:
+        return None
+    return Count(match[2].rstrip('.'), match[1].lower(), False).proposal()
+
+
 def identify(text, proposal, heal=None):
     if not re.search(r'\bgithub\b', text, re.I) or not re.search(
             r'\b(how many|number of|count|total)\b', text, re.I):
@@ -30,6 +43,8 @@ def identify(text, proposal, heal=None):
     metrics = [m for m in METRICS if re.search(r'\b' + m[:-1] + r's?\b', text, re.I)]
     if not metrics:
         return None
+    if re.search(r"\b(?:do not|don't|never|without)\b", text, re.I):
+        raise ValueError('Check the requested tool restrictions before using GitHub.')
     names = {s.rstrip('.') for s in re.findall(
         r'(?<![\w./-])(?:https://github\.com/)?(' + REPO + r')(?![\w/-])', text)}
     if len(names) != 1 or len(metrics) != 1:
@@ -42,6 +57,11 @@ def identify(text, proposal, heal=None):
             or not isinstance(args, list) or not all(isinstance(a, str) for a in args)):
         raise ValueError('Expected a read-only GitHub CLI proposal')
     api = args[:1] == ['api']
+    # A bare search for the named repository can resolve directly. Never
+    # select an item from search results or carry arbitrary search options.
+    if (len(args) == 3 and args[0] == 'search' and args[1] in ('repo', 'repos')
+            and args[2].casefold() in (repo.casefold(), repo.split('/')[1].casefold())):
+        return Count(repo, metrics[0], False)
     if api and len(args) >= 2 and args[1].lstrip('/').startswith('repos/'):
         target = args[1].lstrip('/')[6:]
         tail = args[2:]

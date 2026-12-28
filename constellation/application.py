@@ -438,9 +438,14 @@ class Conversation:
             offered=environment.tools(self)
             turns.insert(0,dict(role='system',content=environment.tool_prompt(offered,text)))
         response=self.model(turns+[dict(role='user',content=content)],'chat')
-        if self.state.get('agent_tools') and response.lstrip().startswith(('{','```')):
+        if self.state.get('agent_tools') and re.fullmatch(r'(?:<unused\d+>\s*){8,}',response.strip()):
+            raise ValueError('Model returned repeated placeholder tokens. No tool was run.')
+        if self.state.get('agent_tools'):
             try:proposal=environment.proposed_files(response)
             except ValueError:proposal=None
+            if proposal is None and not files:
+                proposal=loomgen.recover_missing(text,offered)
+                if proposal:self.event('loomgen','recovered missing invocation')
             if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
                 count=loomgen.identify(text,proposal,lambda node:loomgen.select(self,node,offered))
                 if count:

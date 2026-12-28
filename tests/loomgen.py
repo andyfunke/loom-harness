@@ -6,7 +6,7 @@ import sys
 import uuid
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
+root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from loom import Channel
 
@@ -36,7 +36,7 @@ def check(folder, name, args, output=zero, *, query=prompt, failure='', expected
             proposals.append(kw['messages'])
             if len(proposals) == 1:
                 assert kw['messages'][-1]['content'] == query
-                text = json.dumps(dict(tool='gh', arguments=args))
+                text = args if isinstance(args, str) else json.dumps(dict(tool='gh', arguments=args))
             else:
                 assert kw['silent'] and repo not in str(kw['messages'])
                 assert 'forkCount' in str(kw['messages'])
@@ -69,7 +69,7 @@ def check(folder, name, args, output=zero, *, query=prompt, failure='', expected
         assert result['ok'] == success, (name, result['text'][:150])
         assert trace == ([args] if expected is None else expected), (name, trace)
         assert len(proposals) == calls, (name, len(proposals))
-        if success and complete:
+        if success and complete and trace:
             assert repo in result['text'] and '0' in result['text'] and 'star' in result['text'].lower()
         if failure == 'field':
             assert ('Unknown JSON field' in result['text']) == (not before)
@@ -100,6 +100,13 @@ def battery(folder):
                          ('duplicate', '{"stargazerCount":3,"stargazerCount":0}')]:
         check(folder, name, good, output, success=not complete)
     if complete:
+        check(folder, 'degenerate', '<unused49>' * 128, expected=[], success=False)
+        check(folder, 'clarify', 'Please clarify the repository.', expected=[good])
+        check(folder, 'decline', 'Please clarify the repository.',
+              query='Do not use tools. ' + prompt, expected=[])
+        check(folder, 'search', ['search', 'repo', 'project'], expected=[good])
+        check(folder, 'othersearch', ['search', 'repos', 'other'], expected=[], success=False)
+        check(folder, 'searchflags', ['search', 'repos', 'project', '--web'], expected=[], success=False)
         for name, answer, ok in [('heal', 'stargazerCount', True), ('wrongheal', 'forkCount', False),
                                  ('invented', 'notAField', False)]:
             check(folder, name, good[:4] + ['unknown_metric'], answer=answer,
