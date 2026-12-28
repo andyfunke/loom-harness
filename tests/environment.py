@@ -58,3 +58,18 @@ assert attach('/update-skill sample')
 assert send('/inspect-skill sample')['text']=='Second'
 assert send('/remove-skill sample')['ok'] and not send('/inspect-skill sample')['ok']
 print('L18 skill lifecycle passed')
+
+
+import time
+h.approve_process=lambda req:True
+finished=queue.Queue()
+ident=uuid.uuid4().hex
+c.send(dict(id=ident,op='service',text=json.dumps(dict(tool='python',arguments=['-I','-c','import time;time.sleep(60)']))),finished.put)
+for _ in range(100):
+    if any(ident==x.get('parent') and x.get('pid') for x in map(json.loads,h.log.read_text().splitlines())):break
+    time.sleep(.04)
+else:raise AssertionError('Child never ran')
+assert send(op='processes')['jobs'][0]==dict(id=ident,state='started')
+assert send(op='cancel',target=ident)['ok'] and not finished.get(timeout=10)['ok']
+assert send(op='processes')['jobs'][0]['state']=='interrupted'
+print('L19 service cancellation passed')

@@ -44,6 +44,7 @@ class Channel:
             flag=h.active[key]=threading.Event()
             stamp=None if op=='settings' else digest(json.dumps(req,sort_keys=True).encode())
             h.db.execute('insert into requests values(?,?,?)',(key,'started',stamp))
+            if op=='service':h.db.execute('insert into services values(?)',(key,))
             h.event(key,op,'received',sha256=stamp)
         def process():
             h.ctx.id=key
@@ -53,7 +54,13 @@ class Channel:
             try:
                 h.ctx.files={Path(p).resolve() for p in req.get('attachments',[])}
                 h.event(key,op,'started')
-                if op=='revoke':
+                if op=='processes':
+                    with h.lock:
+                        result=dict(ok=True,text='Process history',jobs=[dict(id=i,state=s) for i,s in
+                            h.db.execute("select id,state from requests where id in (select id from services) order by rowid desc limit 50")])
+                elif op=='service':
+                    result=self.app.handle(dict(req,thread='service-'+key,text='/service '+req['text']))
+                elif op=='revoke':
                     h.revoke(req['endpoint'])
                     result=dict(ok=True,text='Connection removed')
                 elif op=='discover':

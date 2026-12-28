@@ -35,6 +35,7 @@ class Host:
             PRAGMA journal_mode=WAL;
             CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY,v TEXT);
             CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, state TEXT, digest TEXT);
+            CREATE TABLE IF NOT EXISTS services(id TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS models(url TEXT,model TEXT,details TEXT DEFAULT '{}',PRIMARY KEY(url,model));
             CREATE TABLE IF NOT EXISTS pair(id TEXT PRIMARY KEY,first_url TEXT,second_url TEXT,grants TEXT);
             CREATE TABLE IF NOT EXISTS endpoints(url TEXT PRIMARY KEY,model TEXT,remote INTEGER,secret TEXT);

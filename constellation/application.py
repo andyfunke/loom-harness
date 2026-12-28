@@ -280,6 +280,10 @@ class Conversation:
             if arg not in ('on','off'):raise ValueError('Choose on or off')
             self.state['agent_tools']=arg=='on'
             return self.reply('Tool discovery '+arg+'. Each invocation requires local approval. Output stays local.')
+        if cmd=='/service':
+            if op!='service':raise ValueError('Use the service operation with a tool request')
+            result=environment.invoke(self,json.loads(arg),timeout=3600)
+            return self.reply(result['stdout'],process=result)
         if cmd=='/python':
             if not arg:raise ValueError('Supply a program')
             result=environment.run_python(self,arg)
