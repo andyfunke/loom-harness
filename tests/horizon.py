@@ -166,3 +166,13 @@ assert Path(runtimes['python']).is_file()
 with patch.dict(os.environ,{'PATH':'.'}):
     assert set(h.runtimes())=={'python'}
 print('L11 runtimes',sorted(runtimes))
+
+
+assert not send('/environment')['ok']
+h.approve_process=lambda request:True
+result=send('/environment')
+assert result['ok'],result
+interpreter=Path(result['interpreter'])
+assert interpreter.is_file() and interpreter.is_relative_to(h.exports)
+assert send('/environment')['interpreter']==str(interpreter)
+print('L12 managed runtime passed')

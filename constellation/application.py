@@ -11,7 +11,7 @@ import threading
 import uuid
 
 from .factory import Factory
-from . import intelligence
+from . import intelligence, environment
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -267,6 +267,9 @@ class Conversation:
                                               resume=True,retry=ticket)
         if command=='/help':
             return self.reply(HELP)
+        if command=='/environment':
+            binary=environment.prepare(self)
+            return self.reply('Project interpreter '+str(binary),interpreter=str(binary))
         if command=='/runtimes':
             available=self.call('runtimes')
             return self.reply(json.dumps(available,indent=2),runtimes=available)
