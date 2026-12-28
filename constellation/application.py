@@ -305,10 +305,20 @@ class Conversation:
             names=sorted(set(PROCEDURES)|set(self.state['custom']))
             return self.reply('Available procedures · '+', '.join(names),
                               actions=[action(i,'/procedure '+i) for i in names])
-        if cmd=='/install-procedure':
+        if cmd in ('/inspect-skill','/remove-skill'):
+            if arg not in self.state['custom']:raise ValueError('Unknown user skill')
+            body=self.state['custom'][arg]
+            if cmd=='/inspect-skill':return self.reply(body,sha256=digest(body.encode()))
+            del self.state['custom'][arg]
+            return self.reply('Removed '+arg)
+        if cmd in ('/install-procedure','/install-skill','/update-skill'):
+            if (arg in self.state['custom'])!=(cmd=='/update-skill'):
+                raise ValueError('Use install for a new skill or update for an existing skill')
             if not re.fullmatch(r'[a-z][a-z0-9-]{0,47}',arg) or arg in PROCEDURES or len(paths)!=1:
                 raise ValueError('Use a new lowercase procedure name with one attached UTF-8 instruction file.')
-            self.state['custom'][arg]=self.attachment(paths[0]).decode()
+            body=self.attachment(paths[0]).decode('utf-8-sig')
+            if not body.strip():raise ValueError('Empty procedure')
+            self.state['custom'][arg]=body
             return self.reply('Installed thread-local text procedure '+arg+'.')
         if cmd=='/select':
             matches=[m for m in self.state['messages'] if m['id'].startswith(arg)]

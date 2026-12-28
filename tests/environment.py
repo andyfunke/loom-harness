@@ -45,3 +45,16 @@ with patch.object(Conversation,'model',return_value=proposal) as model:
     assert send('Compute')['text'].strip()=='47'
 assert send('/agent-tools off')['ok']
 print('L17 discovery and approval passed')
+
+
+skill=out/'SKILL.md'
+skill.write_bytes(b'First')
+def attach(cmd):return send(cmd,attachments=[str(skill)])['ok']
+assert attach('/install-skill sample') and not attach('/install-skill sample')
+assert not attach('/install-skill jacquard')
+assert send('/inspect-skill sample')['text']=='First'
+skill.write_bytes(b'Second')
+assert attach('/update-skill sample')
+assert send('/inspect-skill sample')['text']=='Second'
+assert send('/remove-skill sample')['ok'] and not send('/inspect-skill sample')['ok']
+print('L18 skill lifecycle passed')
