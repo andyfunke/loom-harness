@@ -267,6 +267,10 @@ class Conversation:
                                               resume=True,retry=ticket)
         if command=='/help':
             return self.reply(HELP)
+        if cmd=='/container':
+            argv=environment.container_argv(self.call('runtimes'),json.loads(arg))
+            result=environment.execute(self,argv,environment.workspace(self))
+            return self.reply(result['stdout'],process=result)
         if cmd=='/python':
             if not arg:raise ValueError('Supply a program')
             result=environment.run_python(self,arg)

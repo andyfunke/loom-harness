@@ -64,3 +64,12 @@ def run_python(c,text):
     if program.resolve()!=program:raise PermissionError('Redirected program')
     c.call('write',path=str(program),data=base64.b64encode(text.encode()).decode())
     return execute(c,[binary,'-I','-B',program],folder)
+
+
+def container_argv(tools,args):
+    provider=tools.get('docker') or tools.get('podman')
+    if not provider:raise ValueError('Install Docker or Podman first')
+    if not isinstance(args,list) or not args or not all(isinstance(s,str) and s for s in args) or args[0].startswith('-'):
+        raise ValueError('Supply a JSON array with a local image and optional arguments')
+    return [provider,'run','--pull=never','--rm','--network=none','--read-only','--cap-drop=ALL',
+            '--security-opt=no-new-privileges','--pids-limit=128','--memory=512m',*args]
