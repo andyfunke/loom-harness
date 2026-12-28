@@ -436,6 +436,11 @@ class Conversation:
             content+='\n\nAttachment '+Path(path).name+'\n'+body
         if self.state.get('agent_tools'):
             offered=environment.tools(self)
+            shortlist=loomgen.related(text,offered,2) if not files and not turns else []
+            if shortlist:
+                candidate=loomgen.propose(self,text,shortlist)
+                if candidate is not None:
+                    return loomgen.invoke(self,text,candidate,offered)
             turns.insert(0,dict(role='system',content=environment.tool_prompt(offered,text)))
         response=self.model(turns+[dict(role='user',content=content)],'chat')
         if self.state.get('agent_tools') and re.fullmatch(r'(?:<unused\d+>\s*){8,}',response.strip()):
@@ -443,20 +448,12 @@ class Conversation:
         if self.state.get('agent_tools'):
             try:proposal=environment.proposed_files(response)
             except ValueError:proposal=None
-            if proposal is None and not files:
-                proposal=loomgen.recover_missing(text,offered)
-                if proposal:self.event('loomgen','recovered missing invocation')
-            if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
-                count=loomgen.identify(text,proposal,lambda node:loomgen.select(self,node,offered))
-                if count:
-                    proposal=count.proposal()
-                    if loomgen.identify(text,proposal)!=count:
-                        raise ValueError('Changed GitHub request')
-                result=environment.invoke(self,proposal,offered=offered)
-                self.event('tool','local output',dict(tool=proposal['tool'],pid=result['pid']))
-                if count:
-                    return self.reply(loomgen.answer(count,result),process=result)
-                return self.reply(result['stdout'] or result['stderr'],process=result)
+            if proposal is None and not files and not shortlist:
+                proposal=loomgen.recover_missing(self,text,response,offered)
+            if isinstance(proposal,dict) and 'tool' in proposal:
+                if set(proposal) not in ({'tool','arguments'}, {'tool','arguments','inspect'}):
+                    raise ValueError('Invalid tool proposal')
+                return loomgen.invoke(self,text,proposal,offered)
         self.add('user',content,original=text,attachments=files)
         item=self.add('assistant',response)
         self.event('conversation','consumed',item['id'])

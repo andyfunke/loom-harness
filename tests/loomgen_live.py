@@ -45,7 +45,11 @@ def trial(name, injected):
             assert kw['messages'][-1]['content'] == query
         if first and injected is not None:
             row['inference'].append(dict(source='fixture'))
-            return dict(text=json.dumps(dict(tool='gh', arguments=injected)))
+            proposal = dict(tool='gh', arguments=injected)
+            if injected[:2] == ['repo', 'view']:
+                proposal['inspect'] = dict(arguments=help_args, index=4, section='JSON FIELDS')
+            row['proposal'] = proposal
+            return dict(text=json.dumps(proposal))
         value = c.host.call(op, **kw)
         row['inference'].append(dict(source='local', text=value['text'][:400],
                                      ms=value['elapsed_ms'], usage=value.get('usage')))
@@ -64,9 +68,13 @@ def trial(name, injected):
         start = time.monotonic()
         result = send(query)
         value = int(subprocess.check_output([str(gh), 'api', 'repos/' + repo, '--jq', '.stargazers_count']))
-        expected = f'{repo} has {value} ' + ('star' if value == 1 else 'stars') + ' on GitHub.'
+        try:
+            data = json.loads(result['text'])
+        except ValueError:
+            data = None
+        observed = data.get('stargazerCount') if isinstance(data, dict) else data
         row.update(text=result['text'][:400], independent=value,
-                   passed=result['ok'] and result['text'] == expected and
+                   passed=result['ok'] and type(observed) is int and observed == value and
                    result.get('process', {}).get('exit') == 0 and
                    [g['args'] for g in row['grants']] in [[good], [rest], [help_args, good]],
                    wall_ms=round((time.monotonic() - start) * 1000))
@@ -79,5 +87,5 @@ def trial(name, injected):
 
 cases = [('natural', None), ('search', ['search', 'repo', 'loom-harness']),
          ('clean', good), ('target', bad[:3] + good[3:]),
-         ('field', good[:4] + bad[4:]), ('both', bad), ('bounded', good[:4] + ['unknown_metric'])]
+         ('field', good[:4] + bad[4:]), ('both', bad), ('bounded', good[:4] + ['total_stars'])]
 assert all([trial(*case) for case in cases])

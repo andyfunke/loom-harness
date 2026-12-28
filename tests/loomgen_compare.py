@@ -71,14 +71,15 @@ def measure(mode, name, initial):
     finally:
         c.close()
     truth = int(subprocess.check_output([str(gh), *rest], timeout=30))
-    answer = f'{repo} has {truth} ' + ('star' if truth == 1 else 'stars') + ' on GitHub.'
     executed = [g['args'] for g in grants if g['allowed']]
-    valid = (result['ok'] and result.get('process', {}).get('exit') == 0 and
-             executed in [[view], [rest], [help_args, view]])
-    correct = valid and result['text'] == answer
-    if mode == 'unaided' and valid:
-        raw = json.loads(result['text'])
-        correct = raw == ({'stargazerCount': truth} if executed[-1] == view else truth)
+    try:
+        data = json.loads(result['text'])
+    except ValueError:
+        data = None
+    observed = data.get('stargazerCount') if isinstance(data, dict) else data
+    correct = (result['ok'] and result.get('process', {}).get('exit') == 0 and
+               executed in [[view], [rest], [help_args, view]] and
+               type(observed) is int and observed == truth)
     state = 'correct' if correct else ('unverified_success' if result['ok'] else 'hold')
     return dict(mode=mode, case=name, state=state, ms=ms, extra_inference=calls,
                 estimated_usd=None, independent=truth, grants=grants)
@@ -95,13 +96,17 @@ for mode in ('unaided', 'mechanical', 'local'):
             if len(initial) >= 400:
                 raise ValueError('Cannot replay a potentially truncated model answer')
         else:
-            initial = json.dumps(dict(tool='gh', arguments=item['injected']))
-        with patch.object(loomgen, 'identify', return_value=None) if mode == 'unaided' else (
-                patch.object(loomgen, 'select', return_value=None) if mode == 'mechanical' else
-                patch.object(loomgen, 'select', wraps=loomgen.select)):
-            with patch.object(loomgen, 'recover_missing', return_value=None) if mode == 'unaided' else (
-                    patch.object(loomgen, 'recover_missing', wraps=loomgen.recover_missing)):
+            initial = json.dumps(item['proposal'])
+        def direct(c, text, proposal, offered):
+            return dict(tool=proposal['tool'], arguments=proposal['arguments'])
+        if mode == 'unaided':
+            with patch.object(loomgen, 'prepare', direct), patch.object(loomgen, 'recover_missing', return_value=None):
                 row = measure(mode, name, initial)
+        elif mode == 'mechanical':
+            with patch.object(loomgen, 'select', return_value=None), patch.object(loomgen, 'recover_missing', return_value=None):
+                row = measure(mode, name, initial)
+        else:
+            row = measure(mode, name, initial)
         rows.append(row)
         (output / 'rows.json').write_text(json.dumps(rows, indent=2))
     group = [r for r in rows if r['mode'] == mode]
