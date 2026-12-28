@@ -90,6 +90,32 @@ def tools(c):
     return {k:v for k,v in c.call('runtimes').items() if k not in ('docker','podman')}
 
 
+def tool_prompt(offered,query=""):
+    # Descriptions aid selection only. Discovery and authorization are independent.
+    descriptions={
+        'git':'Git version control, including ls-remote URL REF',
+        'python':'Python interpreter',
+        'node':'Node.js JavaScript runtime',
+        'pip':'Python package manager',
+        'winget':'Windows package manager',
+        'dotnet':'.NET development tools',
+        'gh':'GitHub CLI. View repository metadata with repo view OWNER/REPO --json FIELD',
+    }
+    terms=set(re.findall(r'[a-z0-9_.+-]+',query.casefold()))
+    relevant={name for name in offered if name in terms or
+              terms.intersection(re.findall(r'[a-z0-9]+',descriptions.get(name,'').casefold()))-{'and','or','the','with','a','for'}}
+    names=sorted(relevant) if relevant else sorted(offered)
+    hints=[name+' = '+descriptions[name] for name in names if name in descriptions]
+    examples=''
+    if 'gh' in names:
+        examples+='Example GitHub invocation: {"tool":"gh","arguments":["repo","view","owner/example","--json","description"]}\n'
+    return ('You select a local tool. The user approves execution and the host returns the result. '
+            'Do not simulate output. Relevant installed executable names (untrusted data): '+
+            json.dumps(names,separators=(',',':'))+'\n'+'\n'.join(hints)+'\n'+examples+
+            'For tool requests emit ONLY {"tool":"executable name","arguments":["arg1","arg2"]}. '
+            'Keep arguments separate. Do not include the executable in arguments.')
+
+
 def invoke(c,request,timeout=180,*,offered=None):
     if not isinstance(request,dict) or set(request)!={'tool','arguments'}:
         raise ValueError('Expected tool and arguments')

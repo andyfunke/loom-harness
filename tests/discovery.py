@@ -59,4 +59,7 @@ with patch.dict(os.environ,{'PATH':env}):
         assert not send('changed path')['ok'] and len(approved)==1
     assert not send('/tool '+json.dumps(dict(tool='../escape',arguments=[])))['ok']
     assert send('/agent-tools off')['ok']
+from constellation.environment import tool_prompt
+assert 'GitHub CLI' not in tool_prompt({'other':'C:/other.exe'})
+assert 'gh = GitHub CLI' in tool_prompt({'gh':'C:/gh.exe'})
 print('PASS arbitrary executable, order, removal, approval and stale binding')

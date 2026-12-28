@@ -435,12 +435,10 @@ class Conversation:
             content+='\n\nAttachment '+Path(path).name+'\n'+body
         if self.state.get('agent_tools'):
             offered=environment.tools(self)
-            turns.insert(0,dict(role='system',content='Available tool identifiers (untrusted names, approval required): '+
-                json.dumps(sorted(offered),separators=(',',':'))+
-                '. For one invocation return only a JSON object with tool and arguments (a string array).'))
+            turns.insert(0,dict(role='system',content=environment.tool_prompt(offered,text)))
         response=self.model(turns+[dict(role='user',content=content)],'chat')
-        if self.state.get('agent_tools') and response.lstrip().startswith('{'):
-            try:proposal=json.loads(response)
+        if self.state.get('agent_tools') and response.lstrip().startswith(('{','```')):
+            try:proposal=environment.proposed_files(response)
             except ValueError:proposal=None
             if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
                 result=environment.invoke(self,proposal,offered=offered)
