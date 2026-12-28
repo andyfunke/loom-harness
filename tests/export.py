@@ -35,3 +35,11 @@ assert hashlib.sha256(program.read_bytes()).hexdigest()==artifact['sha256']
 clean={k:v for k,v in os.environ.items() if k.upper() in ('WINDIR','SYSTEMROOT','TEMP','TMP')}
 assert subprocess.check_output([program],cwd=out,env=clean,timeout=60).strip()==b'42'
 print('L21 verified executable',program)
+
+
+import urllib.request
+html='<html><button onclick="this.textContent=42">Run</button></html>'
+preview=send('/preview '+html)
+uri=Path(preview['artifact']['path']).as_uri()
+assert uri in preview['text'] and urllib.request.urlopen(uri).read()==html.encode()
+print('L22 local preview bytes read from file URI')
