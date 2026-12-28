@@ -23,7 +23,7 @@ def execute(c,argv,cwd,timeout=180):
         result[key]=base64.b64decode(result[key]).decode('utf8','replace')
     c.event('environment','returned',dict(exit=result['exit'],pid=result['pid'],elapsed_ms=result['elapsed_ms']))
     if result['cancelled'] or result['timed_out'] or result['exit']:
-        raise RuntimeError(result['stderr'][-1000:] or 'Process did not complete')
+        raise RuntimeError(result['stderr'][-1000:] or result['stdout'][-1000:] or 'Process did not complete')
     return result
 
 
@@ -136,3 +136,41 @@ def restore(c,paths):
         if any(hashlib.sha256(raw).hexdigest()!=m['wheels'][name] for name,raw in files):
             raise ValueError('Changed package bytes')
     return install_set(c,files)
+
+
+def executable(c,source):
+    # Package source as data. Do not run it during compilation.
+    import ast
+    import os
+    import uuid
+    ast.parse(source)
+    compiler=c.call('runtimes').get('csc')
+    if not compiler:raise ValueError('Windows .NET Framework C# compiler unavailable')
+    folder=workspace(c)/uuid.uuid4().hex
+    folder.mkdir()
+    archive=folder/'program.zip'
+    output=folder/'program.exe'
+    base=Path(sys.base_prefix).resolve()
+    with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
+        z.writestr('program.py',source.encode())
+        for file in sorted(base.iterdir()):
+            if file.is_file() and (file.suffix.lower()=='.dll' or file.name in ('python.exe','LICENSE.txt')):
+                z.write(file,file.name)
+        for directory in ('Lib','DLLs','tcl'):
+            for path,dirs,files in os.walk(base/directory):
+                dirs[:]=[d for d in dirs if d not in {'site-packages','__pycache__','test','tests','idlelib','ensurepip'}]
+                for name in files:
+                    file=Path(path)/name
+                    if file.suffix.lower() not in {'.py','.pyd','.dll','.txt','.tcl','.enc','.msg','.ico','.gif','.zip','.pem','.cfg','.tm','.dat','.lib'}:continue
+                    if file.resolve()!=file:raise PermissionError('Untrusted runtime link')
+                    z.write(file,file.relative_to(base).as_posix())
+    execute(c,[compiler,'/nologo','/noconfig','/reference:System.dll','/target:exe','/platform:x64','/optimize+',
+               '/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll',
+               '/out:'+str(output),'/resource:'+str(archive)+',program.zip',Path(__file__).with_name('Console.cs')],folder)
+    raw=output.read_bytes()
+    if not raw.startswith(b'MZ'):raise ValueError('Compiler returned no executable')
+    artifact=deliver(c,'program.exe',raw)
+    output.unlink()
+    archive.unlink()
+    folder.rmdir()
+    return artifact

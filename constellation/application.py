@@ -127,7 +127,7 @@ class Conversation:
         if self.state['head']:
             choices += [action('Expand twice','Triple Hecate twice'),action('Reduce','Reduce'),
                         action('Megistus','Megistus'),action('Jacquard','Jacquard'),
-                        action('Save','/save material.md'),action('Inspect spec','/admit')]
+                        action('Save','/save material.md'),action('Build Python EXE','/exe'),action('Inspect spec','/admit')]
         p = self.state['pending']
         if p:
             if self.state['approved']==p['sha256']:
@@ -331,6 +331,12 @@ class Conversation:
             if len(matches)!=1 or not arg: raise ValueError('Choose one unambiguous revision.')
             self.state.update(head=matches[0]['id'],pending=None,approved=None)
             return self.reply(matches[0]['content'],revision=matches[0]['id'])
+        if cmd=='/exe':
+            if paths and (arg or len(paths)!=1):raise ValueError('Use one Python source')
+            source=self.attachment(paths[0]).decode('utf-8-sig') if paths else arg
+            if not source and self.branch():source=self.branch()[-1]['content']
+            if not source:raise ValueError('Paste Python after /exe or select a source')
+            return environment.executable(self,source)
         if cmd=='/source' or (paths and cmd=='/admit'):
             if len(paths)>1:raise ValueError('Select one source revision.')
             raw=self.attachment(paths[0]) if paths else arg.encode()
