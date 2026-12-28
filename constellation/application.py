@@ -267,6 +267,9 @@ class Conversation:
                                               resume=True,retry=ticket)
         if command=='/help':
             return self.reply(HELP)
+        if command=='/runtimes':
+            available=self.call('runtimes')
+            return self.reply(json.dumps(available,indent=2),runtimes=available)
         if command=='/runtime':
             executable=Path(sys.executable).resolve().with_name('python.exe')
             cwd=Path(self.call('resource')['data_root'])/'exports'

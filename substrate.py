@@ -145,6 +145,18 @@ class Host:
                          locality="local" if urlsplit(url).hostname in ("localhost","127.0.0.1","::1") else "external")
                     for url,model,remote,current,details in rows]
 
+    def runtimes(self):
+        # Resolve only explicit absolute PATH entries. Never run a discovery candidate.
+        dirs=[Path(d) for d in os.get_exec_path() if d and Path(d).is_absolute()]
+        result={'python':str(Path(sys.executable).resolve().with_name('python.exe'))}
+        for name in ('node','java','dotnet','ruby','php','go','rustc'):
+            for folder in dirs:
+                candidate=folder/(name+'.exe')
+                if candidate.is_file():
+                    result[name]=str(candidate.resolve())
+                    break
+        return result
+
     def eligible(self):
         with self.lock:
             if os.getenv('LOOM_ENDPOINT'):return []
@@ -250,6 +262,7 @@ class Host:
             self.event(key,op,'failed',parent=self.ctx.id,ok=False,reason=type(e).__name__)
             raise
     def execute(self,key,op,d):
+        if op=='runtimes':return self.runtimes()
         if op=='pair':return self.pair()
         if op=='resource':
             base=Path(__file__).resolve().parent/'constellation'

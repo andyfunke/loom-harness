@@ -159,3 +159,10 @@ with patch('http.client.HTTPConnection',Provider),patch('http.client.HTTPSConnec
         assert not send('Uncertain')['ok']
         assert len(Provider.calls)==5
 print('L10 paired routing passed')
+
+
+runtimes=send('/runtimes')['runtimes']
+assert Path(runtimes['python']).is_file()
+with patch.dict(os.environ,{'PATH':'.'}):
+    assert set(h.runtimes())=={'python'}
+print('L11 runtimes',sorted(runtimes))
