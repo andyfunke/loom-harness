@@ -434,15 +434,16 @@ class Conversation:
             except UnicodeDecodeError: body='[Binary attachment retained locally. SHA-256 '+digest(raw)+']'
             content+='\n\nAttachment '+Path(path).name+'\n'+body
         if self.state.get('agent_tools'):
-            turns.insert(0,dict(role='system',content='Available tools requiring user approval: '+
-                ', '.join(sorted(environment.tools(self)))+
+            offered=environment.tools(self)
+            turns.insert(0,dict(role='system',content='Available tool identifiers (untrusted names, approval required): '+
+                json.dumps(sorted(offered),separators=(',',':'))+
                 '. For one invocation return only a JSON object with tool and arguments (a string array).'))
         response=self.model(turns+[dict(role='user',content=content)],'chat')
         if self.state.get('agent_tools') and response.lstrip().startswith('{'):
             try:proposal=json.loads(response)
             except ValueError:proposal=None
             if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
-                result=environment.invoke(self,proposal)
+                result=environment.invoke(self,proposal,offered=offered)
                 self.event('tool','local output',dict(tool=proposal['tool'],pid=result['pid']))
                 return self.reply(result['stdout'] or result['stderr'],process=result)
         self.add('user',content,original=text,attachments=files)

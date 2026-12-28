@@ -90,10 +90,15 @@ def tools(c):
     return {k:v for k,v in c.call('runtimes').items() if k not in ('docker','podman')}
 
 
-def invoke(c,request,timeout=180):
+def invoke(c,request,timeout=180,*,offered=None):
     if not isinstance(request,dict) or set(request)!={'tool','arguments'}:
         raise ValueError('Expected tool and arguments')
-    executable=tools(c).get(request['tool'])
+    name=request['tool']
+    if not isinstance(name,str):raise ValueError('Tool name required')
+    name=name.casefold()
+    executable=tools(c).get(name)
+    if offered is not None and offered.get(name)!=executable:
+        raise PermissionError('Tool binding changed during inference')
     args=request['arguments']
     if not executable or not isinstance(args,list) or not all(isinstance(v,str) for v in args):
         raise PermissionError('Unregistered tool or arguments')

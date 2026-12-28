@@ -147,17 +147,26 @@ class Host:
                     for url,model,remote,current,details in rows]
 
     def runtimes(self):
-        # Resolve only explicit absolute PATH entries. Never run a discovery candidate.
-        dirs=[Path(d) for d in os.get_exec_path() if d and Path(d).is_absolute()]
+        # Preserve the bundled interpreter and compiler. Resolve other tools in PATH order.
         result={'python':str(Path(sys.executable).resolve().with_name('python.exe'))}
-        for name in ('node','java','dotnet','ruby','php','go','rustc','gcc','clang','cl','link','javac','cargo','cmake','msbuild','docker','podman','git','ffmpeg','sqlite3','curl'):
-            for folder in dirs:
-                candidate=folder/(name+'.exe')
-                if candidate.is_file():
-                    result[name]=str(candidate.resolve())
-                    break
         csc=Path(os.environ.get('WINDIR','C:/Windows'))/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-        if csc.is_file():result['csc']=str(csc)
+        if csc.is_file():result['csc']=str(csc.resolve())
+        for entry in dict.fromkeys(os.get_exec_path()):
+            folder=Path(entry.strip('"'))
+            if not folder.is_absolute() or folder.drive.startswith('\\'):continue
+            try:
+                with os.scandir(folder) as items:
+                    for item in items:
+                        if not item.name.lower().endswith('.exe'):continue
+                        name=item.name[:-4].casefold()
+                        if not name or not name.isprintable() or name in result:continue
+                        try:
+                            if not item.is_file():continue
+                            path=Path(item.path).resolve(strict=True)
+                            if path.suffix.lower()=='.exe' and not path.drive.startswith('\\'):
+                                result[name]=str(path)
+                        except (OSError,RuntimeError,ValueError):continue
+            except (OSError,ValueError):continue
         return result
 
     def eligible(self):
