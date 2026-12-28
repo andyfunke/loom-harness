@@ -111,7 +111,7 @@ bad=inspect('not json')
 good=inspect('{"plan":"x"}')
 assert bad['effect']=='contradiction' and good['effect']=='corresponds'
 assert intelligence.choose('t',[],{}, {0:bad})['status']=='held'
-assert intelligence.choose('t',[],{0:'ok',1:'bad'},{0:good,1:bad})['target']=='0'
+assert intelligence.choose('t',[],{0:'{"plan":"x"}',1:'not json'},{0:good,1:bad})['target']=='0'
 print('L07 bound observation passed')
 
 

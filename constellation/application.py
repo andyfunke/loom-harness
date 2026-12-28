@@ -89,7 +89,9 @@ PROCEDURES = {
 }
 
 class Application:
-    def __init__(self, call):
+    def __init__(self, call, *, counsel=None, effect_reader=None):
+        self.counsel=counsel
+        self.effect_reader=effect_reader
         self.call = call
         self.instance = uuid.uuid4().hex
         self._locks = {}
@@ -192,14 +194,16 @@ class Conversation:
         observations={}
         ticket=ticket or self.occurrence
         if grant:
-            population={x['role']:x for x in self.call('resource')['intelligence']}
+            roles={'local':0,'reviewer':1}
+            population={roles[x['role']]:x for x in self.call('resource')['intelligence']
+                        if x['role'] in roles and operation in x['operations']}
         for i in recipients:
             if i==1 and grant=='adaptive' and observations[0]['effect']=='corresponds':
                 break
             route=dict(binding=pair['binding'],index=i,operation=operation,ticket=ticket,
                        structured=operation!='chat',silent=True) if grant else {}
             if grant:
-                resource=population[('local','reviewer')[i]]
+                resource=population[i]
                 if operation not in resource['operations']:raise PermissionError('Stale operation')
             result=self.call('infer',messages=messages,**route)
             if grant:
@@ -207,18 +211,23 @@ class Conversation:
                     self.event('intelligence','revoked',dict(ticket=ticket,index=i),before)
                     raise PermissionError('Grant changed during inference. Reconcile before retrying.')
                 value=result.get('text')
-                answers[i]=value.strip() if isinstance(value,str) else ''
-                observations[i]=intelligence.observe(ticket,operation,messages,resource,value)
+                answers[i]=value
+                observations[i]=intelligence.observe(ticket,operation,messages,resource,value,self.app.effect_reader)
+                observations[i].update(elapsed_ms=result['elapsed_ms'],usage=result.get('usage'),
+                    estimated_usd=intelligence.expense(resource['details'],result.get('usage')))
                 self.event('intelligence','observation',dict(binding=pair['binding'],index=i,operation=operation,
                     ticket=ticket,observation=observations[i],usage=result.get('usage'),
                     elapsed_ms=result['elapsed_ms'],estimated_usd=intelligence.expense(resource['details'],result.get('usage'))),before)
                 self.persist()
         if grant:
-            decision=intelligence.choose(ticket,messages,answers,observations)
+            decision=intelligence.choose(ticket,messages,answers,observations,resources=population,
+                counsel=self.app.counsel,operation=operation,binding=pair['binding'])
+            if self.call('pair').get('binding')!=pair['binding']:
+                raise PermissionError('Grant changed during selection')
             self.event('intelligence','selection',decision,before)
             self.persist()
             if decision['status']!='authorized':raise ValueError('No usable response')
-            result=dict(text=answers[int(decision['target'])])
+            result=dict(text=answers[int(decision['target'])].strip())
         text=result.get('text')
         if result.get('ok') is False or not isinstance(text,str) or not text.strip():
             raise ValueError('Inference returned no usable text.')
