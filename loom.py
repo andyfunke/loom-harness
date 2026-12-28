@@ -9,6 +9,7 @@ class Channel:
         self.host=h=Host(folder)
         self.app=Application(h.call)
         self.threads=set()
+        self.closing=False
     def send(self,req,callback):
         h=self.host
         key=req.get('id')
@@ -19,10 +20,17 @@ class Channel:
             h.event(key,op,'rejected',reason=why)
             callback(dict(id=key,ok=False,text=why))
         if req.get('session',h.session)!=h.session:return reject('Stale session')
-        with h.lock,h.db:
+        with h.lock:
+            if self.closing:return reject('Channel closing')
+            return self._admit(req,callback,key,op,reject)
+
+    def _admit(self,req,callback,key,op,reject):
+        h=self.host
+        with h.db:
             if h.db.execute('select 1 from requests where id=?',(key,)).fetchone():
                 return reject('Repeated occurrence')
             if op in ('cancel','quit'):
+                if op=='quit':self.closing=True
                 found=False
                 for target,flag in h.active.items():
                     if op=='quit' or target==req.get('target'):
@@ -31,7 +39,7 @@ class Channel:
                 h.event(key,op,'returned',ok=ok,parent=req.get('target'))
                 h.db.execute('insert into requests values(?,?,?)',(key,'returned',None))
                 callback(dict(id=key,ok=ok,text='Cancellation requested' if found else 'No active operation'))
-                return
+                return op=='quit'
             if not h.slots.acquire(False):return reject('Host at capacity')
             flag=h.active[key]=threading.Event()
             stamp=None if op=='settings' else digest(json.dumps(req,sort_keys=True).encode())
@@ -64,11 +72,12 @@ class Channel:
             finally:
                 with h.lock:self.threads.discard(threading.current_thread())
         thread=threading.Thread(target=process,daemon=True)
-        with h.lock:self.threads.add(thread)
+        self.threads.add(thread)
         thread.start()
     def close(self):
         h=self.host
         with h.lock:
+            self.closing=True
             for flag in h.active.values():flag.set()
             pending=list(self.threads)
         for t in pending:t.join(.15)
@@ -96,12 +105,11 @@ def main():
                     if not isinstance(req,dict) or not isinstance(req.get('op'),str):raise ValueError()
                 except (ValueError,TypeError):
                     output(dict(id=None,ok=False,text='Invalid JSON request'));continue
-                channel.send(req,output)
-                if req.get('op')=='quit':break
+                if channel.send(req,output):break
             else:
                 for t in list(channel.threads):t.join()
         else:
             import desktop
-            desktop.run(channel.send,channel.host.root)
+            desktop.run(channel.send,channel.host.root,channel.host)
     finally:channel.close()
 if __name__=='__main__':main()

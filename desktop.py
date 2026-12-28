@@ -431,7 +431,30 @@ class Desktop:
         self.root.after(3500,self.root.destroy)
 
 
-def run(send,data_root):
+def run(send,data_root,host=None):
     root=tk.Tk()
+    if host is not None:
+        prompts=queue.Queue()
+        def approve(request):
+            answer=queue.Queue(1)
+            stop=host.ctx.stop
+            prompts.put((request,answer,stop))
+            while not stop.is_set():
+                try:return answer.get(timeout=.1)
+                except queue.Empty:pass
+            return False
+        def poll():
+            try:
+                request,answer,stop=prompts.get_nowait()
+                if not stop.is_set():
+                    details=json.dumps(request,ensure_ascii=True,indent=2)
+                    answer.put(messagebox.askyesno('Allow one local process?',
+                        'This program runs with your Windows account permissions. '
+                        'Only approve trusted commands.\n\n'+details,
+                        parent=root,default='no'))
+            except queue.Empty:pass
+            finally:root.after(100,poll)
+        host.approve_process=approve
+        root.after(100,poll)
     Desktop(root,send,data_root)
     root.mainloop()

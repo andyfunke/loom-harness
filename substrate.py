@@ -1,5 +1,5 @@
 """Physical facilities. No application-specific commands or verdicts."""
-import base64, ctypes, hashlib, http.client, json, os, platform, shutil, sqlite3, subprocess, sys, threading, time, uuid
+import base64, ctypes, hashlib, http.client, json, os, platform, shutil, sqlite3, subprocess, sys, tempfile, threading, time, uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
@@ -189,20 +189,128 @@ class Host:
                 p.unlink()
             return dict(path=str(p))
         if op=='process':
-            argv=d['argv']; cwd=self.path(d['cwd'],True)
+            argv=d['argv']
+            if (not isinstance(argv,list) or not argv or not all(isinstance(v,str) and '\0' not in v for v in argv)
+                    or not Path(argv[0]).is_absolute() or Path(argv[0]).suffix.lower()!='.exe'):
+                raise ValueError('Expected an absolute Windows executable and a list of arguments')
+            argv=list(argv)
+            cwd=self.path(d['cwd'],True)
             runtime=[str(Path(sys.executable).resolve().with_name('python.exe')),'-I','-B','-c','import sys; print(sys.version)']
-            if argv!=runtime or cwd!=self.exports:
-                raise PermissionError('Process grant required')
-            return launch(argv,cwd,self.ctx.stop,lambda pid:self.event(key,'process','started',pid=pid,parent=self.ctx.id))
+            if set(d)-{'argv','cwd','env','stdin','timeout'}:
+                raise ValueError('Unsupported process option')
+            timeout=d.get('timeout',60)
+            if type(timeout) not in (int,float) or not 0<timeout<=3600:
+                raise ValueError('Invalid time limit')
+            additions=dict(d.get('env',{}))
+            if any(not isinstance(k,str) or not k or '=' in k or '\0' in k or
+                   not isinstance(v,str) or '\0' in v for k,v in additions.items()):
+                raise ValueError('Invalid process environment')
+            data=decode(d.get('stdin',''))
+            if argv!=runtime or cwd!=self.exports or additions or data:
+                approve=getattr(self,'approve_process',None)
+                if not approve:raise PermissionError('Process grant required')
+                executable=Path(argv[0]).resolve(strict=True)
+                if executable.suffix.lower()!='.exe':raise PermissionError('Executable required')
+                argv[0]=str(executable)
+                request=dict(argv=argv.copy(),cwd=str(cwd),env=additions.copy(),timeout=timeout,
+                             input_bytes=len(data),input_sha256=digest(data))
+                if approve(request) is not True:raise PermissionError('Process grant required')
+            self.check()
+            return launch(argv,cwd,self.ctx.stop,
+                lambda pid:self.event(key,'process','started',pid=pid,parent=self.ctx.id),
+                data,additions,timeout)
         raise NotImplementedError('Capability unavailable')
 
-def launch(argv,cwd,stop,announce):
-    if not isinstance(argv,list) or not argv or not Path(argv[0]).is_absolute():raise ValueError('Use an absolute executable and argument list')
-    env={k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','TEMP','TMP','PATH','COMSPEC','LANG','SYSTEMDRIVE'}}
-    proc=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-    announce(proc.pid)
-    while True:
-        if stop.is_set():proc.kill()
-        try:stdout,stderr=proc.communicate(timeout=.2);break
-        except subprocess.TimeoutExpired:continue
-    return dict(pid=proc.pid,exit=proc.returncode,stdout=encode(stdout),stderr=encode(stderr),cancelled=stop.is_set())
+
+class ProcessGroup:
+    """Bind a suspended child to a kill-on-close Windows job before its first instruction."""
+    def __init__(self):
+        from ctypes import wintypes as w
+        self.api=k=ctypes.WinDLL('kernel32',use_last_error=True)
+        for name in ('CreateJobObjectW','CreateToolhelp32Snapshot','OpenThread'):
+            getattr(k,name).restype=w.HANDLE
+        self.handle=w.HANDLE(k.CreateJobObjectW(None,None))
+        if not self.handle:raise ctypes.WinError(ctypes.get_last_error())
+        # JOBOBJECT_BASIC_LIMIT_INFORMATION on Windows x64.
+        class Limits(ctypes.Structure):
+            _fields_=[('process_time',ctypes.c_longlong),('job_time',ctypes.c_longlong),
+                      ('flags',w.DWORD),('min_ws',ctypes.c_size_t),('max_ws',ctypes.c_size_t),
+                      ('count',w.DWORD),('affinity',ctypes.c_size_t),('priority',w.DWORD),('schedule',w.DWORD)]
+        class Extended(ctypes.Structure):
+            _fields_=[('limits',Limits),('io',ctypes.c_ulonglong*6),('memory',ctypes.c_size_t*4)]
+        limits=Extended()
+        limits.limits.flags=0x2000
+        if not k.SetInformationJobObject(self.handle,9,ctypes.byref(limits),ctypes.sizeof(limits)):
+            err=ctypes.get_last_error()
+            self.close()
+            raise ctypes.WinError(err)
+
+    def start(self,proc):
+        from ctypes import wintypes as w
+        k=self.api
+        if not k.AssignProcessToJobObject(self.handle,w.HANDLE(int(proc._handle))):
+            raise ctypes.WinError(ctypes.get_last_error())
+        # Popen closes its primary thread handle. A suspended new process has one thread.
+        snap=w.HANDLE(k.CreateToolhelp32Snapshot(4,0))
+        if snap.value==w.HANDLE(-1).value:raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            entry=(w.DWORD*7)()
+            entry[0]=ctypes.sizeof(entry)
+            more=k.Thread32First(snap,ctypes.byref(entry))
+            while more:
+                if entry[3]==proc.pid:
+                    thread=w.HANDLE(k.OpenThread(2,False,entry[2]))
+                    if not thread:raise ctypes.WinError(ctypes.get_last_error())
+                    try:
+                        if k.ResumeThread(thread)==-1:raise ctypes.WinError(ctypes.get_last_error())
+                        return
+                    finally:k.CloseHandle(thread)
+                more=k.Thread32Next(snap,ctypes.byref(entry))
+            raise OSError('No primary process thread')
+        finally:k.CloseHandle(snap)
+
+    def close(self):
+        if self.handle:
+            self.api.CloseHandle(self.handle)
+            self.handle=None
+
+
+def launch(argv,cwd,stop,announce,data,additions,timeout):
+    # Windows communicate writes pipe input synchronously. A non-reading child
+    # must not keep the caller from reaching cancellation or its deadline.
+    with tempfile.TemporaryFile() as source:
+        source.write(data)
+        source.seek(0)
+        return run_child(argv,cwd,stop,announce,source,additions,timeout)
+
+
+def run_child(argv,cwd,stop,announce,source,additions,timeout):
+    env={k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','TEMP','TMP','SYSTEMDRIVE'}}
+    env.update(additions)
+    job=ProcessGroup()
+    try:
+        with subprocess.Popen(argv,cwd=cwd,env=env,stdin=source,stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW|4) as proc:
+            try:
+                started=time.monotonic()
+                job.start(proc)
+                announce(proc.pid)
+                cancelled=timed_out=False
+                while True:
+                    remaining=timeout-(time.monotonic()-started)
+                    if stop.is_set() or remaining<=0:
+                        cancelled=stop.is_set()
+                        timed_out=not cancelled
+                        job.close()
+                        stdout,stderr=proc.communicate(timeout=5)
+                        break
+                    try:
+                        stdout,stderr=proc.communicate(timeout=min(.1,remaining))
+                        break
+                    except subprocess.TimeoutExpired:pass
+                return dict(pid=proc.pid,exit=proc.returncode,stdout=encode(stdout),stderr=encode(stderr),
+                            cancelled=cancelled,timed_out=timed_out,elapsed_ms=int((time.monotonic()-started)*1000))
+            finally:
+                job.close()
+                if proc.poll() is None:proc.kill()
+    finally:job.close()
