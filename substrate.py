@@ -146,6 +146,19 @@ class Host:
                          locality="local" if urlsplit(url).hostname in ("localhost","127.0.0.1","::1") else "external")
                     for url,model,remote,current,details in rows]
 
+    @staticmethod
+    def process_profile(executable):
+        # Grant a configuration location only to the standard Windows installation.
+        # Never inherit authentication variables or the parent process environment.
+        programs=os.environ.get('ProgramFiles')
+        roaming=os.environ.get('APPDATA')
+        if not programs or not roaming:return {}
+        expected=Path(programs)/'GitHub CLI'/'gh.exe'
+        if executable!=expected or not expected.is_file() or expected.resolve()!=expected:return {}
+        folder=Path(roaming)/'GitHub CLI'
+        if not folder.is_absolute() or not folder.is_dir():return {}
+        return {'GH_CONFIG_DIR':str(folder),'GH_PROMPT_DISABLED':'1'}
+
     def runtimes(self):
         # Preserve the bundled interpreter and compiler. Resolve other tools in PATH order.
         result={'python':str(Path(sys.executable).resolve().with_name('python.exe'))}
@@ -353,6 +366,8 @@ class Host:
                 executable=Path(argv[0]).resolve(strict=True)
                 if executable.suffix.lower()!='.exe':raise PermissionError('Executable required')
                 argv[0]=str(executable)
+                if not additions:
+                    additions=self.process_profile(executable)
                 request=dict(argv=argv.copy(),cwd=str(cwd),env=additions.copy(),timeout=timeout,
                              input_bytes=len(data),input_sha256=digest(data))
                 if approve(request) is not True:raise PermissionError('Process grant required')
