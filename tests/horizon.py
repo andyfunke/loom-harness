@@ -96,3 +96,9 @@ try:
     assert review.get()==''
 finally:window.destroy()
 print('L05 desktop passed')
+
+
+population=send(op='status')['intelligence']
+assert {x['model'] for x in population}=={'B','R'}
+assert all(x['operations']==['chat'] and not {'token','secret'}&x.keys() for x in population)
+print('L06 resources passed')

@@ -145,6 +145,22 @@ class Host:
                          locality="local" if urlsplit(url).hostname in ("localhost","127.0.0.1","::1") else "external")
                     for url,model,remote,current,details in rows]
 
+    def eligible(self):
+        with self.lock:
+            if os.getenv('LOOM_ENDPOINT'):return []
+            pair=self.pair()
+            routes=pair.get('routes',{})
+            result=[]
+            for row in self.inventory():
+                if row['current']:
+                    role='local' if pair else 'default'
+                elif pair and row['endpoint']==pair['recipients'][1] and row['model']==self.db.execute(
+                        'select model from endpoints where url=?',(row['endpoint'],)).fetchone()[0]:
+                    role='reviewer'
+                else:continue
+                result.append(dict(row,role=role,operations=[k for k,v in routes.items() if v in (role,'compare')]))
+            return result
+
     def pair(self):
         with self.lock:
             if os.getenv('LOOM_ENDPOINT'):return {}
@@ -237,7 +253,7 @@ class Host:
         if op=='pair':return self.pair()
         if op=='resource':
             base=Path(__file__).resolve().parent/'constellation'
-            return dict(data_root=str(self.root),package=str(base/'package'),skill=str(base/'skills/chiron-constellation'),cpu=os.cpu_count(),disk_free=shutil.disk_usage(self.root).free,platform=platform.system(),gpu=None,npu=None)
+            return dict(intelligence=self.eligible(),data_root=str(self.root),package=str(base/'package'),skill=str(base/'skills/chiron-constellation'),cpu=os.cpu_count(),disk_free=shutil.disk_usage(self.root).free,platform=platform.system(),gpu=None,npu=None)
         if op in ('infer','models'):return self.provider(d,key)
         if op in ('store','load','list'):
             with self.lock,self.db:

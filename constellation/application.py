@@ -225,7 +225,7 @@ class Conversation:
         op=req.get('op','input')
         if op=='status':
             f=self.app.factory()
-            return self.reply('Constellation is ready.',modules=list(f.modules),instance=self.app.instance)
+            return self.reply('Constellation is ready.',intelligence=self.call('resource')['intelligence'],modules=list(f.modules),instance=self.app.instance)
         if op=='history' or command=='/history':
             rows=self.state['messages']
             return self.reply('\n'.join(f"{m['id'][:8]}  {m['role']}  {m['content']}" for m in rows) or 'No messages yet.',
