@@ -271,6 +271,15 @@ class Conversation:
             argv=environment.container_argv(self.call('runtimes'),json.loads(arg))
             result=environment.execute(self,argv,environment.workspace(self))
             return self.reply(result['stdout'],process=result)
+        if cmd=='/tools':
+            return self.reply('Available with process approval: '+', '.join(sorted(environment.tools(self))))
+        if cmd=='/tool':
+            result=environment.invoke(self,json.loads(arg))
+            return self.reply(result['stdout'],process=result)
+        if cmd=='/agent-tools':
+            if arg not in ('on','off'):raise ValueError('Choose on or off')
+            self.state['agent_tools']=arg=='on'
+            return self.reply('Tool discovery '+arg+'. Each invocation requires local approval. Output stays local.')
         if cmd=='/python':
             if not arg:raise ValueError('Supply a program')
             result=environment.run_python(self,arg)
@@ -362,7 +371,18 @@ class Conversation:
             try: body=raw.decode()
             except UnicodeDecodeError: body='[Binary attachment retained locally. SHA-256 '+digest(raw)+']'
             content+='\n\nAttachment '+Path(path).name+'\n'+body
+        if self.state.get('agent_tools'):
+            turns.insert(0,dict(role='system',content='Available tools requiring user approval: '+
+                ', '.join(sorted(environment.tools(self)))+
+                '. For one invocation return only a JSON object with tool and arguments (a string array).'))
         response=self.model(turns+[dict(role='user',content=content)],'chat')
+        if self.state.get('agent_tools') and response.lstrip().startswith('{'):
+            try:proposal=json.loads(response)
+            except ValueError:proposal=None
+            if isinstance(proposal,dict) and set(proposal)=={'tool','arguments'}:
+                result=environment.invoke(self,proposal)
+                self.event('tool','local output',dict(tool=proposal['tool'],pid=result['pid']))
+                return self.reply(result['stdout'] or result['stderr'],process=result)
         self.add('user',content,original=text,attachments=files)
         item=self.add('assistant',response)
         self.event('conversation','consumed',item['id'])

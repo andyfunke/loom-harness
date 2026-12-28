@@ -31,3 +31,17 @@ rejects(lambda:env.container_argv({'docker':'d'},['--privileged']))
 argv=env.container_argv({'podman':'p'},['image','hello'])
 assert argv[-2:]==['image','hello'] and '--network=none' in argv and '--pull=never' in argv
 print('L16 container contract passed')
+
+
+assert 'python' in send('/tools')['text']
+assert not send('/tool {"tool":"unknown","arguments":[]}')['ok']
+from constellation.application import Conversation
+proposal=json.dumps(dict(tool='python',arguments=['-I','-c','print(47)']))
+assert send('/agent-tools on')['ok']
+with patch.object(Conversation,'model',return_value=proposal) as model:
+    assert not send('Compute')['ok']
+    assert 'python' in model.call_args.args[0][0]['content']
+    h.approve_process=lambda req: req['argv'][-1]=='print(47)'
+    assert send('Compute')['text'].strip()=='47'
+assert send('/agent-tools off')['ok']
+print('L17 discovery and approval passed')

@@ -149,7 +149,7 @@ class Host:
         # Resolve only explicit absolute PATH entries. Never run a discovery candidate.
         dirs=[Path(d) for d in os.get_exec_path() if d and Path(d).is_absolute()]
         result={'python':str(Path(sys.executable).resolve().with_name('python.exe'))}
-        for name in ('node','java','dotnet','ruby','php','go','rustc','gcc','clang','cl','link','javac','cargo','cmake','msbuild','docker','podman'):
+        for name in ('node','java','dotnet','ruby','php','go','rustc','gcc','clang','cl','link','javac','cargo','cmake','msbuild','docker','podman','git','ffmpeg','sqlite3','curl'):
             for folder in dirs:
                 candidate=folder/(name+'.exe')
                 if candidate.is_file():
