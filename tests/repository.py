@@ -45,3 +45,11 @@ assert result['ok'],result['text']
 with zipfile.ZipFile(result['artifact']['path']) as z:
     assert z.read('test_calc.py')==test and b'a+b' in z.read('calc.py')
 print('L24 approved test and archive controls passed')
+
+from constellation.environment import proposed_files
+assert proposed_files('```json\n{"calc.py":"a=3"}\n```')=={'calc.py':'a=3'}
+rejects(lambda:proposed_files('{"a":1,"a":2}'))
+rejects(lambda:proposed_files('prose {"a":1}'))
+with patch.object(Conversation,'model',return_value='```json\n{"test_calc.py":"pass"}\n```'):
+    assert not send('/repair-project change tests',attachments=[str(project)])['ok']
+print('L24 repair format and protected tests passed')
