@@ -3,6 +3,10 @@ from pathlib import Path
 import base64
 import hashlib
 import json
+import sys
+import io
+import zipfile
+import re
 
 
 def workspace(conversation):
@@ -38,11 +42,16 @@ def install(c,paths):
     # Local wheelhouse only. No package indexes, build backends or implicit downloads.
     if not paths or any(Path(p).suffix.lower()!='.whl' for p in paths):
         raise ValueError('Attach trusted Python wheels including all dependencies')
+    return install_set(c,[(Path(p).name,c.attachment(p)) for p in paths])
+
+
+def install_set(c,items):
+    if not items or any(not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_+.!-]*[.]whl',name) for name,_ in items):
+        raise ValueError('Invalid wheel name')
     binary=prepare(c)
     folder=workspace(c)
     wheels=[]
-    for source in paths:
-        raw=c.attachment(source)
+    for source,raw in items:
         stage=folder/hashlib.sha256(raw).hexdigest()
         if stage.resolve()!=stage:raise PermissionError('Redirected wheel cache')
         stage.mkdir(exist_ok=True)
@@ -54,6 +63,8 @@ def install(c,paths):
     result=execute(c,[binary,'-I','-B','-m','pip','--isolated','install','--no-index',
                       '--no-deps','--disable-pip-version-check',*wheels],folder)
     execute(c,[binary,'-I','-B','-m','pip','--isolated','check'],folder)
+    cache=c.state.setdefault('wheels',{})
+    for name,raw in items:cache[name]=hashlib.sha256(raw).hexdigest()
     return result['stdout']
 
 
@@ -87,3 +98,41 @@ def invoke(c,request,timeout=180):
     if not executable or not isinstance(args,list) or not all(isinstance(v,str) for v in args):
         raise PermissionError('Unregistered tool or arguments')
     return execute(c,[executable,*args],workspace(c),timeout)
+
+
+def deliver(c,name,raw):
+    dest=workspace(c)/(c.occurrence_key+'-'+name)
+    if dest.resolve()!=dest:raise PermissionError('Redirected export')
+    c.call('write',path=str(dest),data=base64.b64encode(raw).decode())
+    check=base64.b64decode(c.call('read',path=str(dest))['data'])
+    if check!=raw:raise ValueError('Unverified export')
+    item=dict(name=dest.name,path=str(dest),sha256=hashlib.sha256(check).hexdigest())
+    c.state['artifacts'].append(item)
+    return c.reply('Saved and checked '+str(dest),artifact=item)
+
+
+def snapshot(c):
+    folder=workspace(c)
+    wheels=c.state.get('wheels',{})
+    if not wheels:raise ValueError('No registered wheels')
+    buffer=io.BytesIO()
+    with zipfile.ZipFile(buffer,'w') as z:
+        z.writestr('manifest.json',json.dumps(dict(version=list(sys.version_info[:2]),wheels=wheels)))
+        for name,sha in wheels.items():
+            raw=base64.b64decode(c.call('read',path=str(folder/sha/name))['data'])
+            if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('Changed wheel')
+            z.writestr(name,raw)
+    return deliver(c,'environment.zip',buffer.getvalue())
+
+
+def restore(c,paths):
+    if len(paths)!=1:raise ValueError('Attach one trusted environment archive')
+    with zipfile.ZipFile(io.BytesIO(c.attachment(paths[0]))) as z:
+        if sum(x.file_size for x in z.infolist())>256*1024**2:raise ValueError('Archive too large')
+        m=json.loads(z.read('manifest.json'))
+        if m['version']!=list(sys.version_info[:2]) or sorted(z.namelist())!=sorted(['manifest.json',*m['wheels']]):
+            raise ValueError('Incompatible manifest')
+        files=[(name,z.read(name)) for name in m['wheels']]
+        if any(hashlib.sha256(raw).hexdigest()!=m['wheels'][name] for name,raw in files):
+            raise ValueError('Changed package bytes')
+    return install_set(c,files)

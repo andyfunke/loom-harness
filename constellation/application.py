@@ -288,6 +288,8 @@ class Conversation:
             if not arg:raise ValueError('Supply a program')
             result=environment.run_python(self,arg)
             return self.reply(result['stdout'],process=result)
+        if command=='/export-environment':return environment.snapshot(self)
+        if command=='/restore-environment':return self.reply(environment.restore(self,paths))
         if command=='/install-wheels':
             return self.reply(environment.install(self,paths))
         if command=='/environment':
