@@ -74,3 +74,25 @@ rejects(lambda:h.call('infer',binding=old,index=1,operation='chat'))
 h.settings(dict(endpoint=external,model='R',remote=True))
 h.settings(pair)
 print('L04 revocation passed')
+
+
+import tkinter as tk
+from tkinter import ttk
+from desktop import Desktop
+window=tk.Tk()
+window.withdraw()
+try:
+    ui=Desktop(window,c.send,out/'profile')
+    ui.settings()
+    for _ in range(25):
+        window.update()
+        window.after(10)
+    dialog=next(w for w in window.winfo_children() if isinstance(w,tk.Toplevel))
+    saved,review=[w for w in dialog.winfo_children() if isinstance(w,ttk.Combobox)]
+    assert len(saved['values'])==4 and review.get()==external
+    saved.current(0)
+    saved.event_generate('<<ComboboxSelected>>')
+    window.update()
+    assert review.get()==''
+finally:window.destroy()
+print('L05 desktop passed')

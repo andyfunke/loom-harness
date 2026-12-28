@@ -350,6 +350,9 @@ class Desktop:
 
     def settings(self):
         w=self.dialog('Intelligence connection')
+        saved=ttk.Combobox(w,state='readonly',width=61)
+        saved.pack(fill='x',pady=(0,8))
+        choices=[]
         inputs={}
         for k,label in [('endpoint','Endpoint · OpenAI-compatible base URL'),('model','Model'),('secret','API key · Leave blank to keep stored credential')]:
             tk.Label(w,text=label,font=FONT,bg=PAPER,fg=MUTED).pack(anchor='w')
@@ -359,6 +362,40 @@ class Desktop:
         forget=tk.BooleanVar()
         for label,var in [('Allow external transmission and potential provider charges',remote),('Forget stored key',forget)]:
             tk.Checkbutton(w,bg=PAPER,text=label,variable=var).pack(anchor='w')
+        tk.Label(w,text='Optional external chat reviewer · both receive history and attachments',bg=PAPER,fg=MUTED).pack(anchor='w')
+        reviewer=ttk.Combobox(w,state='readonly')
+        reviewer.pack(fill='x')
+        tk.Label(w,text='Paired chat can incur two charges. Saving resets custom routing.',bg=PAPER,fg=MUTED).pack(anchor='w')
+        def inventory(r):
+            if not w.winfo_exists() or not r.get('ok'):return
+            choices[:]=r['models']
+            saved['values']=[x['model']+'   '+x['endpoint'] for x in choices]
+            reviewer['values']=['']+sorted({x['endpoint'] for x in choices if x['locality']=='external'})
+            current=r.get('pair') or {}
+            if current.get('routes',{}).get('chat')=='compare':
+                reviewer.set(current['recipients'][1])
+        def select(_):
+            x=choices[saved.current()]
+            for name,field in inputs.items():
+                field.delete(0,'end')
+                if name!='secret':field.insert(0,x[name])
+            remote.set(x['remote'])
+            forget.set(False)
+            reviewer.set('')
+        saved.bind('<<ComboboxSelected>>',select)
+        def discover(r):
+            if not w.winfo_exists():return
+            if not r.get('ok'):messagebox.showerror('Discovery',r['text'],parent=w)
+            else:self.request('inventory',inventory)
+        def remove():
+            url=inputs['endpoint'].get().strip().rstrip('/')
+            if messagebox.askyesno('Remove connection','Remove all models and the stored credential for '+url+'?',parent=w):
+                self.request('revoke',applied,endpoint=url)
+        actions=tk.Frame(w,bg=PAPER)
+        actions.pack(fill='x',pady=6)
+        ttk.Button(actions,text='Discover on active connection',command=lambda:self.request('discover',discover)).pack(side='left')
+        ttk.Button(actions,text='Remove connection',command=remove).pack(side='right')
+        self.request('inventory',inventory)
         def loaded(r):
             if not w.winfo_exists():return
             cfg=r.get('settings',r)
@@ -371,7 +408,7 @@ class Desktop:
                 self.request('status',self.status)
             else:messagebox.showerror('Settings',r.get('text','Settings were not saved.'))
         def apply():
-            self.request('settings',applied,**{k:v.get() for k,v in inputs.items()},remote=remote.get(),forget=forget.get())
+            self.request('settings',applied,**{k:v.get() for k,v in inputs.items()},remote=remote.get(),forget=forget.get(),check_with=reviewer.get())
             inputs['secret'].delete(0,'end')
         button(w,'Save connection',apply,TEAL,'white').pack(anchor='e',pady=(16,0))
         self.request('settings',loaded)

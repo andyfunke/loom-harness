@@ -59,7 +59,7 @@ class Channel:
                 elif op=='discover':
                     result=dict(ok=True,text='Discovered models',models=h.discover())
                 elif op=='inventory':
-                    result=dict(ok=True,text='Models',models=h.inventory())
+                    result=dict(ok=True,text='Models',models=h.inventory(),pair=h.pair())
                 elif op=='settings':
                     result=dict(ok=True,text='Provider settings',**h.settings(req))
                 else:result=self.app.handle(req)
