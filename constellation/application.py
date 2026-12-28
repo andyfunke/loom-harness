@@ -185,6 +185,9 @@ class Conversation:
                 if operation not in resource['operations']:raise PermissionError('Stale operation')
             result=self.call('infer',messages=messages,**route)
             if grant:
+                if self.call('pair').get('binding')!=pair['binding']:
+                    self.event('intelligence','revoked',dict(ticket=ticket,index=i),before)
+                    raise PermissionError('Grant changed during inference. Reconcile before retrying.')
                 value=result.get('text')
                 answers[i]=value.strip() if isinstance(value,str) else ''
                 observations[i]=intelligence.observe(ticket,operation,messages,resource,value)
