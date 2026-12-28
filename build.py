@@ -22,9 +22,9 @@ for p in runtime.iterdir():
     if p.is_file() and (p.suffix=='.dll' or p.name in ('LICENSE.txt','python.exe','pythonw.exe')):contents['runtime/'+p.name]=p
 for name in ('DLLs','tcl','Lib'):
     for folder,dirs,files in os.walk(runtime/name):
-      dirs[:]=[d for d in dirs if d not in {'site-packages','test','tests','ensurepip','idlelib','turtledemo','__pycache__'}]
+      dirs[:]=[d for d in dirs if d not in {'site-packages','test','tests','idlelib','turtledemo','__pycache__'}]
       for p in (Path(folder)/f for f in files):
-        if not include(p) or {'site-packages','test','tests','ensurepip','idlelib','turtledemo'} & set(p.parts):continue
+        if not include(p) or {'site-packages','test','tests','idlelib','turtledemo'} & set(p.parts):continue
         contents['runtime/'+p.relative_to(runtime).as_posix()]=p
 zip_path=temp/'files.zip'
 with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:

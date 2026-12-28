@@ -176,3 +176,17 @@ interpreter=Path(result['interpreter'])
 assert interpreter.is_file() and interpreter.is_relative_to(h.exports)
 assert send('/environment')['interpreter']==str(interpreter)
 print('L12 managed runtime passed')
+
+
+import zipfile
+wheel=out/'loom_demo-1.0-py3-none-any.whl'
+with zipfile.ZipFile(wheel,'w') as z:
+    z.writestr('loom_demo.py','number=17')
+    z.writestr('loom_demo-1.0.dist-info/WHEEL','Wheel-Version: 1.0\nGenerator: loom\nRoot-Is-Purelib: true\nTag: py3-none-any\n')
+    z.writestr('loom_demo-1.0.dist-info/METADATA','Metadata-Version: 2.1\nName: loom-demo\nVersion: 1.0\n')
+    z.writestr('loom_demo-1.0.dist-info/RECORD','')
+assert not send('/install-wheels',attachments=[str(out/'bad.txt')])['ok']
+installed=send('/install-wheels',attachments=[str(wheel)])
+assert installed['ok'],installed
+assert subprocess.check_output([interpreter,'-I','-B','-c','import loom_demo; print(loom_demo.number)']).strip()==b'17'
+print('L13 offline installation passed')

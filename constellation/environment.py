@@ -32,3 +32,26 @@ def prepare(c):
         execute(c,[c.call('runtimes')['python'],'-I','-B','-m','venv','--without-pip',env],path)
     if not binary.is_file():raise ValueError('Incomplete project environment')
     return binary
+
+
+def install(c,paths):
+    # Local wheelhouse only. No package indexes, build backends or implicit downloads.
+    if not paths or any(Path(p).suffix.lower()!='.whl' for p in paths):
+        raise ValueError('Attach trusted Python wheels including all dependencies')
+    binary=prepare(c)
+    folder=workspace(c)
+    wheels=[]
+    for source in paths:
+        raw=c.attachment(source)
+        stage=folder/hashlib.sha256(raw).hexdigest()
+        if stage.resolve()!=stage:raise PermissionError('Redirected wheel cache')
+        stage.mkdir(exist_ok=True)
+        target=stage/Path(source).name
+        if target.resolve()!=target:raise PermissionError('Redirected wheel')
+        c.call('write',path=str(target),data=base64.b64encode(raw).decode())
+        wheels.append(target)
+    execute(c,[binary,'-I','-B','-m','ensurepip','--default-pip'],folder)
+    result=execute(c,[binary,'-I','-B','-m','pip','--isolated','install','--no-index',
+                      '--no-deps','--disable-pip-version-check',*wheels],folder)
+    execute(c,[binary,'-I','-B','-m','pip','--isolated','check'],folder)
+    return result['stdout']

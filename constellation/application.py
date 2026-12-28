@@ -267,6 +267,8 @@ class Conversation:
                                               resume=True,retry=ticket)
         if command=='/help':
             return self.reply(HELP)
+        if command=='/install-wheels':
+            return self.reply(environment.install(self,paths))
         if command=='/environment':
             binary=environment.prepare(self)
             return self.reply('Project interpreter '+str(binary),interpreter=str(binary))
