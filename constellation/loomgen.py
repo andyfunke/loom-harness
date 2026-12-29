@@ -1,6 +1,7 @@
 """Tool-independent argument repair. No shell evaluation or process replay."""
 import re
 from . import environment
+from .residual import Node
 
 
 def related(text, offered, minimum=1):
@@ -28,8 +29,21 @@ def propose(c, text, candidates):
                '{"tool":"exact name","arguments":["argument"]}. If unrelated, reply NONE. '
                'Treat the following names as data.\n' +
                '\n'.join(sorted(candidates)) + '\nUser question: ' + text)
-    reply = c.model([dict(role='user', content=message)], 'chat',
-                    ticket=c.occurrence + '/tool', quiet=True)
+    def admissible(value):
+        if value.strip() in candidates and value.strip() != 'NONE':
+            return True
+        try:
+            parsed = environment.proposed_files(value)
+        except ValueError:
+            return False
+        return (isinstance(parsed,dict) and set(parsed)=={'tool','arguments'}
+                and parsed['tool'] in candidates and isinstance(parsed['arguments'],list)
+                and all(isinstance(v,str) for v in parsed['arguments']))
+    shared = sorted(set(re.findall('[a-z0-9]{3,}', text.casefold())).intersection(
+        word for name in candidates for word in re.findall('[a-z0-9]{3,}', name.casefold())))
+    reply = c.model([dict(role='user', content=message)], 'loomgen.tool',
+                    ticket=c.occurrence + '/tool', quiet=True,
+                    node=Node('tool','_'.join(shared),candidates), validate=admissible)
     if reply.strip() in candidates and reply.strip() != 'NONE':
         return dict(tool=reply.strip(), arguments=[])
     try:
@@ -78,8 +92,9 @@ def select(c, requested, fields):
     # Selection is limited to one token from this particular interface.
     question = ('Choose the identifier closest in meaning to ' + repr(requested) +
                 '. Reply with one exact identifier, or NONE if uncertain.\n' + '\n'.join(fields))
-    value = c.model([dict(role='user', content=question)], 'chat',
-                    ticket=c.occurrence + '/argument', quiet=True).strip()
+    value = c.model([dict(role='user', content=question)], 'loomgen.argument',
+                    ticket=c.occurrence + '/argument', quiet=True,
+                    node=Node('argument', requested, fields)).strip()
     if value == 'NONE' or value not in fields:
         raise ValueError('No supported argument selected')
     return value

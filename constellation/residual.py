@@ -111,3 +111,82 @@ class Allowance:
                 Run.settle_usage(host,row,dict(usage=dict(input=usage.get('prompt_tokens'),
                                                          output=usage.get('completion_tokens'))))
         self.update(parent,change)
+
+
+def resolve(c, messages, ticket, node=None, validate=None):
+    """Local generation and bounded review are distinct grants under one occurrence."""
+    from . import governer
+    pair = c.call('pair')
+    op = node.operation if node else 'loomgen.proposal'
+    grant = pair.get('routes', {}).get(op, 'local')
+    binding = pair.get('binding')
+    revision = polaris.digest([ticket, op, messages, binding, node.candidates if node else ()])
+    history = []
+
+    def decide(move, reason):
+        request = dict(caller=ticket, revision=revision, phase='loomgen', proposed=move,
+                       options=[] if move == 'hold' else [move], prior=list(history))
+        decision = governer.authorize(request, rule=reason)
+        c.event('intelligence', 'continuation', decision)
+        c.persist()
+        if decision['status'] != 'authorized' or decision['target'] != move:
+            raise ValueError(reason)
+
+    def current():
+        if c.call('pair').get('binding') != binding:
+            raise PermissionError('Grant changed during inference. Reconcile before retrying.')
+
+    results = {}
+    for index in ([1] if grant == 'reviewer' else [0, 1]):
+        if index and (not node or grant == 'local' or (grant=='adaptive' and results)):
+            break
+        if index and not binding:
+            decide('hold', 'Missing reviewer grant')
+        payload = node.packet() if index else messages
+        recipient = 'reviewer' if index else 'local'
+        attempt = polaris.digest([revision, recipient])
+        limits = dict(parent=c.occurrence, ticket=attempt, index=index, binding=binding,
+                      revision=revision, depth=1 if not node else 2 if node.kind=='tool' else 3)
+        route = dict(messages=payload, ticket=ticket, operation=op, limits=limits, silent=True)
+        if index:
+            route.update(binding=binding, index=index)
+        current()
+        decide(recipient, 'Eligible continuation for the current observation')
+        try:
+            response = c.call('infer', **route)
+        except (TimeoutError, ConnectionError):
+            current()
+            if node and not index and grant in ('adaptive','compare'):
+                history.append(dict(recipient=recipient, effect='unavailable'))
+                continue
+            raise
+        current()
+        answer = response.get('text')
+        req = dict(ticket=ticket, revision=revision, recipient=recipient,
+                   operator=op, subject=polaris.digest(answer))
+        valid = isinstance(answer,str) and bool(answer.strip()) and response.get('ok') is not False
+        receipt = dict(req, actual=valid)
+        if valid and node:
+            receipt = node.reader(c.app.effect_reader, None if index else validate)(req.copy(), answer)
+        check = polaris.examine(req,receipt,dict(expected=True,counterexample=False))
+        effect = check['status']
+        history.append(dict(recipient=recipient, effect=effect, subject=req['subject']))
+        c.event('intelligence','observation',dict(ticket=ticket, attempt=attempt, revision=revision,
+                recipient=recipient, effect=effect, elapsed_ms=response.get('elapsed_ms'),
+                usage=response.get('usage'), scope='candidate' if node else 'generation'))
+        c.persist()
+        if effect == 'hold':
+            decide('hold','Missing or stale observation')
+        if effect == 'corresponds':
+            results[index] = answer.strip()
+    current()
+    if not results and node and node.kind == 'tool':
+        decide('decompose','No supported shortlist candidate. Resume local discovery.')
+        return ''
+    if not results:
+        decide('hold','No supported candidate')
+    if len(set(results.values())) > 1:
+        decide('hold','Conflicting candidates require new evidence')
+    decide('rejoin','Return one supported candidate to the original local caller')
+    current()
+    return next(iter(results.values()))

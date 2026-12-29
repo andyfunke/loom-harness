@@ -184,7 +184,10 @@ class Conversation:
         self.event('attachment','read',dict(name=Path(path).name,sha256=sha,bytes=len(raw)))
         return raw
 
-    def model(self,messages,operation=None,ticket=None,*,quiet=False):
+    def model(self,messages,operation=None,ticket=None,*,quiet=False,node=None,validate=None):
+        if node or operation=='loomgen.proposal':
+            from .residual import resolve
+            return resolve(self,messages,ticket or self.occurrence,node,validate)
         before=self.event('intelligence','requested')
         self.persist()
         pair=self.call('pair') if operation else {}
@@ -442,7 +445,8 @@ class Conversation:
                 if candidate is not None:
                     return loomgen.invoke(self,text,candidate,offered)
             turns.insert(0,dict(role='system',content=environment.tool_prompt(offered,text)))
-        response=self.model(turns+[dict(role='user',content=content)],'chat')
+        mode='loomgen.proposal' if self.state.get('agent_tools') else 'chat'
+        response=self.model(turns+[dict(role='user',content=content)],mode)
         if self.state.get('agent_tools') and re.fullmatch(r'(?:<unused\d+>\s*){8,}',response.strip()):
             raise ValueError('Model returned repeated placeholder tokens. No tool was run.')
         if self.state.get('agent_tools'):

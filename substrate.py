@@ -206,6 +206,85 @@ class Host:
             row=self.db.execute('select id,first_url,second_url,grants from pair join current on current.url=first_url').fetchone()
             if not row:return {}
             return dict(binding=row[0],recipients=list(row[1:3]),routes=json.loads(row[3]))
+    def bounded(self,d,key):
+        from constellation import residual
+        limits=d['limits']
+        parent=self.ctx.id
+        index=limits['index']
+        ticket=limits['ticket']
+        if parent!=limits['parent'] or self.pair().get('binding')!=limits['binding']:
+            raise PermissionError('Changed parent or binding')
+        tokens=residual.input_bound(d['messages'])
+        cost=0
+        if index:
+            if (d.get('operation') not in residual.OPERATIONS or not limits['binding']
+                    or d.get('binding')!=limits['binding'] or d.get('index')!=1):
+                raise PermissionError('Missing scoped reviewer binding')
+            recipients=[r for r in self.eligible() if r['role']=='reviewer'
+                        and d['operation'] in r['operations']]
+            if len(recipients)!=1 or tokens>residual.MAX_INPUT:
+                raise PermissionError('No eligible bounded recipient')
+            recipient=recipients[0]
+            cost=residual.price(recipient['details'],residual.MAX_INPUT)
+            approval=getattr(self,'approve_residual',None)
+            packet=dict(parent=parent,revision=limits['revision'],operation=d['operation'],
+                        endpoint=recipient['endpoint'],model=recipient['model'],
+                        messages=json.loads(json.dumps(d['messages'])),maximum_usd=cost,
+                        input_limit=residual.MAX_INPUT,output_limit=residual.MAX_OUTPUT)
+            if not approval or approval(packet) is not True:
+                raise PermissionError('Exact residual and maximum cost require approval')
+            tokens=residual.MAX_INPUT
+        elif 'binding' in d:
+            raise PermissionError('Unexpected local binding')
+        self.check()
+        if self.pair().get('binding')!=limits['binding']:
+            raise PermissionError('Changed grant before reservation')
+        self.allowance.reserve(parent,ticket,index,tokens,limits['depth'],cost)
+        self.event(key,'allowance','reserved',parent=parent,ticket=ticket,index=index,
+                   revision=limits['revision'],input_bound=tokens,maximum_usd=cost)
+        usage=None
+        try:
+            if index:
+                d['deadline']=time.monotonic()+residual.SECONDS
+                d['max_tokens']=residual.MAX_OUTPUT
+            else:
+                d['max_tokens']=4096
+            answer=self.timed_review(d,key) if index else self.provider(d,key)
+            if self.pair().get('binding')!=limits['binding']:
+                raise PermissionError('Changed grant after dispatch')
+            usage=answer.get('usage')
+            if usage and (usage.get('prompt_tokens',0)>tokens or
+                          usage.get('completion_tokens',0)>d['max_tokens']):
+                raise ValueError('Provider exceeded declared usage')
+            return answer
+        finally:
+            self.allowance.settle(parent,ticket,usage)
+
+    def timed_review(self,d,key):
+        """A slow provider cannot extend the parent deadline by trickling bytes."""
+        import queue
+        reply=queue.Queue()
+        context=vars(self.ctx).copy()
+        expired=threading.Event()
+        def worker():
+            vars(self.ctx).update(context)
+            self.ctx.expired=expired
+            try:reply.put((True,self.provider(d,key)))
+            except Exception as exc:reply.put((False,exc))
+        threading.Thread(target=worker,daemon=True).start()
+        try:
+            while time.monotonic()<d['deadline']:
+                self.check()
+                try:
+                    ok,value=reply.get(timeout=max(0,min(.05,d['deadline']-time.monotonic())))
+                except queue.Empty:continue
+                if time.monotonic()>=d['deadline']:break
+                if not ok:raise value
+                return value
+            raise TimeoutError('Residual deadline elapsed')
+        finally:
+            expired.set()
+
     def provider(self,d,key):
         binding=d.get('binding')
         with self.lock:
@@ -224,11 +303,20 @@ class Host:
         if not config['endpoint']:
             raise RuntimeError('No inference provider configured. Choose a resource in Settings.')
         u=self.validate_url(config['endpoint'],config['remote'])
-        conn=(http.client.HTTPSConnection if u.scheme=='https' else http.client.HTTPConnection)(u.hostname,u.port,timeout=90)
+        if d.get('limits') and not d['limits']['index']:
+            self.validate_url(config['endpoint'],False)
+        deadline=d.get('deadline')
+        def remaining():
+            self.check()
+            if deadline is None:return 90
+            left=deadline-time.monotonic()
+            if left<=0:raise TimeoutError('Residual deadline elapsed')
+            return left
+        conn=(http.client.HTTPSConnection if u.scheme=='https' else http.client.HTTPConnection)(u.hostname,u.port,timeout=remaining())
         headers={'Content-Type':'application/json'}
         if config['token']:headers['Authorization']='Bearer '+config['token']
         def request(method,path,data=None):
-            self.check()
+            remaining()
             if binding and self.pair().get('binding')!=binding:raise PermissionError('Changed grant')
             conn.request(method,u.path.rstrip('/')+path,body=data,headers=headers)
             r=conn.getresponse()
@@ -244,16 +332,18 @@ class Host:
             if binding:
                 self.event(key,'inference','dispatch',parent=self.ctx.id,binding=binding,index=d['index'],operation=d.get('operation'),ticket=d.get('ticket'),model=model,host=u.hostname)
             body=dict(model=model,messages=d['messages'],stream=True)
+            if 'max_tokens' in d:body['max_tokens']=d['max_tokens']
             if binding and d.get('structured') and d['index']==1:
                 body['response_format']={'type':'json_object'}
             r=request('POST','/chat/completions',json.dumps(body,ensure_ascii=False).encode())
             self.event(key,'inference','connected',parent=self.ctx.id,status=r.status)
             if 'event-stream' not in r.getheader('Content-Type',''):
                 answer=json.load(r)
+                remaining()
                 return dict(text=answer['choices'][0]['message']['content'],usage=answer.get('usage'))
             parts=[];usage=None;ended=False
             for raw in r:
-                self.check()
+                remaining()
                 if not raw.startswith(b'data:'):continue
                 data=raw[5:].strip()
                 if data==b'[DONE]':ended=True;break
@@ -266,11 +356,13 @@ class Host:
                         self.event(key,'inference','fragment',parent=self.ctx.id,size=len(token))
                         if self.ctx.stream and not d.get('silent'):self.ctx.callback(dict(id=self.ctx.id,partial=True,text=token,ok=True))
                     if item.get('finish_reason')=='stop':ended=True
-            self.check()
+            remaining()
             if not ended or not parts:raise RuntimeError('Incomplete provider stream')
             return dict(text=''.join(parts),usage=usage)
         finally:conn.close()
     def check(self):
+        if getattr(self.ctx,'expired',None) and self.ctx.expired.is_set():
+            raise TimeoutError('Expired review')
         if self.ctx.stop.is_set():raise InterruptedError('Operation cancelled')
     def path(self,p,write=False):
         path=Path(p).resolve()
@@ -298,7 +390,7 @@ class Host:
         if op=='infer':
             started=time.monotonic()
             try:
-                answer=self.provider(d,key)
+                answer=self.bounded(d,key) if 'limits' in d else self.provider(d,key)
             except Exception:
                 self.event(key,op,'uncertain',parent=self.ctx.id,ticket=d.get('ticket'),
                            elapsed_ms=round(1000*(time.monotonic()-started)))
