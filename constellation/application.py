@@ -605,6 +605,11 @@ class Conversation:
                 self.call=self.discovery_call
         if enabled:
             offered=environment.tools(self)
+            if 'gh' in offered and not files and not source:
+                from .repository_fields import lookup
+                result = lookup(self, text, offered)
+                if result is not None:
+                    return result
             shortlist=loomgen.related(text,offered,2) if not files and not turns and not source else []
             if shortlist:
                 candidate=loomgen.propose(self,text,shortlist)
