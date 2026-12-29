@@ -378,13 +378,17 @@ class Desktop:
     def review(self,packet,resolve):
         panel=tk.Frame(self.review_slot,bg=PAPER)
         panel.pack(fill='x')
-        tk.Label(panel,text='Send this identifier request externally? Names may be private.',
+        genesis=packet.get('operation')=='genesis'
+        title=('Run generated software in Ubuntu with your user permissions? Approve only trusted work.'
+               if genesis else 'Send this identifier request externally? Names may be private.')
+        tk.Label(panel,text=title,
                  bg=PAPER,fg=INK,font=HEAD).pack(anchor='w')
         controls=tk.Frame(panel,bg=PAPER)
         controls.pack(side='bottom',fill='x')
         button(controls,'Deny',lambda:resolve(False)).pack(side='right')
         button(controls,'Approve once',lambda:resolve(True),TEAL,'white').pack(side='right')
-        tk.Label(controls,text='Maximum USD '+str(packet['maximum_usd']),bg=PAPER,fg=INK).pack(side='left')
+        if not genesis:
+            tk.Label(controls,text='Maximum USD '+str(packet['maximum_usd']),bg=PAPER,fg=INK).pack(side='left')
         view=tk.Text(panel,height=7,width=1,wrap='char',font=('Consolas',10))
         bar=ttk.Scrollbar(panel,command=view.yview)
         bar.pack(side='right',fill='y')
@@ -616,6 +620,7 @@ def run(send,data_root,host=None):
         active=None
         host.approve_process=approve
         host.approve_residual=lambda packet:approve(packet,True)
+        host.approve_genesis=lambda packet:approve(packet,True)
         root.after(100,poll)
     ui=Desktop(root,send,data_root)
     root.mainloop()

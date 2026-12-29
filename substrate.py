@@ -420,6 +420,9 @@ class Host:
             self.event(key,op,'failed',parent=self.ctx.id,ok=False,reason=type(e).__name__)
             raise
     def execute(self,key,op,d):
+        if op=='genesis':
+            from constellation.genesis_runtime import execute
+            return execute(self,key,**d)
         if op=='runtimes':
             paths=self.runtimes()
             if not d.get('bindings'):return paths
