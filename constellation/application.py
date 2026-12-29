@@ -57,6 +57,7 @@ Send text and attach files to chat. The configured inference resource receives y
  /restore-environment   Load an attached trusted wheel archive
  /python PROGRAM   Approve and execute Python in this project
  /exe PROGRAM   Compile pasted, attached or selected Python into a console EXE
+ /totals   Attach one XLSX sheet with Category, Amount, Unit columns and plain numbers to total locally
  /preview HTML   Export self-contained HTML for local viewing
  /repair-project GOAL   Send a trusted flat Python ZIP to the configured intelligence and test the proposed edit
  /tools   List tools available with approval
@@ -497,6 +498,16 @@ class Conversation:
             if len(matches)!=1 or not arg: raise ValueError('Choose one unambiguous revision.')
             self.state.update(head=matches[0]['id'],pending=None,approved=None)
             return self.reply(matches[0]['content'],revision=matches[0]['id'])
+        if cmd == '/totals' or (paths and re.fullmatch(
+                r'(?:please )?(?:sum|total) (?:the )?amounts? by category'
+                r'(?: and check units before adding)?[.!?]?', command, re.I)):
+            if (cmd == '/totals' and arg) or len(paths) != 1 or Path(paths[0]).suffix.lower() != '.xlsx':
+                raise ValueError('Attach one XLSX worksheet and use /totals without other arguments.')
+            from .totals import workbook
+            source = self.attachment(paths[0])
+            result = environment.deliver(self, 'totals.xlsx', workbook(source))
+            self.event('totals', 'computed', dict(source=digest(source), output=result['artifact']['sha256']))
+            return result
         if cmd=='/preview':
             if paths and (arg or len(paths)!=1):raise ValueError('Use one HTML source')
             html=self.attachment(paths[0]).decode('utf-8-sig') if paths else arg
