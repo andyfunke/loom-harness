@@ -141,7 +141,9 @@ def invoke(c,request,timeout=180,*,offered=None):
 
 
 def deliver(c,name,raw):
-    dest=workspace(c)/(c.occurrence_key+'-'+name)
+    # Keep the full digest in the ledger and use a compact 128-bit file ID.
+    dest=workspace(c)/(c.occurrence_key[:32]+'-'+name)
+    if dest.exists():raise FileExistsError('Export already exists')
     if dest.resolve()!=dest:raise PermissionError('Redirected export')
     c.call('write',path=str(dest),data=base64.b64encode(raw).decode())
     check=base64.b64decode(c.call('read',path=str(dest))['data'])
