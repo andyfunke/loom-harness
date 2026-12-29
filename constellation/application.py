@@ -294,7 +294,7 @@ class Conversation:
                     raise PermissionError('Grant changed during inference. Reconcile before retrying.')
                 value=result.get('text')
                 answers[i]=value
-                observations[i]=intelligence.observe(ticket,operation,messages,resource,value,self.app.effect_reader)
+                observations[i]=intelligence.observe(ticket,operation,messages,resource,value,self.app.effect_reader,validate)
                 observations[i].update(elapsed_ms=result['elapsed_ms'],usage=result.get('usage'),
                     estimated_usd=intelligence.expense(resource['details'],result.get('usage')))
                 self.event('intelligence','observation',dict(binding=pair['binding'],index=i,operation=operation,

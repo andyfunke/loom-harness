@@ -126,7 +126,8 @@ class Host:
                     grants=req.get('routes',{'chat':'compare'})
                     if not isinstance(grants,dict) or not grants or any(v not in ('local','reviewer','compare','adaptive') for v in grants.values()):
                         raise ValueError('Expected explicit operation grants')
-                    if set(grants)-{'chat','hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
+                    from constellation.intelligence import WORKSHOP
+                    if set(grants)-{*WORKSHOP,'chat','hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
                                     'megistus.lower_plan','megistus.lower_code','loomgen.tool','loomgen.argument'}:
                         raise ValueError('Unknown operation grant')
                     self.db.execute('insert into pair values(?,?,?,?)',(uuid.uuid4().hex,url,other,json.dumps(grants)))

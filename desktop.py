@@ -45,10 +45,17 @@ def render(box,text):
             box.insert('end','\n','body')
 
 
+def review_routes(op):
+    if op == 'workshop':
+        from constellation.intelligence import WORKSHOP
+        return dict.fromkeys(WORKSHOP, 'adaptive')
+    return {op:'compare' if op=='chat' else 'adaptive'}
+
+
 def review_settings(operations, input_rate, output_rate, details):
     result={}
     if operations:
-        result['routes']={op:'compare' if op=='chat' else 'adaptive' for op in operations}
+        result['routes']={key:value for op in operations for key,value in review_routes(op).items()}
     if input_rate or output_rate:
         try:
             rates=[float(input_rate),float(output_rate)]
@@ -433,7 +440,10 @@ class Desktop:
                          ('loomgen.argument','Review arguments')]:
             grants[op]=tk.BooleanVar()
             tk.Checkbutton(toggles,text=label,variable=grants[op],bg=PAPER).pack(side='left')
-        tk.Label(w,text='Review uses local first and asks each time. Saving replaces custom routes.',
+        grants['workshop']=tk.BooleanVar()
+        tk.Checkbutton(w,text='Allow one full Workshop ticket per failed local reply to the reviewer (automatic)',
+                       variable=grants['workshop'],bg=PAPER).pack(anchor='w')
+        tk.Label(w,text='Tool reviews ask each time. Saving replaces custom routes.',
                  bg=PAPER,fg=MUTED).pack(anchor='w')
         def details():
             return next((x['details'] for x in choices
@@ -463,7 +473,7 @@ class Desktop:
             if current:
                 reviewer.set(current['recipients'][1])
                 for op,choice in grants.items():
-                    choice.set(current['routes'].get(op)==('compare' if op=='chat' else 'adaptive'))
+                    choice.set(all(current['routes'].get(k)==v for k,v in review_routes(op).items()))
         def select(_):
             x=choices[saved.current()]
             for name,field in inputs.items():

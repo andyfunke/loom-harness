@@ -3,7 +3,11 @@ import json
 from . import polaris, governer
 
 
-def observe(ticket, operation, messages, resource, value, reader=None):
+WORKSHOP = ('daedalus.construct', 'janus.compare', 'hecate.sentences',
+            'megistus.rules', 'megistus.cases')
+
+
+def observe(ticket, operation, messages, resource, value, reader=None, validate=None):
     revision=polaris.digest([operation,messages])
     request=dict(ticket=ticket,revision=revision,recipient=resource['id'],operator=operation,
                  subject=polaris.digest(value))
@@ -12,6 +16,8 @@ def observe(ticket, operation, messages, resource, value, reader=None):
         try:
             parsed=json.loads(value)
             valid=isinstance(parsed,dict) and bool(parsed)
+            if valid and validate is not None:
+                valid=validate(parsed)
         except ValueError:
             valid=False
     finding=polaris.examine(request,dict(request,actual=valid),dict(expected=True,counterexample=False))

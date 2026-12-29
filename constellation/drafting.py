@@ -56,6 +56,8 @@ def commission(c, premise, *, answer=False):
     guide += ('\nReturn only JSON with the exact ticket, structured value, why and next. '
               'For ask include value.question. For rules use prose strings. '
               'Preserve the owner choice. Do not build or stage files.')
+    native = load_script('workshop', factory.skill / 'scripts/workshop.py')
+    rail, _ = native.load_rail(factory.package)
     c.add('user', premise)
 
     def respond(folder, request):
@@ -69,11 +71,31 @@ def commission(c, premise, *, answer=False):
                 data[key] = raw.decode('utf8')
         ticket, op = request['ticket'], request['operator']
         detail = dict(ticket=ticket, op=op, phase='execute', scope='ROOT', revision=folder.name)
+        def valid(reply):
+            if (set(reply) != {'ticket','value','why','next'} or reply['ticket'] != ticket
+                    or not str(reply['why']).strip() or not reply['value']
+                    or reply['next'] not in (*native.TASKS, *native.STOPS)):
+                return False
+            value, nxt = reply['value'], reply['next']
+            if not isinstance(value, dict):
+                return False
+            if 'comparison' in value:
+                if nxt == 'ask':
+                    return False
+                nxt = rail.ARCH
+            previous = data['inputs']['previous']
+            try:
+                rail.validate(op, value, nxt, previous)
+                native.validate_transfer(value, data['inputs'].get('ada_transfer'), op, rail, previous, nxt)
+            except (ValueError, KeyError, TypeError, AttributeError):
+                return False
+            return True
+
         c.event(op, 'dispatch', detail)
         try:
             text = c.model([dict(role='system', content=guide),
                             dict(role='user', content=json.dumps(data, ensure_ascii=False))],
-                           op, ticket, quiet=True)
+                           op, ticket, quiet=True, validate=valid)
             reply = json.loads(text)
             if not isinstance(reply, dict) or set(reply) != {'ticket', 'value', 'why', 'next'} or reply['ticket'] != ticket:
                 raise ValueError('Expected the exact Workshop ticket, value, why and next.')
