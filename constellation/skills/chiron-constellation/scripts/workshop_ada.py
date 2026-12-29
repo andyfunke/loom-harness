@@ -1,5 +1,6 @@
 """Lovelace boundary adapter. Horus owns the journal, Parallax cast and decision receipts."""
 import json
+from governor import successor, fingerprint
 
 
 def canonical(value):
@@ -31,8 +32,8 @@ def joined(value, coverage):
             and witness['expected'] != witness['counterexample'])
 
 
-def intervention(code, value, proposed, rail):
-    if proposed in ('ask','return'):
+def unmet(code, value, proposed, rail):
+    if not isinstance(value,dict) or proposed in ('ask','return'):
         return None
     if proposed == 'draft':
         coverage = value['coverage']
@@ -64,18 +65,6 @@ def validate_transfer(value, transfer, code, rail, previous, nxt):
                 raise ValueError('bind trace_ticket, resolution and a current joined witness before closing')
 
 
-def informed(value, proposed, rail):
-    if not isinstance(value,dict) or not all(isinstance(value.get(k),str) and value[k].strip()
-            for k in ('move','reason','expected','alternative','next_trigger')) or not isinstance(value.get('conflicts'),list):
-        raise ValueError('incomplete semantic judgment')
-    move=value['move']
-    if move=='continue' and not value['conflicts']:
-        return None
-    if move not in (rail.JANUS,rail.HECATE,rail.DAEDALUS):
-        raise ValueError('unresolved conflict or unbound movement')
-    return dict(mode='REVIEW',target=move,proposed=proposed,reason=value['reason'],expected=value['expected'])
-
-
 class Boundary:
     """One synchronous Workshop step. Observe delivery to the adapter, never infer model reasoning."""
 
@@ -85,7 +74,7 @@ class Boundary:
         self.events = []
         self.counsel = None
         self.receipt = None
-        self.trigger = None
+        self.trigger = 'resolve the proposed successor before dispatch' if previous else None
         if code == rail.HECATE:
             self.trigger = 'check explicit unresolved cases before lowering'
         elif code == rail.ARCH:
@@ -146,7 +135,7 @@ class Boundary:
         if code != 'ada.checkpoint' or frame['operator'] != self.code:
             raise ValueError('wrong checkpoint')
         reply = dict(ticket=frame['ticket'], consumed=True, current=True,
-                     policy='Workshop boundary rule', epochal='settled specification',
+                     policy='Governer/v1', epochal='settled specification',
                      imminent=frame['output'])
         if frame['phase'] == 'select':
             branch = frame['read_reference'](frame['branch'])
@@ -159,28 +148,80 @@ class Boundary:
         result = frame['result']
         prior = repeated_comparison(result['value'], self.previous, self.rail.ARCH)
         reason = None
-        if advice['causal'] != 'PASS' or advice['verdict'] == 'FAIL':
+        if advice['causal'] != 'PASS':
             reason = 'Reconcile the missing or conflicting input handoff before retry.'
         elif prior:
             reason = 'Prior blind comparison ' + prior + ' is unchanged. Change the observation or ask the owner.'
         if reason:
             return dict(reply, decision='repeat', counterexample=reason, evidence=reason,
                         next_trigger='changed evidence', reinforcement=False)
-        redirect = intervention(self.code, result['value'], result['continuation'], self.rail)
-        proposed=result['continuation']
-        if not redirect and proposed in ('draft',self.rail.RULES) and self.counsel:
-            judgment=self.counsel(self.ticket,result)
-            reply['judgment']=judgment
-            if judgment.get('move')=='hold':
-                return dict(reply,decision='blocked',evidence=judgment,new_premise=judgment,reinforcement=False)
-            redirect=informed(judgment,proposed,self.rail)
-            if redirect and redirect['target']==self.rail.DAEDALUS and proposed=='draft':
-                redirect['coverage']=result['value']['coverage']
-        if redirect:
-            return dict(reply, decision='accept', redirect=dict(redirect,caller=self.ticket),
-                        evidence=dict(reason=redirect['reason'],reference=advice['reference'],
-                                      next_trigger=redirect['target']), reinforcement=False)
-        return dict(reply, decision='accept', evidence=dict(
-            reference=advice['reference'], causal=advice['causal'], verdict=advice['verdict'],
-            next_trigger=result['continuation'], reason='Input joined. Continue to the named recipient.'),
-            reinforcement=False)
+        proposal = result['continuation']
+        constraint = unmet(self.code, result['value'], proposal, self.rail)
+        observation = None
+        if proposal=='draft' and not constraint and getattr(self,'polaris',None):
+            observation = self.polaris.check(frame,result['value'],self.store)
+            if observation['status']=='contradiction':
+                constraint = dict(mode='TRACE', target=self.rail.DAEDALUS, proposed=proposal,
+                                  reason='The independent recipient contradicted the predicted effect. Reopen the join.',
+                                  coverage=result['value']['coverage'])
+        terminal = proposal in ('return', 'ask')
+        determined = None
+        options = [proposal]
+        if constraint:
+            options = [constraint['target']]
+        elif not terminal:
+            fresh_join = (self.code == self.rail.DAEDALUS and proposal == self.rail.JANUS
+                          and self.previous and isinstance(result['value'],dict)
+                          and self.previous[-1]['operator']==self.rail.JANUS
+                          and isinstance(self.previous[-1]['value'],dict)
+                          and self.previous[-1]['value'].get('coverage')
+                          and joined(result['value'],self.previous[-1]['value']['coverage'])
+                          and not any(x['value'].get('joined') == result['value']['joined']
+                                      for x in self.previous if isinstance(x['value'],dict)))
+            if fresh_join or self.code in (self.rail.RULES, self.rail.ARCH) or proposal == self.rail.ARCH:
+                determined = ('validated new joined witness requires Janus' if fresh_join
+                               else 'registered SpecGen finite step')
+            elif self.code == self.rail.JANUS:
+                options += [self.rail.HECATE, self.rail.DAEDALUS]
+            elif self.code == self.rail.HECATE:
+                options.append(self.rail.JANUS)
+        if advice['trajectory'] == 'TROUGH':
+            determined = None
+        if not self.remaining:
+            options = [x for x in options if x == proposal]
+        if observation and observation['status']=='hold':
+            options=[]
+        question = dict(caller=self.ticket, phase='review', revision=self.revision,
+                        scope=frame['scope'], attempt=frame['attempt'], address=frame['address'],
+                        current=self.code, previous=self.previous, proposed=proposal,
+                        proposal=result['value'], selection=frame.get('selection'),
+                        options=list(dict.fromkeys(options)), parallax=advice,
+                        constraint=constraint, remaining=self.remaining, spent=self.spent,
+                        terminal=terminal, determined=determined, **self.profile)
+        if observation:
+            question['polaris']=observation
+        decision = successor(question, self.counsel)
+        refs = dict(question=self.store('ada.question',question),
+                    disposition=self.store('ada.continuation',decision))
+        if decision['status'] != 'authorized':
+            return dict(reply, decision='blocked', evidence=dict(reason=decision['reason'], **refs),
+                        new_premise=decision['binding'], reinforcement=False)
+        target = decision['target']
+        if 'reply' in decision:
+            judgment = dict(decision['reply']['value'],caller=self.ticket,
+                            revision=self.revision,proposed=proposal)
+            reply['judgment'] = judgment
+            if target != proposal or decision.get('operand'):
+                if not self.remaining:
+                    return dict(reply,decision='blocked',new_premise=decision['binding'],
+                                evidence=dict(reason='intervention limit',**refs),reinforcement=False)
+                instruction = decision.get('operand') or judgment['reason']
+                redirect = dict(mode=(constraint or {}).get('mode','REVIEW'),
+                                target=target, proposed=proposal, caller=self.ticket,
+                                reason=instruction, operand_sha256=fingerprint(instruction),
+                                source=refs['disposition'])
+                if constraint and 'coverage' in constraint:
+                    redirect['coverage'] = constraint['coverage']
+                reply['redirect'] = redirect
+        return dict(reply, decision='accept', evidence=dict(next_trigger=target, **refs),
+                    reinforcement=False)

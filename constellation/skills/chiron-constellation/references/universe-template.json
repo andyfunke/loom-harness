@@ -6,8 +6,8 @@
   "authority": null,
   "doctrine_sha256": "a3a32f140542f62b63aa1d9c774d147689940a3f3561402524e9eb8a1bd6f064",
   "rail_sha256": "b1cb0791025ce0222d67dd70ba0dfd472a71ac3bfd62b905ecdedaa1f56e3dd6",
-  "compendium_sha256": "0e5bb1cabe2f30825d626c556f1f5d3f7a9b2c7b11294c3b4d83947c9e3a6df1",
-  "source_register_sha256": "29855a9fba00b57ce12b9c0fee8332423f310928f8d8072011735ebbdb2e0ef4",
+  "compendium_sha256": "e2eb7ce7b70cc732b726702bf2213fae25181e4501969528ee5b59937077faf5",
+  "source_register_sha256": "262466020f39e06bf99a67b9bd6fd492791c5c8ac576f819003142a7d77a79da",
   "bindings": {
     "chiron-ledgers": {
       "module": "chiron-ledgers",
@@ -90,9 +90,9 @@
       "module": "trismegistus",
       "kind": "actor",
       "repo": "andyfunke/trismegistus",
-      "commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+      "commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
-      "entry_sha256": "f1626f919d92ce33504ca435a11a0a35c9f2878b30a86d97ac162466eb63759a",
+      "entry_sha256": "71b3df9786f9e870a2220627b90018d4c0aef1902c2d36760c990febcd0d9785",
       "host_binding": null,
       "status": "unbound",
       "receipt": null

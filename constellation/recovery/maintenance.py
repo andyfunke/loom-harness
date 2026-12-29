@@ -151,6 +151,7 @@ def run(cls=Repair,qualification=False):
     cli.add_argument('parent',type=Path)
     cli.add_argument('ticket')
     if not qualification:
+        g.worker_options(cli)
         cli.add_argument('--request',required=True)
         cli.add_argument('--resume',action='store_true')
     cli.add_argument('--go',action='store_true')
@@ -179,13 +180,17 @@ def run(cls=Repair,qualification=False):
         require(not work.exists() and not spec.exists(),'use a fresh maintenance ticket')
         with spec.open('xb') as stream:stream.write(base.data)
     host=cls(work,spec,resume,base,request,qualification)
-    (host.run.resume if resume else host.run.run)(1)
+    capacity=1 if qualification else g.configure_workers(host,args)
+    (host.run.resume if resume else host.run.run)(capacity)
     require(host.delivered and host.run.complete,'no qualified delivery')
     write(work/'delivery.json',host.delivered)
     proof=audit(work)
     write(work/'audit.json',proof)
     changed=sorted(k for k,v in base.files.items() if host.delivered['files'].get(k)!=v)
     host.event('QUALIFIED' if qualification else 'DELIVERED',changed=changed,parent=base.binding['journal'])
+    if not qualification:
+        import lightboard_store
+        lightboard_store.settle(host.run,work)
     return host,proof
 
 

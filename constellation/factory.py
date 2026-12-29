@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import queue
+import sys
 import re
 import threading
 import uuid
@@ -38,7 +39,16 @@ class Factory:
         self.skill = Path(resources['skill'])
         self.root = Path(resources['data_root']) / 'jobs'
         self.root.mkdir(parents=True, exist_ok=True)
-        self.dispatch = load_script('dispatch', self.skill / 'scripts/dispatch.py')
+        # Dispatch imports its siblings by name, including during later Horus calls.
+        scripts = (self.skill / 'scripts').resolve()
+        for name in ('telemetry', 'lightboard_link', 'lightboard_store', 'chiron',
+                     'governor', 'run_report', 'rail_activity', 'correspondence'):
+            if name in sys.modules:
+                origin = getattr(sys.modules[name], '__file__', None)
+                if not origin or Path(origin).resolve() != scripts / (name + '.py'):
+                    raise ImportError('Conflicting Constellation module: ' + name)
+        sys.path[:] = [str(scripts), *(path for path in sys.path if path != str(scripts))]
+        self.dispatch = load_script('dispatch', scripts / 'dispatch.py')
         self.modules = self.dispatch.verify(self.package)
         legis = self.package / 'references/patrons/legis/scripts'
         self.slices = load_script('slices', legis / 'slices.py')

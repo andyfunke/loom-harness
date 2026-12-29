@@ -121,6 +121,8 @@ def verify(host,proof):
     require(final['outcome']=='blocked','broken delivered copy')
     write(host.work/'qualification.json',dict(release=False,regression='PASS',observations=host.checks,
           delivered=final,journal=proof['last_line_sha256'],sequence=sequence))
+    import lightboard_store
+    lightboard_store.settle(host.run,host.work,'qualification')
     print('PASS two retained repairs, frozen tests, delivered negative and positive controls')
 
 

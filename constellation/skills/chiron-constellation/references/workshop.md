@@ -18,7 +18,7 @@ The first run materializes the pinned package under runs/package via recovery/ma
 
 ## Default SpecGen rail
 
-Read the installed references/patrons/specgen/README.md for the [return contracts and Parking example](https://github.com/andyfunke/specgen/blob/ac1d54a3cd55062caf2b9639bdddb9c19d540a27/README.md). Each request carries its profile revision, rail revision and required fields. The default first call is Daedalus. Explicit --first janus.compare or --first hecate.sentences retains exploratory Workshop compatibility without the structured draft checks.
+Read the installed references/patrons/specgen/README.md for the [return contracts and Parking example](https://github.com/andyfunke/specgen/blob/ac1d54a3cd55062caf2b9639bdddb9c19d540a27/README.md). Each request carries its profile revision, rail revision and required fields. The default first call is Daedalus. Explicit --first janus.compare or --first hecate.sentences retains exploratory intake. The same successor check applies to all three entries.
 
 Try direct fulfillment. Challenge an alteration with Janus, use Hecate on missing cases and lower retained sentences with Megistus. After each rules ticket supply cases keyed by the same IDs, each a list of positive, adverse and invariant examples. Challenge those cases. Reopen the affected work when a witness changes it. Only final Janus can close the default rail with draft Markdown, coverage mapping feature names and ROOT to rule ID lists, and residuals equal to []. Include every rule ID in the draft. The host must check fidelity and completeness. This checks structure only.
 
@@ -65,7 +65,7 @@ The default route emits draft.md only after a successful exchange audit. Preserv
 
 ## What ran
 
-Workshop binds the registered Horus host. Legis supplies the operator contracts. Each requested step runs beside the construction schedule through Horus perform, accept, record_step and retire. The responding host proposes the next operation. Ordinary selection and review run by Horus's clean-step rule. On the default rail, Lovelace binds the selected branch and reviews finite comparisons, their returns and the Janus challenge after lowering. Horus also calls her on a stalled proposal. These are deterministic ada.checkpoint decisions. Parallax belongs to Lovelace.
+Workshop binds the registered Horus host. Chiron records admission before execution. A rule can settle a determined operation such as a finite comparison. Open successors go through the shared Governer and the registered Lovelace procedure before the next dispatch. An adapter read establishes transport only. Keep the original worker proposal and follow the effective disposition to the recipient.
 
 When a previously blind matrix comes back unchanged, Ada rejects that proposal. Horus returns the counterexample to the same caller in inputs.coaching on a fresh ticket. Read it before replying. Change the observation, present new evidence or ask the owner. An unchanged retry stops without a draft. Rejected proposals stay in native history outside the accepted previous list. Report these as rule decisions. Do not claim a separate Lovelace model call. The single host can play several roles here. This provides no independent corroboration.
 
@@ -81,8 +81,22 @@ Give the user the substantive result, native session path, tickets, what each re
 
 ## Governed Patron handoffs
 
-A proposed finish can return to a Patron. Keep answering live tickets until the process actually stops. A Janus draft covering multiple features needs a concrete shared witness. Supply value.joined with input, path (an array of existing rule IDs touching every feature), expected and counterexample. Without that binding, Ada accepts the proposal as evidence and redirects to Daedalus. Read inputs.ada_transfer and the previous proposal. Trace a real cross-feature transfer with a competing outcome, then challenge it through Janus. Lower all current rules and cases after changed obligations. The closing Janus reply must include trace_ticket pointing to the Daedalus return, resolution, the current joined witness and the example in the draft.
+A proposed finish can return to a Patron. Keep answering live tickets until the process actually stops. A Janus draft covering multiple features needs a concrete shared witness. Supply value.joined with input, path (an array of existing rule IDs touching every feature), expected and counterexample. Without that binding, a draft cannot close. Ada can request the Daedalus trace or hold. Read inputs.ada_transfer and the previous proposal. Trace a real cross-feature transfer with a competing outcome, then challenge it through Janus. Lower all current rules and cases after changed obligations. The closing Janus reply must include trace_ticket pointing to the Daedalus return, resolution, the current joined witness and the example in the draft.
 
 Hecate can report unresolved_cases to challenge a proposed move to rules. Janus can name missing_cases to reopen enumeration. A material owner question always returns to the owner. A finite prediction matrix uses the registered Archimedes procedure. New handoffs preserve the proposed next operation, Ada reference, recipient ticket and actual return. No handoff authorizes a build.
 
-Before proposed lowering or closing, the live file host can issue TICKET-ada.request.json. Read the pinned Lovelace procedure, original authority, prior returns and proposal. Reply to TICKET-ada.reply.json with that request's exact ticket and a value containing move, conflicts (list), reason, expected, alternative and next_trigger. Give one real competing outcome. Distinguish a useful new obligation from paraphrase. Compare joined outcomes against approved and rejected alternatives, even when every ID is present. Continue only if no outstanding conflict remains. Otherwise select a permitted Patron or hold. A return to Janus can correct a mistaken example. Changed obligations still require fresh lowering. Four interventions is a host resource ceiling, never proof of saturation.
+At a semantic crossing the file host emits BINDING.request.json with operator ada.checkpoint. Read the registered procedure and actual branch history. Return BINDING.reply.json with its exact ticket and value containing move, conflicts (list), reason, expected, alternative and next_trigger. Choose continue, hold or a target in options. For requires_change, include operand (the effective new instruction) and delta (the relevant new observation or deciding question). Merely changing a ticket or paraphrasing the prior task cannot justify another dispatch. Read inputs.ada_transfer before acting. Four interventions is a capacity limit.
+
+## Suspended callers
+
+Inspect a held Workshop with python -B skills/chiron-constellation/scripts/audit_session.py SESSION --suspended. Supply new evidence on the same session with the original premise, intake and --resume-observation FILE. This reopens only the undecided successor. Do not replay an uncertain effect. The owner ask path still uses --answer-to and a fresh session.
+
+From the checkout, run python -B recovery/qualify_janus.py PATH_TO_Octrl2 FRESH_OUTPUT to exercise the archived Janus failure, lawful changed operand, explicit suspension and single resumption. This is a controlled replay.
+
+## Opt-in Luna workers
+
+Pass `--luna` to send each Patron request, procedure, guide and its inputs to Codex.
+Each fresh read-only turn records its own ticket and measured usage under the session.
+An invalid Patron value gets the existing correction cycle. A failed transport holds.
+Archimedes, the independent Polaris reader, owner questions and approval retain their normal boundaries.
+Omit the flag for the manual file exchange.

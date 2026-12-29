@@ -51,9 +51,11 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "0c8b0d6502f2384713b0bb167d848181a889c4e0861078b6888aa23616ead03b",
+          "sha256": "6cb944ad824cba768a9d06c09edd65aab2eef82c2c26876647ecd89c3657d5d2",
           "bytes": 29707,
-          "git_blob": "03fa411d97387ebb5ea14f8e254ca39fd9efe5e5"
+          "git_blob": "d799890a92b4a286467d404db4ed9cc6aca0ae15",
+          "repo": "andyfunke/constellation",
+          "commit": "003278b6387e8f670d0dbc2a3e4cc373da3d0d76"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -428,15 +430,15 @@
     },
     "trismegistus": {
       "repo": "andyfunke/trismegistus",
-      "commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+      "commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/trismegistus/PROCEDURE.md",
           "repository_path": "skills/trismegistus/SKILL.md",
-          "sha256": "f1626f919d92ce33504ca435a11a0a35c9f2878b30a86d97ac162466eb63759a",
-          "bytes": 4646,
-          "git_blob": "94c1ca6b39d5271dd6b59b1f2660bdf618122ebf"
+          "sha256": "71b3df9786f9e870a2220627b90018d4c0aef1902c2d36760c990febcd0d9785",
+          "bytes": 6095,
+          "git_blob": "cec488dc60b5ac678d38511513414b29bfd8496e"
         },
         "references/doctrine.md": {
           "path": "references/patrons/trismegistus/references/doctrine.md",
@@ -450,9 +452,9 @@
         "references/trismegistus.md": {
           "path": "references/patrons/trismegistus/references/trismegistus.md",
           "repository_path": "skills/trismegistus/references/trismegistus.md",
-          "sha256": "21a6dff026fb79574746d38706ee8e4e018fc96c7f77755fb5f1df4d2dc3890b",
-          "bytes": 24476,
-          "git_blob": "6e9be89e7ce04bfd4dfeab5146e7b5f931819641"
+          "sha256": "d846a280b67428dfea1d4fc170d16ab50f44f504b343b72c18b4dd6cce1920f5",
+          "bytes": 24429,
+          "git_blob": "1b093dac3e1026fd37ca06fdd22e1d681913b0c0"
         },
         "scripts/index.py": {
           "path": "references/patrons/trismegistus/scripts/index.py",
@@ -1075,5 +1077,12 @@
     "oraclecompiler",
     "specgen"
   ],
-  "supervisor": "horus"
+  "supervisor": "horus",
+  "governer": {
+    "repo": "andyfunke/governer",
+    "commit": "b169ae83953cbe1bd46dc6ffbaf6141b1f12dc71",
+    "repository_path": "governor.py",
+    "sha256": "30024e160fa512eb1e1daccc6ce9769bb10a47628c9cea3a51bb3c96e49803b2",
+    "bytes": 20253
+  }
 }

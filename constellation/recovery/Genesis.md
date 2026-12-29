@@ -1,5 +1,7 @@
 # From approved Workshop draft to local delivery
 
+Genesis supplies measurements and counsel to the [shared Governer through Chiron](AdaQualification.md). Keep examiner, repair and ROOT evidence separate.
+
 **Already have a failure or a patch request?** Follow [Healing](../skills/chiron-constellation/references/healing.md) before starting any new construction. A bound examiner rejection can go to Horus through Ada's explicit `heal` decision. Return copies under the live Flash ticket's patch_stage. Preserve the original failing example for independent re-examination.
 
 Use [genesis.py](genesis.py) directly for new local Python tools. It binds the registered Horus host, builds the Legis input, runs the native central report and delivers a directory of modules. An agent supplies the creative work at live tickets. No custom host, fixture or prewritten responses. For a different runtime use [host binding](../skills/chiron-constellation/references/host-binding.md) and disclose any missing binding.
@@ -72,3 +74,14 @@ Run python3 -B recovery/qualify_recovery.py FreshName against the materialized p
 ## Native recovery handshakes
 
 On both -govern and -intervene replies include ticket again inside value, consumed true after reading the bound request, and evidence naming the observed input, alongside the existing binding and required fields. A reply without these is unbound. Each nested exchange uses the existing Horus receipt ledger with its parent execute ID and exact request and reply references. The audit lists these separately from main AST steps. A passed R.bound checks the reply shape, not independent semantic uptake. Older runs retain parent-only status. Count one R.run per exchange. Contract HOLD rows are not counts of stopped jobs. A rule bypass did not call a worker.
+
+## Luna inbox
+
+With explicit permission to send the approved source, scoped files, procedures and requests to Codex, add
+`--luna` to the go command. Install an authenticated `codex` CLI in the running environment.
+This includes Ada and any permitted child Workshop. The agent returns text copies only.
+The host stages files and retains normal Horus ownership, repair and rollback checks.
+Examination uses a fresh temporary copy of own/ with read-only shell access.
+Review the actual command transcript in the ticket's .luna/return.json alongside the verdict.
+A successful command alone cannot establish coverage. Only use trusted local projects.
+An incomplete .luna directory holds that attempt for reconciliation. Never delete it to retry.

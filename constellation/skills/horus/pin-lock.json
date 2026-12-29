@@ -531,14 +531,14 @@
       "repo": "https://github.com/andyfunke/triple-hecate"
     },
     "trismegistus": {
-      "commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+      "commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
       "files": {
         "SKILL.md": {
-          "bytes": 4646,
-          "git_blob": "94c1ca6b39d5271dd6b59b1f2660bdf618122ebf",
-          "git_commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+          "bytes": 6095,
+          "git_blob": "cec488dc60b5ac678d38511513414b29bfd8496e",
+          "git_commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
           "repo": "trismegistus",
-          "sha256": "f1626f919d92ce33504ca435a11a0a35c9f2878b30a86d97ac162466eb63759a",
+          "sha256": "71b3df9786f9e870a2220627b90018d4c0aef1902c2d36760c990febcd0d9785",
           "source_path": "skills/trismegistus/SKILL.md"
         },
         "SUPERGIT.md": {
@@ -560,11 +560,11 @@
           "source_path": "skills/supergit/references/doctrine.md"
         },
         "references/trismegistus.md": {
-          "bytes": 24476,
-          "git_blob": "6e9be89e7ce04bfd4dfeab5146e7b5f931819641",
-          "git_commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+          "bytes": 24429,
+          "git_blob": "1b093dac3e1026fd37ca06fdd22e1d681913b0c0",
+          "git_commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
           "repo": "trismegistus",
-          "sha256": "21a6dff026fb79574746d38706ee8e4e018fc96c7f77755fb5f1df4d2dc3890b",
+          "sha256": "d846a280b67428dfea1d4fc170d16ab50f44f504b343b72c18b4dd6cce1920f5",
           "source_path": "skills/trismegistus/references/trismegistus.md"
         },
         "scripts/index.py": {
@@ -624,7 +624,7 @@
         "scripts/trismegistus_hash.py": {
           "bytes": 300,
           "git_blob": "37af15ea25b3afd45330a00c257f08066bc5ebd7",
-          "git_commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+          "git_commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
           "repo": "trismegistus",
           "sha256": "a8a2717aadd4d819befd20dd517daf43ed0976c49179aa84546b5b2dc488bcf4",
           "source_path": "skills/trismegistus/scripts/trismegistus_hash.py"
@@ -632,7 +632,7 @@
         "supergit.json": {
           "bytes": 48,
           "git_blob": "25b5b52e5770d7c5081ecc302eafc0851631a6b1",
-          "git_commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
+          "git_commit": "5d6696409c3e6c9725dc4444979ad9da62865b7c",
           "repo": "trismegistus",
           "sha256": "5b2e3b8f5475be08f383a00a5c4d66accadf80287f4ee62561b145346c8cc1fd",
           "source_path": "skills/trismegistus/supergit.json"
