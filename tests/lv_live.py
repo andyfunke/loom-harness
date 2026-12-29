@@ -70,7 +70,8 @@ def frontier(messages, empty):
     prompt = ('Act solely as the next assistant in this synthetic transcript. No tools, '
               'file access or external actions. Respond with the requested proposal only. '
               'Use only supplied evidence. Return NONE if unresolved.\n'+json.dumps(messages))
-    p = subprocess.run(args,cwd=empty,input=prompt.encode(),capture_output=True,timeout=150)
+    p = subprocess.run(args,cwd=empty,input=prompt.encode(),capture_output=True,timeout=150,
+                       creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     events = [json.loads(line) for line in p.stdout.splitlines() if line.strip()]
     if p.returncode:
         raise RuntimeError(str([e.get('message','') for e in events if e['type']=='error'])[:300])

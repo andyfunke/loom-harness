@@ -3,6 +3,20 @@ import lv_live as live
 
 
 class Live(unittest.TestCase):
+    def test_quiet_reviewer(self):
+        from unittest.mock import patch
+        with patch.object(live.shutil,'which',return_value='codex'), \
+             patch.dict(live.os.environ, LV_CHATGPT='live'), \
+             patch.object(live.subprocess,'CREATE_NO_WINDOW',0x08000000,create=True), \
+             patch.object(live.subprocess,'run',side_effect=TimeoutError) as run:
+            with self.assertRaises(TimeoutError):
+                live.frontier([], '.')
+        args, options = run.call_args
+        self.assertIn('read-only',args[0])
+        self.assertTrue(options['capture_output'])
+        self.assertGreater(options['timeout'],0)
+        self.assertEqual(options['creationflags'],0x08000000)
+
     def test_receipt(self):
         ids = set()
         entry = dict(id='r1', request='request', usage={}, text='NONE', provider='gemma')
