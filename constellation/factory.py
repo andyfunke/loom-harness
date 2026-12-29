@@ -1,5 +1,5 @@
 """Local Constellation intake, pinned Horus dispatch and evidence-bearing holds."""
-from concurrent.futures import Future
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 import ast
@@ -83,7 +83,8 @@ class Factory:
         # Dispatch imports its siblings by name, including during later Horus calls.
         scripts = (self.skill / 'scripts').resolve()
         for name in ('telemetry', 'lightboard_link', 'lightboard_store', 'chiron',
-                     'governor', 'run_report', 'rail_activity', 'correspondence'):
+                     'governor', 'run_report', 'rail_activity', 'correspondence',
+                     'dispatch', 'workshop_ada', 'audit_session'):
             if name in sys.modules:
                 origin = getattr(sys.modules[name], '__file__', None)
                 if not origin or Path(origin).resolve() != scripts / (name + '.py'):
@@ -95,6 +96,39 @@ class Factory:
         self.slices = load_script('slices', legis / 'slices.py')
         self.compiler = load_script('legis', legis / 'legis.py')
         self.slots = max(1, int(resources.get('worker_slots', 1)))
+
+    def workshop(self, premise, first, respond, *, consultation=None, answer_to=None):
+        """Run native SpecGen separately from resident construction and its approval."""
+        if not callable(respond):
+            raise ValueError('Missing Workshop transport')
+        if consultation is not None and (not isinstance(consultation, dict) or not consultation.get('ticket')):
+            raise ValueError('Missing consultation ticket')
+        if consultation is None and first != 'daedalus.construct':
+            raise ValueError('Standalone Workshop requires strict Daedalus intake')
+        scripts = (self.skill / 'scripts').resolve()
+        native = load_script('workshop', scripts / 'workshop.py')
+        if answer_to is not None:
+            prior = Path(answer_to).resolve()
+            if (consultation is not None or prior.parent != self.root.resolve()
+                    or not re.fullmatch('workshop-[0-9a-f]{32}', prior.name)):
+                raise ValueError('Invalid Workshop session')
+            premise = native.resume_premise(prior, premise)
+        folder = self.root.resolve() / ('workshop-' + uuid.uuid4().hex)
+        # Native start prints its terminal JSON. Limit capture to this private
+        # module, never process stdout (shared with the desktop protocol).
+        reports = []
+        native.print = reports.append
+        def start(forward):
+            return native.start(self.package, folder, premise, first, forward,
+                                consultation=consultation)
+        result = self._granted(start, respond)
+        if consultation is None:
+            report, = reports
+            result = json.loads(report)
+            if result.get('build') is not False or result.get('workshop') not in native.STOPS:
+                raise ValueError('Unexpected Workshop disposition')
+        write_json(folder / 'result.json', result)
+        return folder
 
     def procedure(self, module):
         item = self.modules[module]
@@ -183,29 +217,35 @@ class Factory:
         elif json.loads((job/'binding.json').read_bytes())!=dict(authority=sha(raw),genesis=p['genesis'],
                                                               program=sha((job/'rail.json').read_bytes())):
             raise ValueError('The original execution binding changed.')
+        def start(forward):
+            adapter = Recipient(self, job, manifest, forward)
+            adapter.run(resume,retry)
+            if not adapter.result:
+                raise RuntimeError('Host lost before terminal evidence. Inspect '+str(job))
+            return adapter.result
+        return self._granted(start, lambda name,*args: (model if name=='model' else event)(*args))
+
+    @staticmethod
+    def _granted(start, handle):
         channel = queue.Queue()
-        def forward(name, *args):
+        def forward(*args):
             future = Future()
-            channel.put((name, args, future))
+            channel.put((args, future))
             return future.result()
-        adapter = Recipient(self, job, manifest, forward)
         # Native Horus workers ask the granting thread for capabilities. No raw host
         # context, credential, or thread-local grant is copied into model code.
-        runner = threading.Thread(target=adapter.run,args=(resume,retry), daemon=True)
-        runner.start()
-        while runner.is_alive() or not channel.empty():
-            try:
-                name, args, future = channel.get(timeout=.1)
-            except queue.Empty:
-                continue
-            try:
-                future.set_result((model if name=='model' else event)(*args))
-            except Exception as exc:
-                future.set_exception(exc)
-        runner.join()
-        if not adapter.result:
-            raise RuntimeError('Host lost before terminal evidence. Inspect '+str(job))
-        return adapter.result
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            runner = pool.submit(start, forward)
+            while not runner.done() or not channel.empty():
+                try:
+                    args, future = channel.get(timeout=.1)
+                except queue.Empty:
+                    continue
+                try:
+                    future.set_result(handle(*args))
+                except Exception as exc:
+                    future.set_exception(exc)
+            return runner.result()
 
 
 class Recipient:
