@@ -167,7 +167,11 @@ def snapshot(c):
 
 def restore(c,paths):
     if len(paths)!=1:raise ValueError('Attach one trusted environment archive')
-    with zipfile.ZipFile(io.BytesIO(c.attachment(paths[0]))) as z:
+    return restore_bytes(c,c.attachment(paths[0]))
+
+
+def restore_bytes(c,raw):
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
         if sum(x.file_size for x in z.infolist())>256*1024**2:raise ValueError('Archive too large')
         m=json.loads(z.read('manifest.json'))
         if m['version']!=list(sys.version_info[:2]) or sorted(z.namelist())!=sorted(['manifest.json',*m['wheels']]):

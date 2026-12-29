@@ -45,6 +45,8 @@ Send text and attach files to chat. The configured inference resource receives y
  /environment   Prepare this conversation's Python environment
  /install-wheels   Install trusted attached Python wheels offline
  /dependencies   Match an attached requirements.txt to attached wheels
+ /share-environment   Share a wheel snapshot with this project
+ /environments   Select a project snapshot in a fresh thread
  /export-environment   Save the registered wheels for another project
  /restore-environment   Load an attached trusted wheel archive
  /python PROGRAM   Approve and execute Python in this project
@@ -338,6 +340,33 @@ class Conversation:
             if not arg:raise ValueError('Supply a program')
             result=environment.run_python(self,arg)
             return self.reply(result['stdout'],process=result)
+        if cmd in ('/share-environment','/environments','/use-environment'):
+            prefix='environment.'+digest(req.get('project','default').encode())+'.'
+            if command=='/share-environment':
+                result=environment.snapshot(self)
+                item=result['artifact']
+                self.call('store',key=prefix+item['sha256'],value=dict(
+                    artifact=item,thread=req.get('thread','main'),packages=sorted(self.state['wheels'])))
+                result['text']='Shared in this project. Use /environments in a new thread. '+item['sha256']
+                return result
+            if command=='/environments':
+                rows=[self.call('load',key=k)['value'] for k in sorted(self.call('list',prefix=prefix)['keys'])]
+                labels=[r['thread']+' '+r['artifact']['sha256'][:12] for r in rows]
+                descriptions=[label+' '+', '.join(row['packages']) for label,row in zip(labels,rows)]
+                return self.reply('\n'.join(descriptions) or 'No shared snapshots. Use /share-environment.',
+                    environments=labels,actions=[action('Restore '+label,'/use-environment '+row['artifact']['sha256'])
+                                                 for label,row in zip(labels,rows)])
+            if cmd!='/use-environment' or not re.fullmatch('[a-f0-9]{64}',arg):
+                raise ValueError('Choose a snapshot with /environments')
+            row=self.call('load',key=prefix+arg)['value']
+            if not row:raise ValueError('Unknown snapshot in this project')
+            if self.state.get('wheels') or (environment.workspace(self)/'venv').exists():
+                raise ValueError('Select a fresh thread to protect the existing environment')
+            raw=base64.b64decode(self.call('read',path=row['artifact']['path'])['data'],validate=True)
+            if digest(raw)!=arg:raise ValueError('Changed environment snapshot')
+            environment.restore_bytes(self,raw)
+            self.event('environment','restored',dict(sha256=arg))
+            return self.reply('Restored snapshot '+arg)
         if command=='/export-environment':return environment.snapshot(self)
         if command=='/restore-environment':return self.reply(environment.restore(self,paths))
         if cmd=='/repair-project':return environment.repair(self,paths,arg)
