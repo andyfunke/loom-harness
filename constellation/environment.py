@@ -28,8 +28,9 @@ class ProcessFailure(RuntimeError):
         super().__init__(prefix + (self.diagnostic or 'Process did not complete'))
 
 
-def execute(c,argv,cwd,timeout=180):
-    result=c.call('process',argv=list(map(str,argv)),cwd=str(cwd),timeout=timeout)
+def execute(c,argv,cwd,timeout=180,*,tool_identity=None):
+    binding={} if tool_identity is None else dict(tool_identity=tool_identity)
+    result=c.call('process',argv=list(map(str,argv)),cwd=str(cwd),timeout=timeout,**binding)
     for key in ('stdout','stderr'):
         result[key]=base64.b64decode(result[key]).decode('utf8','replace')
     c.event('environment','returned',dict(exit=result['exit'],pid=result['pid'],elapsed_ms=result['elapsed_ms']))
@@ -154,7 +155,7 @@ def container_argv(tools,args):
 
 
 def tools(c):
-    return {k:v for k,v in c.call('runtimes').items() if k not in ('docker','podman')}
+    return {k:v for k,v in c.call('runtimes',bindings=True).items() if k not in ('docker','podman')}
 
 
 def tool_prompt(offered,query=""):
@@ -187,13 +188,14 @@ def invoke(c,request,timeout=180,*,offered=None):
     name=request['tool']
     if not isinstance(name,str):raise ValueError('Tool name required')
     name=name.casefold()
-    executable=tools(c).get(name)
-    if offered is not None and offered.get(name)!=executable:
+    binding=tools(c).get(name)
+    if offered is not None and offered.get(name)!=binding:
         raise PermissionError('Tool binding changed during inference')
     args=request['arguments']
-    if not executable or not isinstance(args,list) or not all(isinstance(v,str) for v in args):
+    if not binding or not isinstance(args,list) or not all(isinstance(v,str) for v in args):
         raise PermissionError('Unregistered tool or arguments')
-    return execute(c,[executable,*args],workspace(c),timeout)
+    executable,identity=binding
+    return execute(c,[executable,*args],workspace(c),timeout,tool_identity=identity)
 
 
 def deliver(c,name,raw):

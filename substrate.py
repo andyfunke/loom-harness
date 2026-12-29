@@ -7,6 +7,37 @@ from datetime import datetime, timezone
 def encode(b): return base64.b64encode(b).decode('ascii')
 def decode(s): return base64.b64decode(s,validate=True)
 def digest(b): return hashlib.sha256(b).hexdigest()
+
+def tool_identity(path):
+    stat = path.stat()
+    changed = stat.st_ctime_ns
+    if os.name == 'nt':
+        # Windows st_ctime is creation time. Query FileBasicInfo.ChangeTime
+        # through a shared, metadata-only handle without reading PATH binaries.
+        api = ctypes.windll.kernel32
+        create = api.CreateFileW
+        create.restype = ctypes.c_void_p
+        handle = ctypes.c_void_p(create(str(path), 0, 7, None, 3, 0, None))
+        if handle.value == ctypes.c_void_p(-1).value:
+            raise ctypes.WinError()
+        try:
+            info = (ctypes.c_int64 * 5)()
+            if not api.GetFileInformationByHandleEx(handle, 0, ctypes.byref(info), ctypes.sizeof(info)):
+                raise ctypes.WinError()
+            changed = info[3]
+        finally:
+            api.CloseHandle(handle)
+    return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, changed)
+
+def executable_digest(path, identity):
+    if path.resolve(strict=True) != path or tool_identity(path) != identity:
+        raise PermissionError('Executable changed since selection')
+    with path.open('rb') as source:
+        value = hashlib.file_digest(source, 'sha256').hexdigest()
+    if tool_identity(path) != identity:
+        raise PermissionError('Executable changed during verification')
+    return value
+
 def protect(b, decrypt=False):
     from ctypes import wintypes as w
     class Blob(ctypes.Structure):
@@ -389,7 +420,15 @@ class Host:
             self.event(key,op,'failed',parent=self.ctx.id,ok=False,reason=type(e).__name__)
             raise
     def execute(self,key,op,d):
-        if op=='runtimes':return self.runtimes()
+        if op=='runtimes':
+            paths=self.runtimes()
+            if not d.get('bindings'):return paths
+            # Capture metadata only. Only the selected binary needs a digest.
+            bound={}
+            for name,path in paths.items():
+                try:bound[name]=(path,tool_identity(Path(path)))
+                except OSError:continue
+            return bound
         if op=='pair':return self.pair()
         if op=='resource':
             base=Path(__file__).resolve().parent/'constellation'
@@ -452,7 +491,7 @@ class Host:
             argv=list(argv)
             cwd=self.path(d['cwd'],True)
             runtime=[str(Path(sys.executable).resolve().with_name('python.exe')),'-I','-B','-c','import sys; print(sys.version)']
-            if set(d)-{'argv','cwd','env','stdin','timeout'}:
+            if set(d)-{'argv','cwd','env','stdin','timeout','tool_identity'}:
                 raise ValueError('Unsupported process option')
             timeout=d.get('timeout',60)
             if type(timeout) not in (int,float) or not 0<timeout<=3600:
@@ -462,17 +501,23 @@ class Host:
                    not isinstance(v,str) or '\0' in v for k,v in additions.items()):
                 raise ValueError('Invalid process environment')
             data=decode(d.get('stdin',''))
-            if argv!=runtime or cwd!=self.exports or additions or data:
+            if argv!=runtime or cwd!=self.exports or additions or data or 'tool_identity' in d:
                 approve=getattr(self,'approve_process',None)
                 if not approve:raise PermissionError('Process grant required')
                 executable=Path(argv[0]).resolve(strict=True)
                 if executable.suffix.lower()!='.exe':raise PermissionError('Executable required')
+                if 'tool_identity' in d and executable!=Path(argv[0]):
+                    raise PermissionError('Executable changed since selection')
+                identity=d['tool_identity'] if 'tool_identity' in d else tool_identity(executable)
+                fingerprint=executable_digest(executable,identity)
                 argv[0]=str(executable)
                 if not additions:
                     additions=self.process_profile(executable)
                 request=dict(argv=argv.copy(),cwd=str(cwd),env=additions.copy(),timeout=timeout,
-                             input_bytes=len(data),input_sha256=digest(data))
+                             input_bytes=len(data),input_sha256=digest(data),executable_sha256=fingerprint)
                 if approve(request) is not True:raise PermissionError('Process grant required')
+                if executable_digest(executable,identity)!=fingerprint:
+                    raise PermissionError('Executable changed during approval')
             self.check()
             return launch(argv,cwd,self.ctx.stop,
                 lambda pid:self.event(key,'process','started',pid=pid,parent=self.ctx.id),
