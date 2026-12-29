@@ -1,5 +1,6 @@
 """Loom desktop. The local payload supplies all application actions."""
 import json
+import math
 import os
 from pathlib import Path
 import queue
@@ -42,6 +43,21 @@ def render(box,text):
             for n,s in enumerate(line.split('**')):
                 box.insert('end',s,'strong' if n%2 else 'body')
             box.insert('end','\n','body')
+
+
+def review_settings(operations, input_rate, output_rate, details):
+    result={}
+    if operations:
+        result['routes']={op:'compare' if op=='chat' else 'adaptive' for op in operations}
+    if input_rate or output_rate:
+        try:
+            rates=[float(input_rate),float(output_rate)]
+        except ValueError:
+            raise ValueError('Supply both input and output rates in USD per million tokens.')
+        if not all(math.isfinite(n) and n>=0 for n in rates) or not math.isfinite(sum(rates)*1024):
+            raise ValueError('Use finite nonnegative token rates.')
+        result['capabilities']=dict(details,usd_per_million_input=rates[0],usd_per_million_output=rates[1])
+    return result
 
 
 class Desktop:
@@ -126,6 +142,8 @@ class Desktop:
         button(composer,'Clear',self.clear,'white',MUTED).pack(side='left')
         self.actions=tk.Frame(content,bg=PAPER)
         self.actions.pack(fill='x',side='bottom',pady=8)
+        self.review_slot=tk.Frame(content,bg=PAPER)
+        self.review_slot.pack(fill="x")
         log=tk.Frame(content,bg=PAPER)
         log.pack(fill='both',expand=True)
         box=self.box=tk.Text(log,wrap='word',font=FONT,bg=PAPER,fg=INK,relief='flat',highlightthickness=0,
@@ -357,6 +375,25 @@ class Desktop:
         tk.Label(w,text=title,bg=PAPER,fg=INK,font=('Segoe UI Semibold',15)).pack(anchor='w',pady=(0,15))
         return w
 
+    def review(self,packet,resolve):
+        panel=tk.Frame(self.review_slot,bg=PAPER)
+        panel.pack(fill='x')
+        tk.Label(panel,text='Send this identifier request externally? Names may be private.',
+                 bg=PAPER,fg=INK,font=HEAD).pack(anchor='w')
+        controls=tk.Frame(panel,bg=PAPER)
+        controls.pack(side='bottom',fill='x')
+        button(controls,'Deny',lambda:resolve(False)).pack(side='right')
+        button(controls,'Approve once',lambda:resolve(True),TEAL,'white').pack(side='right')
+        tk.Label(controls,text='Maximum USD '+str(packet['maximum_usd']),bg=PAPER,fg=INK).pack(side='left')
+        view=tk.Text(panel,height=7,width=1,wrap='char',font=('Consolas',10))
+        bar=ttk.Scrollbar(panel,command=view.yview)
+        bar.pack(side='right',fill='y')
+        view.configure(yscrollcommand=bar.set)
+        view.pack(fill='x')
+        view.insert('end',json.dumps(packet,ensure_ascii=True,indent=2))
+        view.configure(state='disabled')
+        return panel.destroy
+
     def settings(self):
         w=self.dialog('Intelligence connection')
         saved=ttk.Combobox(w,state='readonly',width=61)
@@ -371,18 +408,56 @@ class Desktop:
         forget=tk.BooleanVar()
         for label,var in [('Allow external transmission and potential provider charges',remote),('Forget stored key',forget)]:
             tk.Checkbutton(w,bg=PAPER,text=label,variable=var).pack(anchor='w')
-        tk.Label(w,text='Optional external chat reviewer · both receive history and attachments',bg=PAPER,fg=MUTED).pack(anchor='w')
+        rates=tk.Frame(w,bg=PAPER)
+        rates.pack(fill='x')
+        tk.Label(rates,text='Reviewer USD per million tokens',bg=PAPER,fg=INK).pack(side='left')
+        prices=[]
+        for label in ('Input','Output'):
+            tk.Label(rates,text=label,bg=PAPER).pack(side='left',padx=6)
+            entry=ttk.Entry(rates,width=10)
+            entry.pack(side='left')
+            prices.append(entry)
+        tk.Label(w,text='Optional HTTPS reviewer for a local model',bg=PAPER,fg=MUTED).pack(anchor='w')
         reviewer=ttk.Combobox(w,state='readonly')
         reviewer.pack(fill='x')
-        tk.Label(w,text='Paired chat can incur two charges. Saving resets custom routing.',bg=PAPER,fg=MUTED).pack(anchor='w')
+        toggles=tk.Frame(w,bg=PAPER)
+        toggles.pack(fill='x')
+        grants={}
+        for op,label in [('chat','Share full chat and files'),('loomgen.tool','Review tool names'),
+                         ('loomgen.argument','Review arguments')]:
+            grants[op]=tk.BooleanVar()
+            tk.Checkbutton(toggles,text=label,variable=grants[op],bg=PAPER).pack(side='left')
+        tk.Label(w,text='Review uses local first and asks each time. Saving replaces custom routes.',
+                 bg=PAPER,fg=MUTED).pack(anchor='w')
+        def details():
+            return next((x['details'] for x in choices
+                         if x['model']==inputs['model'].get().strip()
+                         and x['endpoint']==inputs['endpoint'].get().strip().rstrip('/')), {})
+        def refresh_prices(*_):
+            rates=details()
+            for entry,name in zip(prices,('input','output')):
+                entry.delete(0,'end')
+                entry.insert(0,str(rates.get('usd_per_million_'+name,'')))
+        identities=w.identities=[]
+        for key in ('endpoint','model'):
+            identity=tk.StringVar()
+            inputs[key].configure(textvariable=identity)
+            identity.trace_add('write',refresh_prices)
+            identities.append(identity)
+        def clear_grants(_=None):
+            for choice in grants.values():choice.set(False)
+        reviewer.bind('<<ComboboxSelected>>',clear_grants)
         def inventory(r):
             if not w.winfo_exists() or not r.get('ok'):return
             choices[:]=r['models']
             saved['values']=[x['model']+'   '+x['endpoint'] for x in choices]
             reviewer['values']=['']+sorted({x['endpoint'] for x in choices if x['locality']=='external'})
             current=r.get('pair') or {}
-            if current.get('routes',{}).get('chat')=='compare':
+            refresh_prices()
+            if current:
                 reviewer.set(current['recipients'][1])
+                for op,choice in grants.items():
+                    choice.set(current['routes'].get(op)==('compare' if op=='chat' else 'adaptive'))
         def select(_):
             x=choices[saved.current()]
             for name,field in inputs.items():
@@ -391,6 +466,8 @@ class Desktop:
             remote.set(x['remote'])
             forget.set(False)
             reviewer.set('')
+            clear_grants()
+            refresh_prices()
         saved.bind('<<ComboboxSelected>>',select)
         def discover(r):
             if not w.winfo_exists():return
@@ -411,13 +488,25 @@ class Desktop:
             for k in ['endpoint','model']:
                 if not inputs[k].get():inputs[k].insert(0,cfg.get(k,''))
             remote.set(bool(cfg.get('remote')))
+            refresh_prices()
         def applied(r):
             if r.get('ok'):
                 if w.winfo_exists():w.destroy()
                 self.request('status',self.status)
             else:messagebox.showerror('Settings',r.get('text','Settings were not saved.'))
+        warning=tk.Label(w,bg=PAPER,fg='#a23523')
+        warning.pack(anchor='w')
         def apply():
-            self.request('settings',applied,**{k:v.get() for k,v in inputs.items()},remote=remote.get(),forget=forget.get(),check_with=reviewer.get())
+            selected=[op for op,var in grants.items() if var.get()]
+            try:
+                if bool(reviewer.get())!=bool(selected):
+                    raise ValueError('Choose both a reviewer and its allowed operations, or clear both.')
+                options=review_settings(selected,prices[0].get().strip(),prices[1].get().strip(),details())
+            except ValueError as e:
+                warning.configure(text=str(e))
+                return
+            self.request('settings',applied,**{k:v.get() for k,v in inputs.items()},remote=remote.get(),
+                         forget=forget.get(),check_with=reviewer.get(),**options)
             inputs['secret'].delete(0,'end')
         button(w,'Save connection',apply,TEAL,'white').pack(anchor='e',pady=(16,0))
         self.request('settings',loaded)
@@ -481,17 +570,41 @@ def run(send,data_root,host=None):
     root=tk.Tk()
     if host is not None:
         prompts=queue.Queue()
-        def approve(request):
+        def approve(request,residual=False):
             answer=queue.Queue(1)
             stop=host.ctx.stop
-            prompts.put((request,answer,stop))
+            prompts.put((request,answer,stop,residual))
             while not stop.is_set():
                 try:return answer.get(timeout=.1)
                 except queue.Empty:pass
             return False
         def poll():
+            nonlocal active
             try:
-                request,answer,stop=prompts.get_nowait()
+                if active:
+                    if active['stop'].is_set() or ui.pending.get(active['parent'])!=ui.cwd:
+                        active['resolve'](False)
+                    return
+                request,answer,stop,residual=prompts.get_nowait()
+                if residual:
+                    parent=request['parent']
+                    if stop.is_set() or ui.pending.get(parent)!=ui.cwd:
+                        answer.put(False)
+                        return
+                    slot=dict(stop=stop,parent=parent)
+                    def resolve(allowed):
+                        nonlocal active
+                        if active is not slot:return
+                        active=None
+                        answer.put(allowed is True and not stop.is_set() and ui.pending.get(parent)==ui.cwd)
+                        slot['close']()
+                    slot['resolve']=resolve
+                    try:slot['close']=ui.review(request,resolve)
+                    except Exception:
+                        answer.put(False)
+                        raise
+                    active=slot
+                    return
                 if not stop.is_set():
                     details=json.dumps(request,ensure_ascii=True,indent=2)
                     answer.put(messagebox.askyesno('Allow one local process?',
@@ -500,7 +613,9 @@ def run(send,data_root,host=None):
                         parent=root,default='no'))
             except queue.Empty:pass
             finally:root.after(100,poll)
+        active=None
         host.approve_process=approve
+        host.approve_residual=lambda packet:approve(packet,True)
         root.after(100,poll)
-    Desktop(root,send,data_root)
+    ui=Desktop(root,send,data_root)
     root.mainloop()
