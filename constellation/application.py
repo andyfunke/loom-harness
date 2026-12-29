@@ -513,6 +513,8 @@ class Conversation:
             html=self.attachment(paths[0]).decode('utf-8-sig') if paths else arg
             if not html and self.branch():html=self.branch()[-1]['content']
             if not html:raise ValueError('Select or paste self-contained HTML')
+            from .preview_assets import check_embedded
+            check_embedded(html)
             result=environment.deliver(self,'preview.html',html.encode())
             result['text']='Open this local preview only if you trust its scripts. '+Path(result['artifact']['path']).as_uri()
             return result
