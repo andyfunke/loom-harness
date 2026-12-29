@@ -36,6 +36,9 @@ class Node:
     def reader(self, independent=None, validate=None):
         def read(request, value):
             valid = validate(value) if validate else self.accepts(value)
+            # An identifier alone cannot repair a malformed structured draft.
+            if valid is None:
+                return dict(request, actual=False, reviewable=False)
             if valid and independent:
                 return independent(request, value)
             return dict(request, actual=bool(valid))
@@ -175,6 +178,8 @@ def resolve(c, messages, ticket, node=None, validate=None):
                 recipient=recipient, effect=effect, elapsed_ms=response.get('elapsed_ms'),
                 usage=response.get('usage'), scope='candidate' if node else 'generation'))
         c.persist()
+        if isinstance(receipt, dict) and receipt.get('reviewable') is False:
+            decide('hold', 'Identifier review cannot repair the draft')
         if effect == 'hold':
             decide('hold','Missing or stale observation')
         if effect == 'corresponds':
