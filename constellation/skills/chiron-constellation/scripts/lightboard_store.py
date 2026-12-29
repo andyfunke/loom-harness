@@ -218,7 +218,7 @@ def settle(run, work, disposition="delivery"):
     proof = audit(folder)
     delivered = json.loads(delivery)
     witnesses = [e["reply"] for e in proof["exchanges"] if e["operator"] == "horus.deliver"]
-    if len(witnesses) != 1 or proof["interrupted"] or proof["suspended"]:
+    if len(witnesses) != 1 or proof.get("interrupted") or proof.get("suspended"):
         raise Withheld("missing terminal handoff")
     reply = (folder/"refs"/witnesses[0]).read_bytes()
     if digest(reply) != witnesses[0] or json.loads(reply)["value"] != delivered or not delivered.get("files"):
@@ -274,8 +274,11 @@ def handoff(work, expected, reader):
     if set(expected) != {"root", "draft"}:
         raise Withheld("require root and draft digest")
     with closing(acquire(folder, resume=True)) as board:
+        state = json.loads((folder/"run.json").read_bytes())
+        if state.get("suspended") or state.get("active") or state.get("deferred"):
+            raise Withheld("unfinished Workshop")
         proof = audit(folder)
-        if proof["interrupted"] or proof["suspended"] or not proof["exchanges"]:
+        if proof.get("interrupted") or proof.get("suspended") or not proof["exchanges"]:
             raise Withheld("no final draft")
         last = proof["exchanges"][-1]
         raw = (folder/"refs"/last["reply"]).read_bytes()

@@ -1,7 +1,5 @@
 # Bind Legis to the acting host
 
-Enter through Chiron before choosing a manifest or taking a discretionary action. Supply only granted handlers to `chiron.admit` and consume the result through `chiron.realize` with durable recording. Pass `chiron_capability` to `dispatch.bind` to narrow native actor grants. A commissioned manifest fixes the entry by rule. Open host choices still require counsel. See [bindings and qualification](../../../recovery/AdaQualification.md).
-
 **After Workshop approval and go** use the [built-in Genesis host](../../../recovery/Genesis.md) for new local Python applications. Map approved rules to feature cards and serve live requests. The host supplies construction, recovery and delivery. Do not write a replacement adapter for this route.
 
 Use [Workshop](workshop.md) for an unsettled premise. The construction interface below takes an approved population. The [Workshop transport](../scripts/workshop.py) is a working example of supplying intelligence through the registered host. Never emulate a run by calling the worker functions directly.

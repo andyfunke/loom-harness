@@ -6,7 +6,6 @@ import queue
 import re
 import sys
 import threading
-import telemetry
 import lightboard_link
 from pathlib import Path
 
@@ -41,9 +40,6 @@ def verify(package):
     if hashlib.sha256((REF/'pantheon-rail.json').read_bytes()).hexdigest() != template['rail_sha256']:
         raise ValueError('changed routing contracts')
     standing_rules(template)
-    from governor import verified_source, PIN
-    if verified_source()[1] != PIN:
-        raise ValueError('restart with the pinned Governer')
     modules = json.loads(raw)['skills']
     if modules.keys() != template['bindings'].keys() or modules.keys() != index['modules'].keys():
         raise ValueError('inconsistent installation')
@@ -96,19 +92,7 @@ def bind(package, manifest, workspace, actors, **host):
     path = patrons/'horus/scripts/legis_host.py'
     scope = {'__file__':str(path), '__name__':'chiron_horus'}
     exec(compile(path.read_bytes(),str(path),'exec'),scope)
-    import chiron
     bindings = dict(actors)
-    # A host invoking bind already chose an explicit manifest. An open route
-    # choice must be settled at the host before that manifest is submitted.
-    name = manifest['commission']
-    admission = chiron.admit(manifest['execution'], manifest['authority'], name,
-                             {name: manifest}, rule='explicit commissioned manifest')
-    if host.get('resume'):
-        prior = json.loads((Path(workspace)/'run.json').read_bytes()).get('chiron')
-        if prior:
-            raw = (Path(workspace)/'refs'/prior['sha256']).read_bytes()
-            if hashlib.sha256(raw).hexdigest()!=prior['sha256'] or json.loads(raw)!=admission:
-                raise ValueError('changed Chiron admission on resume')
 
     def invoke(actor, code, frame):
         if actor=='chiron-constellation':
@@ -124,42 +108,22 @@ def bind(package, manifest, workspace, actors, **host):
             frame['commit'] = profile.get('commit', module['commit'])
         if not callable(bindings.get(actor)):
             raise scope['Hold']('unbound recipient '+actor)
-        # Horus has already selected this occurrence. The host can withhold a
-        # capability but cannot silently replace its recipient or instruction.
+        def deliver():
+            return bindings[actor](code, frame)
+        if not board:
+            return deliver()
         action = dict(actor=actor, operator=code, phase=frame['phase'],
                       scope=frame.get('scope'), address=frame.get('address'),
                       attempt=frame.get('attempt'), inputs=frame.get('inputs'))
         from copy import deepcopy
-        frozen = deepcopy(action)
-        allowed = not capability or capability(action.copy())
-        def receive_action(value):
-            return chiron.admit(frame['ticket'], frame['revision'], code,
-                                {code:value} if allowed else {}, phase=frame['phase'],
-                                parent=admission['decision']['binding'],
-                                rule='Horus selected registered actor and operation')
-        if board and allowed:
-            try:
-                packet = board.checkpoint("dispatch."+frame["phase"],frame["revision"],
-                                          frozen,action,receive_action,ticket=frame["ticket"])
-            except lightboard_link.Withheld as error:
-                raise scope["Hold"](str(error)) from error
-        else:
-            packet = receive_action(action)
-        def bind_effect(packet):
-            reference = bound.put('chiron.action',packet)
-            with bound.lock:
-                bound.state.setdefault('chiron_actions',{}).setdefault(
-                    frame['ticket'],{})[frame['phase']] = reference
-                if not allowed:
-                    bound.save()
         try:
-            with lightboard_link.scope(board, frame, actor, commission=board.receipt["root"] if board else None):
-                return chiron.realize(packet, {code:lambda _action,_operand: telemetry.observe(
-                    bound, frame, lambda: bindings[actor](code,frame))},bind_effect)
-        except (chiron.Withheld, lightboard_link.Withheld) as exc:
+            board.checkpoint("dispatch."+frame["phase"],frame["revision"],
+                             deepcopy(action),action,lambda value: value,ticket=frame["ticket"])
+            with lightboard_link.scope(board, frame, actor, commission=board.receipt["root"]):
+                return deliver()
+        except lightboard_link.Withheld as exc:
             raise scope['Hold'](str(exc)) from exc
 
-    capability = host.pop('chiron_capability', None)
     import lightboard_store
     supplied = host.pop('lightboard', None)
     board = lightboard_store.acquire(workspace, supplied=supplied, resume=host.get('resume'),
@@ -167,29 +131,17 @@ def bind(package, manifest, workspace, actors, **host):
     if board and supplied is None:
         import weakref
         weakref.finalize(invoke, board.close)
-    bound = None
-    from run_report import reporting
-    runner = reporting(scope['Run'])
-    governor = host.pop('governor', None)
-    if governor is not None:
-        from governor import governed
-        runner = governed(runner, governor, scope['Hold'])
-    if manifest.get('execution')=='workshop':
-        # Retry only atomic checkpoint persistence, never the worker or its effects.
-        class WorkshopRun(runner):
-            def passes(self, frame, result):
-                # A clean return establishes execution, not discretion to advance.
-                return (result.get('continuation') == 'archimedes.distinguish'
-                        and super().passes(frame, result))
+    runner = scope["Run"]
+    if not board:
+        bound = runner(patrons,manifest,workspace,invoke,standing_rules=rules,**host)
+        bound.lightboard = None
+        return bound
 
-            def save(self):
-                import time
-                for attempt in range(9):
-                    try:return super().save()
-                    except PermissionError:
-                        if attempt==8:raise
-                        time.sleep(min(.02*2**attempt,.5))
-        runner=WorkshopRun
+    import chiron
+    name = manifest['commission']
+    admission = chiron.admit(manifest['execution'], manifest['authority'], name,
+                             {name: manifest}, rule='explicit commissioned manifest')
+
     def launch(selected, operand):
         nonlocal bound
         bound = run = runner(patrons,selected,workspace,invoke,standing_rules=rules,**host)
@@ -281,7 +233,7 @@ class Line:
         def receive(message):
             for reference, body in message.get('records', {}).items():
                 self.keep(reference, body)
-            return telemetry.normalize(message.get('reply'), message)
+            return message.get('reply')
         return lightboard_link.perform("transport.reply", dict(actor=actor, code=code, frame=frame),
                                        lambda data: self._wait(data, activity), reader=receive)
 
@@ -290,14 +242,8 @@ class Line:
         while True:
             message = inbox.get()
             if message is None:
-                raise self.errors()['Uncertain']('the host channel closed in ' + data["code"])
-            if 'skill' in message and 'reply' not in message:
-                telemetry.skill(message['skill'])
-                if not any(k in message for k in ('activity', 'inference', 'busy', 'limit')):
-                    continue
-            if 'inference' in message:
-                telemetry.inference(message['inference'])
-            elif 'activity' in message:
+                raise self.errors()['Uncertain']('the host channel closed in ' + data['code'])
+            if 'activity' in message:
                 activity(message['activity'])
             elif 'busy' in message:
                 raise self.errors()['Busy']()

@@ -6,9 +6,22 @@ from types import SimpleNamespace
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from loom import Channel
-from constellation.factory import Recipient, sha, write_json
+from constellation.factory import Recipient, sha, write_json, verify_emission
 
 out = Path(sys.argv[1]).resolve()
+out.mkdir(parents=True, exist_ok=True)
+emitted = out / 'emission.py'
+expected = b'x = 2\n'
+emitted.write_bytes(expected.replace(b'\n', b'\r\n') if sys.platform == 'win32' else expected)
+verify_emission(emitted, sha(expected))
+assert emitted.read_bytes() == expected
+emitted.write_bytes(b'x = 3\n')
+try:
+    verify_emission(emitted, sha(expected))
+except ValueError as error:
+    assert 'digest mismatch' in str(error)
+else:
+    raise AssertionError('Accepted altered CodeGen bytes')
 channel = Channel(out)
 host = channel.host
 host.ctx.id = 'probe'

@@ -298,13 +298,13 @@ def action(name, payload, *, required=None, reader=None):
     return perform(name, payload, None, required=required, reader=reader)
 
 
-def exchange(operation, request, callback):
+def exchange(operation, request, callback, *, accept=lambda reply: reply):
     if current() is None:
-        return callback(request)
+        return accept(callback(request))
     def receive(reply):
         if not isinstance(reply, dict) or reply.get("ticket") != request["ticket"]:
             raise ValueError("unbound reply")
-        return reply
+        return accept(reply)
     if not request.get("ticket"):
         raise Withheld("missing request ticket")
     board,frame,_ = current()

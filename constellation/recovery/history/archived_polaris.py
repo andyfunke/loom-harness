@@ -15,7 +15,7 @@ def digest(value):
 
 
 def _instrument():
-    source = Path(__file__).resolve().parents[2] / 'horus/scripts/parallax.py'
+    source = Path(__file__).resolve().parents[2] / 'skills/horus/scripts/parallax.py'
     data = source.read_bytes()
     if hashlib.sha256(data).hexdigest() != 'd8fe8abfec5ff7ff7781c3f64a15a80677dd2d308bcd9b294d44ffcc26115c4f':
         raise ValueError('changed Parallax source')

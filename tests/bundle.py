@@ -5,7 +5,7 @@ from types import ModuleType
 
 root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-from constellation.factory import Factory
+from constellation.factory import Factory, load_script
 
 skill = root / 'constellation/skills/chiron-constellation'
 scripts = skill / 'scripts'
@@ -29,7 +29,11 @@ sys.path.insert(0, str(shadow))
 sys.path.append(str(scripts))
 factory = Factory(resources)
 assert factory.modules and factory.procedure('horus')
-for name in ('telemetry', 'lightboard_link', 'chiron', 'governor'):
+# The pinned dispatcher now defers telemetry to its swarm transport.
+transport = load_script('swarm', scripts / 'swarm.py')
+assert transport.telemetry is sys.modules['telemetry']
+assert 'governor' not in sys.modules
+for name in ('telemetry', 'lightboard_link', 'chiron'):
     assert Path(sys.modules[name].__file__).resolve() == scripts / (name + '.py')
 assert Factory(resources).modules == factory.modules
 assert sys.path.count(str(scripts)) == 1

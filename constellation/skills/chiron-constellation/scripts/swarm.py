@@ -1,6 +1,7 @@
 """Opt-in Luna transport. The caller still owns validation and continuation."""
 import json
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -9,6 +10,14 @@ import chiron
 import telemetry
 
 MODEL = 'gpt-6-luna'
+
+
+def turn_usage(turn):
+    raw = dict(turn.get('usage') or {})
+    for key, alias in [('cached_input_tokens','cached'),('reasoning_output_tokens','reasoning')]:
+        if key in raw:
+            raw[alias] = raw[key]
+    return telemetry.usage(raw)
 
 
 def decode(proc, ticket, binding, examine):
@@ -22,21 +31,20 @@ def decode(proc, ticket, binding, examine):
         raise ValueError('incomplete Luna turn')
     items = [e['item'] for e in rows('item.completed')]
     commands = [i for i in items if i['type'] == 'command_execution']
-    if bool(commands) != examine or any(i['type'] not in
-            ('agent_message','reasoning','command_execution') for i in items):
+    # Current CLI also emits an exec marker for a shell invocation.
+    markers = [i for i in items if i['type'] == 'tool_call' and i.get('tool') == 'exec']
+    if len(markers) > len(commands) or bool(commands) != examine or any(i['type'] not in
+            ('agent_message','reasoning','command_execution') for i in items if i not in markers):
         raise ValueError('unexpected tools or missing examination')
-    message, = [i['text'] for i in items if i['type'] == 'agent_message']
+    message, = [i['text'] for i in items if i['type'] == 'agent_message'
+                and i.get('phase') != 'commentary']
     result = json.loads(message)
     if (not isinstance(result, dict) or result.pop('binding', None) != binding
             or result.get('ticket') != ticket or result.get('value') is None
             or set(result) - {'ticket','value','why','next','files'}):
         raise ValueError('invalid or stale Luna envelope')
-    raw = dict(turn.get('usage') or {})
-    for key, alias in [('cached_input_tokens','cached'),('reasoning_output_tokens','reasoning')]:
-        if key in raw:
-            raw[alias] = raw[key]
     return dict(result, provider='codex', model=MODEL, response_id=thread['thread_id'],
-                usage=telemetry.usage(raw), commands=commands)
+                usage=turn_usage(turn), commands=commands)
 
 
 def invoke(base, frame, instructions, *, subject=None):
@@ -62,7 +70,8 @@ def invoke(base, frame, instructions, *, subject=None):
         with tempfile.TemporaryDirectory() as tmp:
             for name, body in (subject or {}).items():
                 dst = Path(tmp)/name
-                if not dst.resolve().is_relative_to(Path(tmp).resolve()) or dst.suffix != '.py':
+                plan = re.fullmatch(r'own/[A-Za-z][A-Za-z0-9]*/plan[.]md', name)
+                if not dst.resolve().is_relative_to(Path(tmp).resolve()) or not (plan or dst.suffix == '.py'):
                     raise ValueError('invalid examination path')
                 dst.parent.mkdir(exist_ok=True, parents=True)
                 dst.write_bytes(body.encode())
@@ -73,7 +82,20 @@ def invoke(base, frame, instructions, *, subject=None):
             proc = subprocess.run(cmd, cwd=tmp, input=json.dumps(prompt).encode(),
                                   capture_output=True, timeout=300)
             telemetry.worker_return(proc.returncode)
-            result = decode(proc, ticket, binding, examine)
+            try:
+                result = decode(proc, ticket, binding, examine)
+            except Exception:
+                # A rejected envelope can still have consumed a complete turn.
+                turns = []
+                for line in proc.stdout.splitlines():
+                    try:
+                        event = json.loads(line)
+                        if isinstance(event, dict) and event.get('type') == 'turn.completed':
+                            turns.append(turn_usage(event))
+                    except (ValueError, TypeError):
+                        continue
+                save('rejected.json', dict(returncode=proc.returncode, turns=turns))
+                raise
             save('return.json', result)
             return result
     try:

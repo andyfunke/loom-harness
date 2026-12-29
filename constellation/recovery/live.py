@@ -213,8 +213,6 @@ if __name__=='__main__':
         host.run.run(4)
         require(host.delivered and host.run.complete,'no delivery')
         write(host.work/'delivery.json',host.delivered)
-        import lightboard_store
-        lightboard_store.settle(host.run,host.work)
         host.event('DELIVERED',files=host.delivered['files'])
     finally:
         write(host.work/'diagnosis.json',dict(notes=host.run.state.get('notes',[]),deferred=host.run.state.get('deferred',{}),switched=host.run.state.get('switched',{})))

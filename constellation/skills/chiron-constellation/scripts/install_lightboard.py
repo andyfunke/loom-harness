@@ -22,7 +22,7 @@ def install():
     scripts = local/"scripts"
     scripts.mkdir(parents=True,exist_ok=True)
     for name in ["rail_activity.py","lightboard_hook.py","lightboard_rollout.py","lightboard_pipeline.py","lightboard_link.py",
-                 "chiron.py","governor.py","governer.pin","../references/universe-template.json",
+                 "chiron.py","../references/universe-template.json",
                  "../references/constellation-lock.json"]:
         dest = scripts/name
         dest.parent.mkdir(exist_ok=True)

@@ -8,14 +8,54 @@ import importlib.util
 import json
 import os
 import queue
+import subprocess
 import sys
 import re
 import threading
+import tempfile
 import uuid
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def verify_emission(target, expected):
+    """Keep the CodeGen byte contract across Windows text translation."""
+    raw = target.read_bytes()
+    if sha(raw) == expected:
+        return
+    source = raw.replace(b'\r\n', b'\n')
+    if os.name != 'nt' or sha(source) != expected:
+        raise ValueError('CodeGen digest mismatch')
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as prepared:
+        prepared.write(source)
+    try:
+        os.replace(prepared.name, target)
+    finally:
+        Path(prepared.name).unlink(missing_ok=True)
+    if sha(target.read_bytes()) != expected:
+        raise ValueError('CodeGen delivery mismatch')
+
+
+class EngineProcesses:
+    """Keep Legis and CodeGen off the desktop JSON input stream."""
+    TimeoutExpired = subprocess.TimeoutExpired
+
+    @staticmethod
+    def launch(start, args, **kwargs):
+        if args[0] != sys.executable:
+            raise ValueError('Unexpected engine runtime')
+        return start([sys.executable, '-X', 'utf8', *args[1:]], stdin=subprocess.DEVNULL,
+                     creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), **kwargs)
+
+    @classmethod
+    def run(cls, args, **kwargs):
+        return cls.launch(subprocess.run, args, **kwargs)
+
+    @classmethod
+    def Popen(cls, args, **kwargs):
+        return cls.launch(subprocess.Popen, args, **kwargs)
 
 
 def write_json(path, data):
@@ -226,7 +266,7 @@ class Recipient:
         package=self.factory.package
         script=Path(f['script']['path']).resolve()
         adapter=package.parent/'recovery/engine_adapter.py'
-        if sha(adapter.read_bytes())!='62bb5c7a6975e8a53128457ceeb372d975670d6a595905842a73fc0f12932e78':
+        if sha(adapter.read_bytes())!='c636d4733f4f75cf4421988642157ea45b1d03b9b6a1dd3ecfa4dbd603f727b7':
             raise ValueError('Changed engine adapter')
         self.factory.dispatch.verify(package)
         relative=script.relative_to((package/'references/patrons').resolve()).as_posix()
@@ -247,11 +287,19 @@ class Recipient:
         else:
             raise RuntimeError('Isolated execution recipient required for '+relative)
         write_json(self.job/'effects'/f['ticket'],dict(operation=f['operator'],scope=scope))
-        data=load_script('adapter',adapter).execute(
+        engine=load_script('adapter',adapter)
+        engine.subprocess=EngineProcesses
+        data=engine.execute(
             f,own_dir=self.job/'source'/sha(scope.encode()),spec=self.engine.spec_file(),
             language='python',paths=[self.job/'source'/sha(c.encode()) for c in self.manifest['cards']],
             tests_dir=self.job/'tests'/sha(scope.encode()),active=f.get('activity'),timeout=60)
         if data.get('error'):raise RuntimeError(data['error'])
+        if f['tool']=='engine' and data.get('files'):
+            declared=data['value']['files']
+            if not isinstance(declared,dict) or len(declared)!=len(data['files']):
+                raise ValueError('Missing CodeGen digests')
+            for target,expected in zip(data['files'],declared.values()):
+                verify_emission(Path(target),expected)
         reply.update({k:v for k,v in data.items() if k!='value'})
         return data['value']
 
