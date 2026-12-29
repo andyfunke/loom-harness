@@ -101,3 +101,33 @@ def commission(c, premise, *, answer=False):
     item = c.add('assistant', body, workshop=evidence)
     c.event('workshop', status, evidence)
     return c.reply(body, revision=item['id'], workshop=evidence)
+
+
+def decide(c, item, command, argument):
+    # Approval is scoped to this particular audited session and selection.
+    factory = c.app.factory()
+    evidence = item['workshop']
+    folder = session(factory, evidence['execution'])
+    identity = dict(execution=folder.name, sha256=item['sha256'], receipt=evidence['receipt'],
+                    revision=item['id'], ticket=evidence['ticket'])
+    permitted = c.state['approved'] == item['sha256'] and c.state['pending'] == identity
+    c.state.update(approved=None, pending=None)
+    c.persist()
+    proof, final = inspect(factory, folder)
+    if (proof['last_line_sha256'] != identity['receipt']
+            or proof['exchanges'][-1]['ticket'] != identity['ticket']
+            or final['continuation'] != 'draft' or final['value']['draft'] != item['content']
+            or sha((folder / 'draft.md').read_bytes()) != identity['sha256']):
+        raise ValueError('Workshop approval requires the unchanged audited draft.')
+    if command == '/admit':
+        c.state['pending'] = identity
+        return c.reply('Workshop draft ready for review. SHA-256 '+item['sha256'], admission=identity)
+    if command == '/approve':
+        if argument != item['sha256']:
+            raise ValueError('Approval digest does not match the Workshop draft.')
+        c.state.update(approved=argument, pending=identity)
+        return c.reply('Draft approved. /build requests native Genesis construction in Ubuntu.')
+    if command != '/build' or argument or not permitted:
+        raise ValueError('Approve the selected Workshop draft before building.')
+    from .construction import build
+    return build(c, folder, identity)

@@ -224,6 +224,9 @@ class Conversation:
                         action('Megistus','Megistus'),action('Jacquard','Jacquard'),
                         action('Save','/save material.md'),action('Build Python EXE','/exe'),action('HTML preview','/preview'),action('Inspect spec','/admit')]
         p = self.state['pending']
+        selected = self.branch()[-1] if self.state['head'] else {}
+        if not p and selected.get('workshop', {}).get('status') == 'draft':
+            choices.append(action('Approve draft '+selected['sha256'][:10],'/approve '+selected['sha256']))
         if p:
             if self.state['approved']==p['sha256']:
                 choices.append(action('Build approved revision','/build'))
@@ -512,6 +515,8 @@ class Conversation:
                 self.state['artifacts'].append(item)
                 return self.reply('Saved and checked '+str(dest),artifact=item)
             f=self.app.factory()
+            if branch[-1].get('workshop', {}).get('status') == 'draft':
+                return drafting.decide(self, branch[-1], cmd, arg)
             if cmd=='/admit':
                 self.state.update(pending=None,approved=None)
                 p=f.admit(current)
