@@ -22,7 +22,7 @@ def now():
 def action(label, text):
     return dict(label=label, text=text)
 
-HELP = """Constellation · Local workspace
+HELP = """Constellation Â· Local workspace
 
 Send text and attach files to chat. The configured inference resource receives your selected material and conversation context. Each thread has independent branches.
 
@@ -47,6 +47,7 @@ Send text and attach files to chat. The configured inference resource receives y
  /runtimes   Discover local executables
  /environment   Prepare this conversation's Python environment
  /install-wheels   Install trusted attached Python wheels offline
+ /node ENTRY   Attach trusted flat JS or native TS, package.json, v3 package-lock.json and local .tgz files. Offline npm restore disables install scripts. Running ENTRY needs separate approval.
  /dependencies   Match an attached requirements.txt to attached wheels
  /export-environment   Save the registered wheels for another project
  /restore-environment   Load an attached trusted wheel archive
@@ -89,7 +90,7 @@ PROCEDURES = {
     'reduce': ('triple-hecate', 'Perform the reduction pass. Preserve all necessary distinctions.'),
     'compose': ('triple-hecate', 'Compose the selected material into a coherent new document.'),
     'megistus': ('trismegistus', 'Lower the material to executable obligations. Include test oracles, return paths, and actual recipient checks.'),
-    'jacquard': ('jacquard', 'Return only a self-contained UTF-8 Jacquard specification. Use contiguous rule IDs like LM-R01 • Title • LM-P01. Duty, a markdown Epoch table with named cards and nine fields joined by " ~ " (first field lists prerequisites or -), Port table with Producer, Consumer table with Producer and Port, and Row table with rubric IDs ending in -LM-P01 for each applicable card.'),
+    'jacquard': ('jacquard', 'Return only a self-contained UTF-8 Jacquard specification. Use contiguous rule IDs like LM-R01 â€¢ Title â€¢ LM-P01. Duty, a markdown Epoch table with named cards and nine fields joined by " ~ " (first field lists prerequisites or -), Port table with Producer, Consumer table with Producer and Port, and Row table with rubric IDs ending in -LM-P01 for each applicable card.'),
     'daedalus': ('daedalus', 'Apply the registered Daedalus procedure to the selected material.'),
     'specgen': ('specgen', 'Apply the registered Specgen procedure to the selected material.'),
 }
@@ -387,6 +388,7 @@ class Conversation:
         if command=='/export-environment':return environment.snapshot(self)
         if command=='/restore-environment':return self.reply(environment.restore(self,paths))
         if cmd=='/repair-project':return environment.repair(self,paths,arg)
+        if cmd=='/node':return environment.run_node(self,paths,arg)
         if command=='/dependencies':return self.reply(environment.requirements(self,paths))
         if command=='/install-wheels':
             return self.reply(environment.install(self,paths))
@@ -407,7 +409,7 @@ class Conversation:
             return self.reply('Python '+stdout,process=dict(pid=receipt['pid'],exit=receipt['exit']))
         if command=='/procedures':
             names=sorted(set(PROCEDURES)|set(self.state['custom']))
-            return self.reply('Available procedures · '+', '.join(names),
+            return self.reply('Available procedures Â· '+', '.join(names),
                               actions=[action(i,'/procedure '+i) for i in names])
         if cmd in ('/inspect-skill','/remove-skill'):
             if arg not in self.state['custom']:raise ValueError('Unknown user skill')

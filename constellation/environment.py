@@ -88,6 +88,62 @@ def run_python(c,text):
     return execute(c,[binary,'-I','-B',program],folder)
 
 
+def run_node(c,paths,entry):
+    """Restore trusted, flat Node inputs into a new directory for each run."""
+    import tempfile
+    node=c.call('runtimes').get('node')
+    if not node:raise ValueError('Install Node.js with npm first')
+    npm=Path(node).parent/'node_modules/npm/bin/npm-cli.js'
+    if not npm.is_file():raise ValueError('Missing npm beside the selected Node.js runtime')
+    files={}
+    for path in paths:
+        name=Path(path).name
+        if (not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]*[.](?:[cm]?[jt]s|json|tgz)',name)
+                or Path(name).is_reserved() or name.lower() in {k.lower() for k in files}):
+            raise ValueError('Supply unique flat source, JSON and .tgz filenames')
+        files[name]=c.attachment(path)
+    if entry not in files or not re.search(r'[.][cm]?[jt]s$',entry):
+        raise ValueError('Name one attached JavaScript or TypeScript entry')
+    def metadata(name):
+        if name not in files:raise ValueError('Attach '+name)
+        value=proposed_files(files[name].decode('utf-8-sig'))
+        if not isinstance(value,dict):raise ValueError('Invalid '+name)
+        return value
+    manifest=metadata('package.json')
+    lock=metadata('package-lock.json')
+    packages=lock.get('packages')
+    if lock.get('lockfileVersion')!=3 or not isinstance(packages,dict) or not isinstance(packages.get(''),dict):
+        raise ValueError('Expected npm lockfile version 3')
+    root=packages['']
+    deps={}
+    for field in ('dependencies','devDependencies','optionalDependencies'):
+        group=manifest.get(field,{})
+        if not isinstance(group,dict) or group!=root.get(field,{}) or deps.keys() & group.keys():
+            raise ValueError('Mismatched or ambiguous dependency lock')
+        deps.update(group)
+    if (manifest.get('workspaces') or manifest.get('peerDependencies') or manifest.get('overrides')
+            or any(root.get(k)!=manifest.get(k) for k in ('name','version'))
+            or set(packages)!={'',*('node_modules/'+key for key in deps)}):
+        raise ValueError('Expected a matching flat local dependency lock')
+    for key,ref in deps.items():
+        item=packages['node_modules/'+key]
+        if (not re.fullmatch(r'(?:@[a-z0-9_-]+/)?[a-z0-9_][a-z0-9_.-]*',key)
+                or not isinstance(ref,str) or not ref.startswith('file:') or not ref.endswith('.tgz')
+                or ref[5:] not in files or not isinstance(item,dict) or item.get('link')
+                or item.get('resolved')!=ref):
+            raise ValueError('Supply a matching locked local .tgz for '+key)
+        expected='sha512-'+base64.b64encode(hashlib.sha512(files[ref[5:]]).digest()).decode()
+        if item.get('integrity')!=expected:raise ValueError('Changed package archive for '+key)
+    folder=Path(tempfile.mkdtemp(prefix='node-',dir=workspace(c)))
+    for name,raw in files.items():
+        c.call('write',path=str(folder/name),data=base64.b64encode(raw).decode())
+    execute(c,[node,npm,'ci','--offline','--ignore-scripts','--no-audit','--no-fund',
+               '--no-bin-links','--cache=./.cache','--userconfig=./.npmrc'],folder)
+    result=execute(c,[node,'--',entry],folder)
+    return c.reply(result['stdout'],process=result,lifecycle_scripts=False,
+                   lock_sha256=hashlib.sha256(files['package-lock.json']).hexdigest())
+
+
 def container_argv(tools,args):
     provider=tools.get('docker') or tools.get('podman')
     if not provider:raise ValueError('Install Docker or Podman first')
