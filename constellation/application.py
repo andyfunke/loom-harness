@@ -628,6 +628,10 @@ class Conversation:
         if enabled and re.fullmatch(r'(?:<unused\d+>\s*){8,}',response.strip()):
             raise ValueError('Model returned repeated placeholder tokens. No tool was run.')
         if offer and drafting.selected(response):
+            if enabled and not re.search(
+                    r'\b(build|make|write|create|implement|develop|design|generate|code|software|application|app|program|script|utility)\b',
+                    text, re.I):
+                raise ValueError('Which installed tool should I use? For a new software project, use /workshop.')
             return drafting.commission(self,text)
         proposal=None
         if enabled or source:
