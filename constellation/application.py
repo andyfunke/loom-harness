@@ -99,6 +99,7 @@ class Application:
     def __init__(self, call, *, counsel=None, effect_reader=None):
         self.counsel=counsel
         self.effect_reader=effect_reader
+        self.observer=None
         self.call = call
         self.instance = uuid.uuid4().hex
         self._locks = {}
@@ -134,6 +135,7 @@ class Conversation:
                               requests={}, custom={}, pending=None, approved=None)
         self.state.setdefault('jobs',{})
         self.out = []
+        self.dispatches = {}
 
     def project_tools(self):
         if self.project is None:return None
@@ -186,6 +188,20 @@ class Conversation:
     def event(self, action, status, detail:Any='', parent=None):
         e = dict(id=uuid.uuid4().hex, parent=parent or self.occurrence, action=action, status=status,
                  utc=now(), instance=self.app.instance, detail=detail)
+        # Native exchanges share a ticket across phases. Keep each call and
+        # its own return together without inferring a downstream effect.
+        if (isinstance(detail,dict) and detail.get('op')==action and detail.get('ticket')
+                and detail.get('phase') and status in ('dispatch','returned','held')):
+            pair=(detail['ticket'],detail['phase'],action,detail.get('revision'))
+            if status=='dispatch':
+                self.dispatches[pair]=e['id']
+            else:
+                e['parent']=self.dispatches.pop(pair,e['parent'])
+            for field in ('ticket','scope','recipient','record','address','revision'):
+                if isinstance(detail.get(field),str):e[field]=detail[field][:256]
+            e['stage']=detail['phase']
+            if self.app.observer:
+                self.app.observer({k:v for k,v in e.items() if k!='detail'})
         self.state['events'].append(e)
         self.out.append(e)
         return e['id']
@@ -336,7 +352,13 @@ class Conversation:
             rows=self.state['events']
             return self.reply('\n'.join(f"{e['utc']}  {e['action']}  {e['status']}" for e in rows),events=rows)
         if op=='observe':
-            matches=[e for e in self.state['events'] if e['id']==req.get('target') or e['parent']==req.get('target')]
+            target=req.get('target')
+            rows=self.state['events']
+            selected=next((e for e in rows if e['id']==target),None)
+            if selected and selected.get('ticket') and selected['status']!='dispatch':
+                if any(e['id']==selected['parent'] and e.get('ticket')==selected['ticket'] for e in rows):
+                    target=selected['parent']
+            matches=[e for e in rows if e['id']==target or e['parent']==target]
             if not matches: raise ValueError('Unknown observation in this thread.')
             return self.reply(json.dumps(matches,ensure_ascii=False,indent=2),events=matches)
         if command=='/jobs':
@@ -571,6 +593,9 @@ class Conversation:
             result=self.reply_error(exc)
         self.event('response','returned' if result['ok'] else 'held',result.get('error',''))
         result.setdefault('actions',self.actions())
+        if result.get('status')=='held' and result.get('job'):
+            result['actions']=[action('Review held jobs','/jobs')]+[
+                a for a in result['actions'] if a.get('text')!='/jobs']
         result.setdefault('artifacts',list(self.state['artifacts']))
         result.setdefault('events',self.out)
         # Snapshot before acknowledgment. Never retain a live reference back to the thread.

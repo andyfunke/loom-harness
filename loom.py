@@ -8,6 +8,11 @@ class Channel:
     def __init__(self,folder):
         self.host=h=Host(folder)
         self.app=Application(h.call)
+        if hasattr(self.app,'observer'):
+            def observe(row):
+                if getattr(h.ctx,'supervise',False):
+                    h.ctx.callback(dict(id=h.ctx.id,partial=True,observation=row))
+            self.app.observer=observe
         self.threads=set()
         self.closing=False
     def send(self,req,callback):
@@ -50,6 +55,7 @@ class Channel:
             h.ctx.id=key
             h.ctx.callback=callback
             h.ctx.stream=bool(req.get('stream'))
+            h.ctx.supervise=op=='input' and req.get('supervise') is True
             h.ctx.stop=flag
             try:
                 h.ctx.files={Path(p).resolve() for p in req.get('attachments',[])}

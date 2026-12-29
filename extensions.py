@@ -13,7 +13,8 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve()
 BUNDLED = SOURCE.parent / 'addenda'
 FIELDS = ('utc','id','parent','op','action','phase','status','ok','scope','actor',
-          'recipient','worker','sequence','resource','revision','reason','evidence')
+          'recipient','worker','sequence','resource','revision','reason','evidence',
+          'ticket','stage','record','address')
 PERMISSIONS = {'observations','selection'}
 
 
@@ -233,6 +234,20 @@ def run_view():
     def send():
         if chosen and archive is None and chosen.get('id'):
             print(json.dumps({'target':chosen['id']}),flush=True)
+    def follow():
+        if not chosen or not chosen.get('ticket'):return
+        rows=live if archive is None else archive
+        for i,row in enumerate(rows):
+            if (row.get('ticket')==chosen['ticket'] and
+                    (row.get('parent')==chosen.get('id') or chosen.get('parent')==row.get('id'))):
+                show(row)
+                if graph:
+                    panel.yview_moveto(i/max(len(rows),1))
+                else:
+                    panel.selection_set(str(i))
+                    panel.see(str(i))
+                return
+        state.set('No linked observation yet')
     def render():
         rows=live if archive is None else archive
         state.set(('Live' if archive is None else 'Replay')+'   /   '+str(len(rows))+' records')
@@ -262,7 +277,7 @@ def run_view():
                 panel.create_line(x+180*zoom,y+22*zoom,820*zoom,y+22*zoom,fill='#167362')
                 panel.create_line(820*zoom,y+22*zoom,820*zoom,py+18*zoom,fill='#167362')
                 panel.create_line(820*zoom,py+18*zoom,px+180*zoom,py+18*zoom,arrow='last',fill='#167362')
-            color='#e8cbbd' if row.get('ok') is False else '#bee1d9' if returned else '#d5e0eb'
+            color='#e8cbbd' if row.get('ok') is False or phase=='held' else '#bee1d9' if returned else '#d5e0eb'
             tag='row'+str(i)
             panel.create_rectangle(x,y,x+180*zoom,y+52*zoom,fill=color,outline='#93a7af',tags=tag)
             title=str(row.get('op',row.get('action','event')))[:21]
@@ -308,6 +323,7 @@ def run_view():
     def btn(label,command):
         ttk.Button(bar,text=label,command=command).pack(side='right',padx=3)
     if 'selection' in info['permissions']:btn('Inspect',send)
+    btn('Follow',follow)
     btn('Live',resume)
     btn('Replay…',replay)
     btn('Export…',save)

@@ -152,6 +152,7 @@ class Desktop:
         msg:dict=dict(id=key,op=op,project=project,thread=thread,**payload)
         if op=='input':
             msg['stream']=True
+            msg['supervise']=True
             self.pending[key]=self.cwd
             self.signal.set('Working…')
         try:
@@ -168,7 +169,13 @@ class Desktop:
                     self.pending.pop(key,None)
                 if scope==self.cwd:
                     if result.get('partial'):
-                        self.stream(key,result.get('text',''))
+                        row=result.get('observation')
+                        if row:
+                            actor='Ada' if row['action']=='ada.checkpoint' else 'Horus'
+                            self.signal.set(f"{actor} · {row['action']} · {row['status']}")
+                            self.forward(dict(events=[row]))
+                        else:
+                            self.stream(key,result.get('text',''))
                     else:
                         tag=self.streams.pop(key,None)
                         if tag:
@@ -259,6 +266,8 @@ class Desktop:
     def output(self,r):
         if r.get('messages') and r.get('ok'):return self.history(r)
         self.signal.set('Working…' if self.pending else 'Ready' if r.get('ok') else 'Check response')
+        if r.get('status')=='held' and r.get('job'):
+            self.signal.set('Horus · held · review jobs')
         self.append('assistant' if r.get('ok') else 'error',r.get('text') or r.get('error') or str(r))
         self.controls(r)
         if r.get('artifact'):
