@@ -399,6 +399,10 @@ class Host:
             if not ended or not parts:raise RuntimeError('Incomplete provider stream')
             return dict(text=''.join(parts),usage=usage)
         finally:conn.close()
+    def examine_genesis(self, work, frame):
+        from constellation.examination import examine
+        return examine(self, work, frame)
+
     def check(self):
         if getattr(self.ctx,'expired',None) and self.ctx.expired.is_set():
             raise TimeoutError('Expired review')
