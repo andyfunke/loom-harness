@@ -15,6 +15,42 @@ import zipfile
 from .factory import load_script, sha
 
 
+# The native CLI fixes capacity at one. Wider runs keep CLI preparation,
+# then give the registered Host the approved Horus capacity directly.
+PARALLEL = """
+import os, sys
+from pathlib import Path
+sys.path.insert(0, str(Path('recovery').resolve()))
+import genesis
+from materialize import dispatch, pkg, ROOT
+work = ROOT/'runs'/sys.argv[1]
+spec = work.with_suffix('.md')
+plan = genesis.read(ROOT/'runs/plan.json')
+approved = genesis.compose(ROOT/'runs/workshop', plan)
+genesis.require(spec.read_bytes() == approved, 'Changed commission after preparation')
+dispatch.verify(pkg)
+pat = pkg/'references/patrons'
+os.environ['SUPERGIT'] = str(pat/'supergit/scripts/supergit/hashing.py')
+sys.path[:0] = [str(pat/'legis/scripts'), str(pat/'testgen'), str(pat/'archimedes')]
+import slices
+genesis.slices = slices
+host = genesis.Host(work, spec, False)
+genesis.require(host.cards == list(plan['cards']), 'Changed card order')
+host.run.run(int(sys.argv[2]))
+genesis.require(host.delivered and host.run.complete, 'No delivery')
+genesis.write(work/'delivery.json', host.delivered)
+host.event('DELIVERED', files=host.delivered['files'])
+genesis.write(work/'audit.json', genesis.audit(work))
+"""
+
+
+def capacity():
+    value = os.environ.get('LOOM_GENESIS_WORKERS', '1')
+    if not re.fullmatch('[1-9][0-9]*', value):
+        raise ValueError('LOOM_GENESIS_WORKERS must be a positive integer.')
+    return int(value)
+
+
 # No shell. All arguments are separate, and the child receives no model command.
 # Closing the transport's stdin also retires the Linux process group on a hold.
 SUPERVISOR = """
@@ -31,8 +67,10 @@ import fcntl
 lock = open(root/'.loom-active', 'a')
 fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
 cmd = [sys.executable,'-B','-u','recovery/genesis.py','runs/workshop','runs/plan.json',sys.argv[2]]
-for flags in ([], ['--go']):
-    proc = subprocess.Popen(cmd+flags, start_new_session=True, stdin=subprocess.DEVNULL)
+build = cmd + ['--go'] if sys.argv[3] == '1' else [
+    sys.executable,'-I','-B','-u','-c',sys.argv[4],sys.argv[2],sys.argv[3]]
+for command in (cmd, build):
+    proc = subprocess.Popen(command, start_new_session=True, stdin=subprocess.DEVNULL)
     while proc.poll() is None:
         if select.select([sys.stdin],[],[],.2)[0]:
             try:
@@ -208,16 +246,17 @@ def execute(host, key, *, directory, name, respond, observe):
     exe = (Path(os.environ['SystemRoot'])/'System32/wsl.exe').resolve(strict=True)
     identity = tool_identity(exe)
     digest = executable_digest(exe,identity)
+    workers = capacity()
     argv = [str(exe),'-d','Ubuntu','--cd',str(path),'--exec','/usr/bin/python3',
-            '-I','-B','-c',SUPERVISOR,home,name]
+            '-I','-B','-c',SUPERVISOR,home,name,str(workers),PARALLEL]
     approve = getattr(host,'approve_genesis',None)
-    packet = dict(parent=host.ctx.id,operation='genesis',executable=str(exe),
+    packet = dict(parent=host.ctx.id,operation='genesis',workers=workers,executable=str(exe),
                   executable_sha256=digest,host=str(path),runtime=home,job=name,
                   scope='Run native Genesis, including generated Python and tests in Ubuntu.',**binding)
     if not approve or approve(packet) is not True:
         raise PermissionError('Genesis process approval required')
     host.check()
-    if bind(host,path,name)!=binding or executable_digest(exe,identity)!=digest:
+    if capacity()!=workers or bind(host,path,name)!=binding or executable_digest(exe,identity)!=digest:
         raise PermissionError('Genesis inputs changed during approval')
     env = {k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','SYSTEMDRIVE','TEMP','TMP'}}
     with (path.parent/'genesis.log').open('xb',buffering=0) as log:

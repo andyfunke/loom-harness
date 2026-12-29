@@ -2,6 +2,14 @@
 
 This is a local integration build. Product qualification is open. Do not rely on it to qualify or release generated software.
 
+## Native Workshop and Genesis
+
+Ask Loom to create software or use `/workshop` followed by the premise. Use `/answer` for an owner question. Review the resulting draft and approve its displayed digest. Only `/build` requests construction. An altered draft requires new approval.
+
+For local Python projects, point `LOOM_GENESIS_HOME` at the prepared Ubuntu directory containing `battery` and `runtime`. Set `LOOM_GENESIS_WORKERS` before launching Loom to elect a positive number of Horus worker slots. The default is one. The process approval displays the count. Horus schedules independent work up to that limit. Inference requests still pass through the caller's authorized channel and may be served sequentially. Generated Python and tests run with your Ubuntu permissions. Use only a trusted, prepared environment.
+
+A verified delivery produces a project ZIP. The existing `/exe` command can separately package a self-contained Python source file after compiler approval. Multi-module projects need their sibling modules preserved.
+
 ## LoomGen • Bounded intelligence
 
 Workshop review is opt-in. Save a local primary and an authorized reviewer, then enable automatic Workshop review. If a local reply fails ticket or structural validation, the reviewer can receive that full request once, including the premise, prior work and instructions. This can incur charges. Chat, build and tool grants are separate. Native Workshop judges the selected reply. This setting does not authorize construction.
