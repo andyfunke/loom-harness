@@ -1,0 +1,114 @@
+id,duty,required_observation,program_exercises,recipient_status
+L01.01,conversation,Bind an ordinary request to the current turn and confirm its intended observable result,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.02,context,Expose which prior turns informed the proposal and exclude unrelated histories,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.03,attachments,Snapshot selected bytes and reject replaced attachments before use,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.04,discovery,Enumerate eligible interfaces from the current authorized inventory,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.05,procedure election,Select an applicable procedure and retain its version and instructions,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.06,tool election,Match the installed schema and validate operands before presenting an action,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.07,decomposition,Split independent effects and preserve their prerequisites,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.08,clarification,Ask the smallest question that separates consequential interpretations,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.09,authorization,"Show recipient, operands and effect, then refuse any change after consent",LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.10,amendment,Reopen precisely the dependents of the amended requirement,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.11,presentation,"Show usable output and distinguish preparation, execution and inspection",LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L01.12,continuation,Resume the same undertaking after an intervening clarification,LA01 LA03 LA05 LA06 LA09 LA10 LA13 LA14 LA18 LA20,open
+L02.01,creation,Allocate a stable project identity and initial revision before the first turn,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.02,directory admission,Canonicalize the chosen directory and reject escape through links,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.03,conversations,Attach multiple threads to one project with separate private histories,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.04,materials,Index admitted files by content and record missing members,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.05,instructions,Version project instructions and expose conflicts with owner constraints,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.06,environment,Record a restorable resource manifest without account secrets,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.07,permissions,Bind each grant to the project and invalidate it on scope change,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.08,revision,Compare the base revision before applying edits and surface conflicts,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.09,repository,"Identify checkout, branch and dirty paths and preserve unrelated changes",LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.10,deliverables,Index each result by producing revision and recipient,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.11,portability,Restore selected materials in a new root with fresh resource checks,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L02.12,resumption,Reopen the selected snapshot and reconcile outstanding writes,LA02 LA04 LA07 LA11 LA12 LA17 LA18 LA19 LA20,open
+L03.01,runtime inventory,List detected versions and architecture with a successful capability probe,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.02,requirements,Resolve a versioned dependency graph and expose conflicts before install,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.03,acquisition,"Obtain permission for exact sources, digests and install effects",LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.04,Python,Create an isolated interpreter and verify imported versions against the lock,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.05,Node,Restore locked modules in isolation and report lifecycle script permissions,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.06,TypeScript,Compile with pinned configuration and test emitted JavaScript,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.07,native compilation,"Record compiler, target ABI and linker inputs and execute a smoke binary",LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.08,.NET,Resolve SDK and target runtime and run the published assembly,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.09,Rust,Build with the locked toolchain and test the resulting binary,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.10,containers,"Pin image digest, mounts and network limits and probe the service externally",LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.11,databases,Use isolated data and compare schema and query results after migration,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.12,isolation,Reject writes outside the agreed roots and observe another project unchanged,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.13,reproduction,Rebuild in a fresh root and compare declared behavioral observations,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.14,repair,Stage a replacement and preserve the prior environment on failed probe,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L03.15,offline operation,Restore solely from verified cache or name the missing dependency,LA02 LA03 LA04 LA07 LA08 LA16 LA19 LA20,open
+L04.01,source,Open the exported sources separately and follow their entry instructions,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.02,executable,Run the relocated binary on the target with the agreed inputs and compare exit and output,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.03,desktop application,"Launch a clean profile, exercise a control and reopen saved state",LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.04,dependencies,Resolve runtime imports from the delivered bundle or declared prerequisites,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.05,website,Compare preview and deployed browser interactions without build paths,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.06,library,Import the published package from a separate consumer and call its public API,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.07,documents,Reopen the document in the target reader and inspect required content and layout,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.08,spreadsheets,Recalculate formulas in a separate reader and compare totals with source data,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.09,archives,Safely extract to a new directory and compare the member manifest,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.10,databases,Restore a copy and verify schema constraints and representative queries,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.11,services,"Observe readiness from a client, exercise the endpoint and confirm shutdown",LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.12,verification,Require an independent witness for each promised behavior and record failures,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.13,presentation,"Supply a working open or save action with target, limitations and digest",LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L04.14,reproduction,Rebuild from delivered inputs and compare effects under the declared tolerance,LA01 LA02 LA03 LA04 LA06 LA07 LA08 LA20,open
+L05.01,local discovery,Probe local endpoints and record actual model identity and health,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.02,frontier discovery,List eligible external endpoints with current reachability,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.03,account connections,Connect through a scoped credential reference and verify revocation,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.04,capability inventory,"Probe required modalities, tool support and effective input limits",LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.05,loading,Observe readiness on a small request before advertising availability,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.06,residency,Separate shared resident memory from incremental active session memory,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.07,context,"Budget instructions, evidence and return space and refuse silent loss",LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.08,concurrency,"Measure queue delay, throughput and responsiveness as active slots increase",LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.09,availability,Expire stale readiness and isolate an unresponsive backend,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.10,modes,"Enforce local-only, permitted hybrid and explicit remote selection per job",LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.11,disclosure,"Display the exact outbound subset, destination and purpose before transfer",LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.12,allowances,"Reserve remaining time, calls and permitted spend before dispatch",LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.13,accounting,Reconcile usage and failed attempts and preserve unknown quantities,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.14,recovery,Handle provider loss without transferring authority to another account,LA05 LA13 LA14 LA15 LA17 LA20,open
+L05.15,unloading,Drain active work and confirm resource release before reporting idle,LA05 LA13 LA14 LA15 LA17 LA20,open
+L06.01,executable discovery,Inventory authorized binaries by resolved identity and version,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.02,interface acquisition,Read the installed operand schema and validate a proposal without executing it,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.03,skills,Distinguish readable guidance from an executable capability,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.04,repository acquisition,Pin the selected repository revision and inspect install actions before admission,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.05,local install,Stage an archive or directory and reject unsafe paths,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.06,registration,Bind the installed identity to its declared callable interface,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.07,dependencies,Resolve required versions and isolate conflicting dependencies,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.08,permissions,"Separate inspection, installation, execution and disclosure grants",LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.09,election,Elect an eligible interface on an ordinary paraphrased request,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.10,invocation,Pass validated operands once and return the actual observation to the caller,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.11,update,Stage changed instructions and binaries and reopen affected grants,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.12,rollback,Restore the known version and verify its interface with a fresh probe,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.13,revocation,Remove eligibility immediately and reject outstanding stale proposals,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.14,removal,Detach registrations and preserve unrelated project materials,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L06.15,independent extensions,Install a previously unseen third-party interface without modifying selection logic,LA05 LA06 LA08 LA09 LA10 LA14 LA16 LA20,open
+L07.01,undertaking identity,Assign a stable job and distinct occurrence to each proposed effect,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.02,scheduling,Start only ready work and expose queued dependencies,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.03,concurrency,Serialize conflicting writes and admit independent work within measured limits,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.04,checkpoints,Persist intent before dispatch and observed result before acknowledgment,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.05,pause,Stop new dispatch and show any outstanding action,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.06,resume,Reconcile existing effects before advancing from the last checkpoint,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.07,cancellation,Withdraw future authority and report irreversible completed effects,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.08,crash recovery,Reconstruct interrupted work and hold any uncertain external result,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.09,provider failure,On provider failure retain expense and block migration pending a new grant,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.10,duplicate prevention,Deduplicate by occurrence and verify actual destination state,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.11,rollback,Restore only owned reversible changes after checking intervening edits,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.12,invalidation,Reopen downstream obligations when an input changes,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.13,Horus,"Narrate the actual operation, reason, result and pending decision",LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.14,Atlas,Show the user the dependency path and the evidence for each state,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L07.15,Throughway,Follow the selected handoff to its consuming operation and observed effect,LA04 LA08 LA11 LA12 LA15 LA17 LA18 LA20,open
+L08.01,Windows distribution,Install on a clean supported Windows profile and verify manifest and launch,LA01 LA12 LA19 LA20,open
+L08.02,first launch,Reach an ordinary first request without developer checkout or hidden configuration,LA01 LA12 LA19 LA20,open
+L08.03,existing resources,Discover compatible local resources without silently taking ownership,LA01 LA12 LA19 LA20,open
+L08.04,guided setup,Offer explicit setup choices with missing prerequisites and retry,LA01 LA12 LA19 LA20,open
+L08.05,local independence,Complete an eligible offline task with external inference disabled,LA01 LA12 LA19 LA20,open
+L08.06,bundled runtime,Verify bundled files and launch without system development tools,LA01 LA12 LA19 LA20,open
+L08.07,optional components,Decline an optional component and keep unrelated workflows usable,LA01 LA12 LA19 LA20,open
+L08.08,updates,Stage and verify the replacement before switching versions,LA01 LA12 LA19 LA20,open
+L08.09,migration,"Migrate a copy and compare projects, results and outstanding grants",LA01 LA12 LA19 LA20,open
+L08.10,backup,Restore a verified backup in isolation before destructive migration,LA01 LA12 LA19 LA20,open
+L08.11,diagnostics,Export actionable diagnostics with secrets and private inputs removed,LA01 LA12 LA19 LA20,open
+L08.12,repair,Repair damaged owned files and preserve user modifications,LA01 LA12 LA19 LA20,open
+L08.13,removal,Remove owned components and verify retained user files and external runtimes,LA01 LA12 LA19 LA20,open
+L08.14,macOS qualification,"Keep support pending until native install, permissions, delivery and removal pass",LA01 LA12 LA19 LA20,open
+L08.15,Linux qualification,"Keep support pending until package, runtime, delivery and removal pass",LA01 LA12 LA19 LA20,open

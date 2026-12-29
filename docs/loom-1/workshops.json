@@ -1,0 +1,1281 @@
+{
+  "parent": "9e7b086cee7a85b582cf7a3ad0ad791f08bbadfa",
+  "rail": "af47165568170bfb19aa223cd9702e6bf6228c73",
+  "excluded": {
+    "B02": "changed semantic judgment",
+    "B04": "unsettled Workshop step",
+    "B06": "invalid or stale Luna envelope",
+    "B07": "invalid or stale Luna envelope",
+    "B08": "changed semantic judgment",
+    "B09": "only final Janus",
+    "C02": "invalid or stale Luna envelope",
+    "C04": "JSONDecodeError",
+    "D02": "invalid or stale Luna envelope",
+    "D06": "unsettled Workshop step",
+    "H00": "excluded from evidence",
+    "H01": "excluded from evidence",
+    "H02": "excluded from evidence",
+    "H03": "excluded from evidence",
+    "H04": "excluded from evidence",
+    "H05": "excluded from evidence",
+    "H06": "excluded from evidence",
+    "H07": "excluded from evidence",
+    "H08": "excluded from evidence",
+    "H09": "excluded from evidence",
+    "N00": "coverage must account",
+    "N02": "only final Janus",
+    "N03": "invalid or stale Luna envelope",
+    "N04": "unsettled Workshop step",
+    "N06": "unsettled Workshop step",
+    "N07": "unsettled Workshop step",
+    "N08": "unsettled Workshop step",
+    "N09": "changed semantic judgment",
+    "S02": "changed semantic judgment",
+    "S03": "changed semantic judgment",
+    "W00": "JSONDecodeError",
+    "W01": "excluded from evidence"
+  },
+  "programs": {
+    "00": {
+      "session": "T00",
+      "draft": "9b6358bcc93281ad8bbec1d2de3819cdbbe74bdca7253db0b20f579e0851872b",
+      "chain": "84c44c35ce883a170dc026157f608a1cc84f273ae7aaa03c0a3745cedd6af45e",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [
+        {
+          "operator": "ada.checkpoint",
+          "input": "3c17cea2a513c6d14aaecd1872197b21274bf2a91255291dba8171533c280c6e",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "a846a61ad7c6fb80784f5d2658069a629dee7882521e1b9a1b939c2345314d65"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "d9635764638b500d217d2e6e51a5ab7b5a979615a71991dd2c8efcdfa69fb8dc",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "8291b0d14e09782e45f4c9dd6fc81eda2317e2f0d0c20b948a56a60cea176bfe"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "3d5088eadfc756eb0e4b8eb78ec50307032c69c39dc3f3a67e6b973dde2d989c",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "33bd7461ec3d50df13723cd574781011211be63a1d13f7b5884a12c6f61771d0"
+        },
+        {
+          "operator": "janus.compare",
+          "input": "f7cdcf9c390b2e257b521247884c21accb13f646a985986dbbcf0665e3284e7c",
+          "procedure": "3ecedf9405d183c7f744dd6120b39bdf67820512b8e4eb16f5d6c7109e0660c7",
+          "output": "45a73178a041044a383eff893522a00e712543e197c46d566e319ab7eb54436f"
+        }
+      ],
+      "turns": [
+        {
+          "operator": "hecate.sentences",
+          "input": "68af770377654cae4f9b193dcb627e59824a3be3599f90e6c77f525a4e0912ae",
+          "response": "6601887d7f2ee88a7745ff16c121dfec52b61d1b59b6d14d90e1f4018d38ae7f",
+          "output": "0e4e85e11e89088f258da9af7552288de88a57968651ff824ee047603c2ce924",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "462a1f91c25911325742470d0f8cd3cf129595e54aa7ba0ae46e8f222db46a88",
+          "response": "22c946a369bec2e1669564e6ea727f85b997800658c945756dadef1157cdc9d7",
+          "output": "85d161462fc48a2182393d1be31193f8260751280a0208cd6423050ef6b5de20",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "df4fc577d46f4e523ac84b750bc6c0433711468b5f47053c521069ff310287b0",
+          "response": "a9bc06ad4ee32efe5058e1f86b4d7a9e9b818108c783c7986127032f18c58ac9",
+          "output": "a3483008165c3efafcdda27bd685aa06c62156d89645b20279d90a9e8cbf9728",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "ROOT-1": "For an ordinary request with attachments, establish the selected project and inspect its instructions, materials, permissions, dependencies, and environment; disclose relevant tool and extension availability and permissions, then elect a registered, permitted tool. Bind the undertaking to the request, authority, project and material revisions, tool registration, checkpoints, evidence, and resulting artifact revisions so transitions can be inspected and resumed; report missing or unverified setup before relying on it.",
+        "ROOT-2": "When authority, dependencies, or work state changes, or work resumes after interruption, reconcile checkpoints and classify effects as completed, failed, or uncertain; revalidate the elected tool’s registration and permission before invocation and delivery. Reject a wrong recipient, stale or revoked authority, changed dependency, or unresolved effect; preserve evidence, route required supervision through the designated oversight path, and do not replay uncertain effects or infer completion from a plan or build.",
+        "ROOT-3": "For completed work, verify the artifact and required materials for the intended recipient, provide usable references and portability limits, and claim success only when that recipient can access and use the result. After restart or transfer to another eligible local environment, restore the selected project’s usable context and revisions, revalidate authority and dependencies, and verify delivery again; otherwise report the observed blocker and leave the result unresolved."
+      },
+      "cases": {
+        "ROOT-1": [
+          "Given an attachment belongs to the selected project and its required tool is registered and permitted, the system inspects the project context and elects that tool, binding the undertaking to the observed revisions and checkpoints.",
+          "Given the attachment belongs to another project or the candidate tool is unregistered or lacks permission, the system reports the mismatch and does not rely on that project’s materials or invoke the tool.",
+          "For the same request, authority, project and material revisions, tool registration, and checkpoint state, resuming the undertaking preserves those bindings and makes the recorded transitions inspectable."
+        ],
+        "ROOT-2": [
+          "Given a dependency changes during an interruption, the system reconciles checkpoints, marks uncertain effects, revalidates current authority and tool permission, then proceeds only with the valid state.",
+          "Given delivery is requested for the wrong recipient after a grant was revoked before restart, the system rejects the stale authority and does not deliver or claim completion.",
+          "A restart does not make an uncertain effect safe to replay; the system preserves its classification and evidence and routes required supervision before continuing."
+        ],
+        "ROOT-3": [
+          "Given a verified artifact and required materials are available to the intended recipient, the system provides usable references and portability limits and reports success after recipient access and use are verified.",
+          "Given a build succeeds but the intended recipient cannot access the artifact or a required material is missing, the system reports the blocker and withholds a verified-completion claim.",
+          "After an eligible local transfer, the selected project’s context and revisions remain associated with the undertaking, and authority and dependencies are revalidated before delivery is verified again."
+        ]
+      },
+      "comparison": {
+        "shared": "Prepare a usable artifact for the selected project",
+        "rivals": [
+          "Accept a successful build as completion",
+          "Require independent use by the authorized recipient"
+        ],
+        "witness": "Hold build bytes fixed. Change the destination alone, revoke a grant alone, then replace a dependency across restart. Refuse each invalid transfer. With valid authority verify behavior on the clean recipient.",
+        "decision": "Integrate 01 through 09 under the same undertaking. Recheck each effect and constrain intelligence allocation to authorized unresolved work. A usable result requires an independent observation.",
+        "coverage": {
+          "ROOT": [
+            "ROOT-1",
+            "ROOT-2",
+            "ROOT-3"
+          ]
+        }
+      }
+    },
+    "01": {
+      "session": "N01",
+      "draft": "85927f243eb24aa90efb0645aadb57918ed0119799e7013e241ac373e9150698",
+      "chain": "76f08f759cc9f04f2f50a0e11254fd994c5ec321ab45189bb70a5b7f9ad90342",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "hecate.sentences",
+          "input": "95de865bc10d07f591fbc9dbc22c8da7c9e06cd485b1b58caf606785a9340a1f",
+          "response": "5a20858dacaf9d387757f7009bc83e35080d598316b3574ab30b921db74e4029",
+          "output": "330725ce2923f50c8d4cc81771a1578df8f09af98c38226e9b15dd386ed6a1f9",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "d01f1edd2f52128ac238b5f77551e2fcad2385927f76d0cccaa2fc4ac5646120",
+          "response": "86b97c9f686e269b49382181e1292113e57e83839af755a6628bfcb1271dfaf8",
+          "output": "3ebce0e1bdaf14374fbdd9152e17da5247f5c529d8fa4e99bf5b6728794416b1",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "384b2e11641581be6aa35afca6291a8de61182198c44be262e9c188f95185c65",
+          "response": "46e1d360f226c3ea66c891e665506f0c2140d4d4a119875f9ec5fb6ffbccc0c5",
+          "output": "deb33f8775ea6230d8a06673abff78604ed9f13b86b4d4aa232a491f279acdd7",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "a1f5641f41d82ba3ad3724c9694e81845ea23a3de8e0224266de7e70d2bc5bae",
+          "response": "48fea4804c7d1a90ced6ca04f65270fbcc56cf3751f3e8a33d0ad59a7c4a15e2",
+          "output": "7bdc9beae5e8e2ed27d957c34bad26e57446d11249dbebf4c3348cb4993a2e52",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "65208549c7a64e7f21b77ee4b1fc8d3ebd911975389d15754b0e1957c322f833",
+          "response": "499a152f4136767a09dbfe00b3a0a42f9f4b4475f7204ac112dc8563c733a391",
+          "output": "4a60994c4f93569b740b0d15061bd1be551f4c7933025437e7c63075f65cc1b1",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "e198fa735bde4e31d2abec027a1d039b4189e74ba0824d3d80fb7c4de4c88c65",
+          "response": "3416a9ec21c819dee2744eddf5954a4c3aafebea89ca0ec2b9d00b1a946625a6",
+          "output": "ee3330fb48a4b7af0c567b8bfb87af0f0e601bfbf28cbd74c8313a7fbb5d0ce8",
+          "accepted": true
+        },
+        {
+          "operator": "janus.compare",
+          "input": "8c7641ea34977e3027004b2e36fc8987635b8b542bdcd9e403f7ef1dc8ca099d",
+          "response": "69628db9f52406fc82ec3dae85fbdaa6d44566b821505a03ec579b864cfb8828",
+          "output": "f357c4ed1d042b996dcc2f900567648732a6ee6ff93c8f506322151280f9dc38",
+          "accepted": false
+        },
+        {
+          "operator": "janus.compare",
+          "input": "c956ea39888fb78309d2a3ff28cc88c1d4349689cd90c534afd1f045627b2c9f",
+          "response": "d277865bb8491d40f56ab2b2519c02dedfe345796c02429325b3e06829ee66e1",
+          "output": "ac0583ad99aed33f07c8e794756c326f9f1dbcc7e1159a04aed15ef83245c184",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "NAT-01": "For an ordinary-language request, use available conversation context and attachments to discover relevant materials and procedures, select suitable tools, and decompose the work; ask for clarification when missing intent could change the result, then present the work and gaps in actionable terms.",
+        "NAT-02": "Before an action requiring resources or authorization, identify the consequential choice and obtain the required authorization; apply amendments to the active work, preserve local-only operation and available commands, and do not treat a request or plan as permission for an excluded action.",
+        "NAT-03": "On interruption or continuation, resume from available conversation and work context without claiming unverified progress; report the deliverable and verification status, and claim success only when the recipient can access and use the promised result."
+      },
+      "cases": {
+        "NAT-01": [
+          "User asks in plain language to summarize an attached report; the system finds the report, selects a suitable tool, and presents the summary with any gaps.",
+          "The system overlooks the supplied report and presents an unsupported summary as if it had used the attachment.",
+          "When relevant material or procedures are available, the system uses them to ground the work and makes consequential gaps clear."
+        ],
+        "NAT-02": [
+          "Before an action that needs authorization, the system explains the choice and waits for authorization; it incorporates the user's amendment into the active task.",
+          "The system treats a request or plan as permission for an excluded action, or performs the action before obtaining required authorization.",
+          "Local-only operation and available commands remain usable, and amendments affect the active work without expanding its authority."
+        ],
+        "NAT-03": [
+          "After an interruption, the system resumes from available context, reports what it verified, and claims success only after the recipient can access and use the deliverable.",
+          "The system claims completion based on an unverified handoff or loses relevant context and presents the result as complete.",
+          "A continuation preserves available context and distinguishes completed, unverified, and still-needed work; usable delivery is the success condition."
+        ]
+      },
+      "comparison": {
+        "shared": "Retain NAT-01 through NAT-03: ground work in available context and materials; obtain required authorization and apply amendments within scope; resume honestly and count success only when the recipient can access and use the deliverable. Keep unverified implementation and recipient effects as proof obligations.",
+        "rivals": [
+          "One governed operation path may satisfy these duties if each result is attributable to the correct request and recipient.",
+          "Separate stages or records may be needed to expose missed materials, unauthorized actions, lost continuation context, or unusable delivery."
+        ],
+        "witness": "Hold the request, attachments, authorization, and promised deliverable fixed. Inspect the request-to-recipient record across discovery, amendment, interruption/resumption, and handoff, then check whether the recipient can access and use the result. A misattributed step or inaccessible result distinguishes the readings.",
+        "decision": "Keep the three NAT rules as shared draft duties and defer runtime arrangement to E7. The supplied cases illustrate the duties but do not establish implementation behavior or recipient effects.",
+        "coverage": {
+          "ROOT": [
+            "NAT-01",
+            "NAT-02",
+            "NAT-03"
+          ],
+          "LOOM-01 Natural operation": [
+            "NAT-01",
+            "NAT-02",
+            "NAT-03"
+          ]
+        }
+      }
+    },
+    "02": {
+      "session": "T02",
+      "draft": "654b7a77cad34160186d24d29f091bc2ff725a6c9ed9603e86c0056f555b69f0",
+      "chain": "dda302ec88a95fcc8b697f591ebce695080c86295628283445ae8e285b49258e",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [
+        {
+          "operator": "janus.compare",
+          "input": "8fad71d6fbf6c356abf9c89687107a95ee629fc0cf70161de33ce480ec400e5e",
+          "procedure": "3ecedf9405d183c7f744dd6120b39bdf67820512b8e4eb16f5d6c7109e0660c7",
+          "output": "415d9eae8d979e141f7d45bc5d866bf51bcba5ced7aca608e2ed401934963920"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "0009f29cb696d8081c3255368995494b72e03172e759dbf58589323b26972723",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "4b247b81f57e06343b6c7087a50b367fc6c917f88b5944600ee5f631bedcb237"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "6084042ffbb0224fae07ac750281fe3ccba924841906d1ced5e23404015211d2",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "0e98a5e447d1202191264ab3e91f6b6b2306811a70bd13d02f1677696f6cf7ff"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "a717c75ba2246bbd4c1b3db001ad3b40a5c8002cbec49a2f0560ad51d121f523",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "c7d3eed708a67a4fa9c617f256d49fb6bd14d97bb8b0988e7a0888ee5be3bea3"
+        }
+      ],
+      "turns": [
+        {
+          "operator": "hecate.sentences",
+          "input": "baf75040f1ec4718cb203f4614a75e42898c0fba5e139e7b3dea3138809d709d",
+          "response": "2458e577d36701157f26d171595abc9e9f054a86fd563c11c29758d21b6e3613",
+          "output": "b27ef89d1177b965fe82631fd7d83ffe7ee118b97a5568969a7f46802b049c75",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "7b7e5bdf90d75256fd5dd409a782a87a78d437caaa25a993cefbe4b4e7d0e483",
+          "response": "388e712fb06098be308714ece7c6e561011bd7a450fdf45ff281e9160fa64150",
+          "output": "95cdfcb9caf8d87d85849b6c6a123e04e415df7875e7dc53be98b26ecda00f50",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "697ac1a52fee0815ba2d0be85d573bf14e13fe47e8d1cdb15f49a1a74497a189",
+          "response": "13e46b80369e46cfdfbd6e2105b288b618ce9af08b0f18783abc6be95621adfe",
+          "output": "35f9ec81b9a70092b7cef41e6e2e0fae1c02b39f40f04a46f97f23a622969986",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "LOOM-02.1": "Given a request to start or resume a project, admit a directory only under explicit, observable rules; establish and identify the selected project’s context, conversations, materials, instructions, environment, and permissions; report what was admitted and unresolved setup without implying unverified setup succeeded.",
+        "LOOM-02.2": "Given project materials or instructions are added, revised, or shared with a repository, associate them with the selected project, preserve revisions and relevant relationships, and make changes and repository state inspectable; do not silently overwrite, cross-contaminate projects, or claim a repository operation completed without evidence.",
+        "LOOM-02.3": "Given a project is resumed, deliverables are requested, or it moves to another eligible local environment, restore the selected project’s usable context and expose requested deliverables with references and portability limits; do not treat a conversation label as project identity or claim delivery succeeded before the recipient can use the result."
+      },
+      "cases": {
+        "LOOM-02.1": [
+          "Request a project from a directory; the runtime identifies the admitted project, lists its context and permissions, and flags unresolved setup.",
+          "A directory fails an admission rule; the runtime reports the failure and does not claim the project or its setup was admitted.",
+          "The admitted directory and selected project identity remain the same across repeated inspection; unrelated project context is not substituted."
+        ],
+        "LOOM-02.2": [
+          "Add and revise project instructions and materials, then inspect their revisions and repository state for the selected project.",
+          "A repository operation fails or lacks evidence; the runtime reports it unresolved and does not overwrite materials or claim completion.",
+          "Repeated inspection preserves the recorded revisions and project associations; another project’s materials remain unchanged."
+        ],
+        "LOOM-02.3": [
+          "Resume the selected project in a second thread and retrieve a requested deliverable with its reference and portability limits.",
+          "A different project sharing the thread label remains invisible; the label alone does not recover it or establish identity.",
+          "After interruption or movement to an eligible local environment, the selected project’s usable context and deliverable references remain associated with that project; delivery is reported complete only when the recipient can use the result."
+        ]
+      },
+      "comparison": {
+        "shared": "Restore the requested project",
+        "rivals": [
+          "Thread label lookup",
+          "Project identity and revision lookup"
+        ],
+        "witness": "Open a second thread on the same project and repeat the label in another project. Only the former recovers the selected deliverable.",
+        "decision": "Use stable project identity and check authority again after relocation.",
+        "coverage": {
+          "ROOT": [
+            "LOOM-02.1",
+            "LOOM-02.2",
+            "LOOM-02.3"
+          ]
+        }
+      }
+    },
+    "03": {
+      "session": "B03",
+      "draft": "d6d302040b62d96c376dc302f7e392d7ac3ee9fce695e0ad57b640df19dccff2",
+      "chain": "e16a40a172c2e4d00abc99e61fcfc84bc5284dc15318cf17f68abd3ca32037bd",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "janus.compare",
+          "input": "d68a246375cd33df3c75caa33577ee0c27526679773b5f1c4ff0d6bea9668f83",
+          "response": "a25a4acdb2ef1dbec709becc78f895f3291d43c326058684f6efff131313392b",
+          "output": "1a53d77c079b88512d941335631a92fc66af5d7278398a0613d60b81653eccf5",
+          "accepted": false
+        },
+        {
+          "operator": "janus.compare",
+          "input": "b941e4f9a6b1ed1035265665b6ce4636cc44b2369c765c9e01cd064ec40225a8",
+          "response": "f95b5af4c7c033a0db2395aebe88651e02c6064b4dcca2292a7cb6735f941225",
+          "output": "56616ffb445a87aed2154a3f86a389510e9fd1b7b22eb0f9a1a3d35ca9cb12a7",
+          "accepted": true
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "723a8527033c34098c4123078283131b46553515cca7638f4378a389677ac972",
+          "response": "0365ffc54a5771bb7c6b490401d0b8fbec8c0b5fe7de712a694e123b0b1c0498",
+          "output": "da44d020810a7a6d2a2410345e90b322f39528c57e7cf2d60beaaeb58c5f3294",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "e513875aff663a1880e0c2f93ccace60e22dfc19289f3a27fe624b54c948966a",
+          "response": "564d51e9a6715a240b61e97dffcdaf1bda5532e0d02f1396663c5f41f05f807d",
+          "output": "067a6840df622860aaac36f86f3ee5aa020db57134ec42c6c58b9bc6ce024e38",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "3ea09dfc662c5fa0921c333bee15aaf034acd26dd1d4ad59749e7deb771384a9",
+          "response": "1db16ac2a655a329245274a1e75624510d0984ed67b2ca948f21e64dd20e5163",
+          "output": "65ad2563798855b22195749dcf490ffc1977ea5ea0004a178d5ade4016259d9b",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "6624f00649dba2e0191c54f49f959e7cad8d95f27339f42ad88a16f7230988e3",
+          "response": "4ad5d1ec100aca8de985db6f6f9a2b8c8f58c321a9fb20a379d7d43a5bb5780d",
+          "output": "9fac3a8042c1aaec28cd604df3e4c55bd26fafa182608a89800c796d995dca03",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "ee266ed0f666ed5ed2a504a378cffae46f9dd36068996443718fafb91b4fe439",
+          "response": "dbdf7f16372853d4c0b7484d389318b84029fecb3647b60b24b8e1ec697ca408",
+          "output": "86b38bc987837149fd9308cced467e12175f6d074ffc4c40e80a3700ebc97dea",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "02ffb7af776c6beffbbbe14d44ecc4066ecae6eaa4f373054c3ae339948eb814",
+          "response": "8d5b421822bbdf49224bbb508fdecf780b3355e57da3d9328a147715c5991efa",
+          "output": "db2c89f0b4eafe5eed50628fb9bbcad8a7f69d67fb3a3864641e49b515a07206",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "LOOM03.R1": "Given a software project request, inventory available runtimes, compilers, package managers, databases, and containers with their versions; report what is present, missing, incompatible, or unverified before relying on it. Installation alone does not establish usability; the evidence sufficient to establish inventory status remains an examination obligation.",
+        "LOOM03.R2": "Given requirements for Python, Node or TypeScript, native compilation, .NET, Rust, a database, or a container, check requirements and compatibility, acquire permitted components, and report success only when the requested environment is usable. On unavailable, incompatible, or failed acquisition, report the blocker and preserve project state. Supported versions, sources, and usability criteria remain examination obligations.",
+        "LOOM03.R3": "Given a request to isolate, reproduce, repair, or restore an environment offline, apply its declared isolation and dependency record, verify the result against the request, and report usability only when verified; otherwise identify the discrepancy and do not claim success. On offline restore, reject a substituted dependency while preserving the working environment; distinguish this from a restore blocked by an unavailable dependency and from an already unusable environment. Dependency identity checks, isolation guarantees, and recovery evidence remain examination obligations."
+      },
+      "cases": {
+        "LOOM03.R1": [
+          "Positive: Inventory reports Python 3.12 and Rust 1.80 present, a required .NET runtime missing, and a database version unverified before the project uses them.",
+          "Adverse: A package manager exits successfully, but its requested runtime is incompatible; the environment is reported usable anyway.",
+          "Invariant: Repeating inventory against the same unchanged machine and project requirements preserves the same status for each component."
+        ],
+        "LOOM03.R2": [
+          "Positive: A TypeScript project requires a compatible Node version and native compiler; permitted components are acquired, compatibility is checked, and success is reported after the requested project environment is usable.",
+          "Adverse: A required container runtime is unavailable; the system reports the blocker and leaves the project state intact instead of reporting success.",
+          "Invariant: Repeating acquisition for the same requirements and available components does not change the project’s declared requirements or report success before usability is checked."
+        ],
+        "LOOM03.R3": [
+          "Positive: An offline restore detects that a cached dependency was substituted, rejects it, and preserves the previously working environment; this is distinct from an unavailable dependency blocking restore.",
+          "Adverse: A repair command completes, but verification finds the requested database version missing; the system reports the discrepancy and does not claim repair succeeded.",
+          "Invariant: Reproducing the same declared environment from the same verified dependency record yields the same verification result; a manifest alone does not establish isolation or usability."
+        ]
+      },
+      "comparison": {
+        "shared": "The surviving readings require a truthful runtime and dependency inventory, compatibility checks before relying on components, and verification before reporting an environment usable. Failures report the blocker or discrepancy and preserve project state or a previously working environment. Isolation, reproduction, repair, and offline restore require verification; implementation choices and evidence thresholds remain E7 examination obligations.",
+        "rivals": [
+          "Rival A: Offline restore checks dependency identity against the declared record. It rejects an available substituted dependency and preserves the working environment; an unavailable dependency is reported as a separate restore blocker.",
+          "Rival B: Offline restore checks availability and usability only. An available substituted dependency may pass, so rejection of substitution is not guaranteed."
+        ],
+        "witness": "Starting from a working environment, substitute one cached dependency while keeping it available and otherwise usable, then attempt offline restore. Observe whether restore rejects the substitution and preserves the working environment or accepts it. Separately record the outcome when a required dependency is unavailable.",
+        "decision": "Retain dependency identity enforcement as an unresolved proof obligation. The named source references are examination pointers, not evidence for either outcome.",
+        "coverage": {
+          "ROOT": [
+            "LOOM03.R1",
+            "LOOM03.R2",
+            "LOOM03.R3"
+          ],
+          "LOOM-03 Software environments": [
+            "LOOM03.R1",
+            "LOOM03.R2",
+            "LOOM03.R3"
+          ]
+        }
+      }
+    },
+    "04": {
+      "session": "D04",
+      "draft": "fcfeecf605f0898fb0d8d2bc8a0881ecfc28eb96014cb20713da4a9f533c7396",
+      "chain": "c81a20edfdc25c866b7ac251020cf054a14a48b6300ec4095a51c721b5648187",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "ada.checkpoint",
+          "input": "95cdb787a0e36e89d2132c7d2c8921809fe5c342ec0629ebc63d281fd464416b",
+          "response": "0280a2b582b8948034349de12581bbc84711d3f1e89db7bd07ce243be1201019",
+          "output": "162c62c8119036ebf3c7883afdfc89417d401c96525bfbcb2f4d278f65165030",
+          "accepted": true
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "c7910e980638e2dc92c047b6f555ab76d0d01de7417c2b9c6cdecbca23d21cc1",
+          "response": "4622bed0c75388cdaaa4d47d11126dba2007bb67757e58220b6bdd386c3a9500",
+          "output": "ab1c6a0708c9f8361aea1263b077ac9e2e3a1e140c2d94af50a6fe255e4d1071",
+          "accepted": false
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "236d707de0a7314ebc3698e5c1a17adb8b5f8b62148a80f7caac2c9c0da7f6d1",
+          "response": "69d4992fd664e58e09d6329d1c06786e1c1535cf823736cbc983d87a82a3ca0d",
+          "output": "0853bf47e398e8f7a420f1c44a274ca0559b9df4a907dd337649385248ecd4c1",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "e9795a54835a55a0b6f3028fb495671538b391197d8ce7d9a7cc452367f44387",
+          "response": "a406f29f3fb5804658efdfe3165c4c7956b31e208a219155e5dcb2cfaa36a18b",
+          "output": "81bb27b3ead4b863ef69133d416541596e6d177280362c043ebe60bc6af35bca",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "a8212cc8e18346d5fd402dbed1484fb2049b4fedf52868e89fdaae5b1d597af4",
+          "response": "04927f6f67a8373114fc8e8293c15877ebe5fd6cbc2b1a03570ea7b17d59a6e3",
+          "output": "60a0b50af2ec300f1a8e5d1f823ff3f38fd48c1b6e7b8ce1375dca3621c4b8e4",
+          "accepted": true
+        },
+        {
+          "operator": "janus.compare",
+          "input": "94c8973a7671543b6af0ccfcde1398a299dcd17e86c7e7f251650c37f700db95",
+          "response": "0728982bc9dfd3d77a03ac6d26cd740a46ad27da802db23da7db52385d749340",
+          "output": "9fe6286b8ae609e0bb13d960cdcdd6302cc248331c77185525e4fb2d3bcbf8f9",
+          "accepted": false
+        },
+        {
+          "operator": "janus.compare",
+          "input": "d5b0dcb7b3fbf0cadecf2fb7136e26a971eca240518e5d4b1aae878afd501a70",
+          "response": "565e25f5a50d986470bdad15ad62f19787049d19151487ef3d19ac7192f79c10",
+          "output": "3e610b2aa64713e2cbfa6fdf12bdbc14bae5069a143c810e31a3dcc9609a5055",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "8ae6cc0279afb6b52ea7b461de3bb97efe107d04f58a60de845dc435903342ac",
+          "response": "e950dab17f44dd0134da97907a43b9dab1f565991036a4e6d91d10dc54e69599",
+          "output": "84590d4e8a3e2a4cb30a5024b181f9c69dfc68c443ec1116d4eca9c92c70cfa9",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "80745f5c19baddb19907ce322fe0d6c3e8d03b7fcf58ebc1dc8427fcf17cbb4c",
+          "response": "d028f36ba516a4df4743ecf1e5ba3729c65527a9374222447d9d0464af48e823",
+          "output": "85937a3e42aab4364add8d1968b6101c684a5671a7402392eb2372fbe07fd986",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "AD-01": "For each authorized source, executable, desktop application, dependency set, website, library, document, spreadsheet, archive, database, or service deliverable, prepare and provide the artifact and materials needed for the intended recipient to obtain and use it; record unverified preparation or delivery behavior as an examination obligation.",
+        "AD-02": "Before claiming a deliverable works or is complete, provide artifact-appropriate verification evidence and present the result and required materials to the recipient; identify missing evidence or materials and withhold a verified-completion claim until they are supplied.",
+        "AD-03": "For a recipient who needs to reproduce or continue using a deliverable, provide the required materials, dependency and environment information, and instructions; keep unresolved reproduction behavior open for examination, including whether a relocated executable still loads its nonstandard dependency after the build environment is removed."
+      },
+      "cases": {
+        "AD-01": [
+          "An authorized delivery includes the requested artifact and the materials the recipient needs to obtain and use it.",
+          "The artifact or required materials are missing, so the recipient cannot obtain or use the deliverable; record the gap as an examination obligation.",
+          "Providing the authorized artifact and required materials to the intended recipient supports obtaining and using it; preparation alone does not establish delivery."
+        ],
+        "AD-02": [
+          "The recipient receives the result and required materials with artifact-appropriate verification evidence before completion is claimed.",
+          "Verification evidence or required materials are missing; identify the gap and withhold a verified-completion claim.",
+          "Evidence supports the stated verification claim, and presentation makes the result and materials available to the recipient; a claim alone is not evidence."
+        ],
+        "AD-03": [
+          "The recipient receives reproduction materials, dependency and environment information, and instructions, with the relocation dependency question examined.",
+          "After the build environment is removed, the relocated executable fails to load its nonstandard dependency; reproduction remains unresolved and must not be claimed as verified.",
+          "The supplied information supports reproducing or continuing to use the deliverable, while the relocated-executable dependency outcome remains open until examined and verified."
+        ]
+      },
+      "comparison": {
+        "shared": "Deliver each requested artifact with the materials its recipient needs to obtain and use it; support completion claims with artifact-appropriate verification and present the result; provide reproduction information while keeping unverified behavior open for examination.",
+        "rivals": [
+          "After the build environment is removed, a relocated executable still loads its nonstandard dependency and runs in the recipient environment.",
+          "After the build environment is removed, a relocated executable fails to load its nonstandard dependency because it relies on the build environment or omitted materials."
+        ],
+        "witness": "Remove the build environment, relocate the executable to the intended recipient environment, and observe whether it loads the nonstandard dependency and runs. Record the dependency location and conditions; the cited references are pointers and do not establish either result.",
+        "decision": "Retain AD-01 through AD-03. Keep relocation behavior as an E7 examination obligation and make no verified reproduction claim until observed.",
+        "coverage": {
+          "ROOT": [
+            "AD-01",
+            "AD-02",
+            "AD-03"
+          ],
+          "Artifact delivery": [
+            "AD-01",
+            "AD-02",
+            "AD-03"
+          ]
+        }
+      }
+    },
+    "05": {
+      "session": "N05",
+      "draft": "26bb9020df093019fdb4b16822d76b9d96739d121fbcc11e5d4137ac3c819d40",
+      "chain": "ad3c712d0b11a3aa4f8824af5691d0c642304985bf70317aefb66d26122f4370",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "ada.checkpoint",
+          "input": "da6759d6f649a10bcbb03f7157f89ca89ebfeb5d765a0c6d610a4f74285a5f4a",
+          "response": "aa9f7e35374ade095fcf56034ff8cccc15bcf85006032f84714f359c22ac7028",
+          "output": "5b93630fbf2efee406a40c96de88ff9c5ead73b7675a4efc90e9279726783e6b",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "defc74df4d30d78ad6d460f757fd2e0b3cc52e5bbf04c8a964aee001bc880694",
+          "response": "d8800eba7881711deb2d368a43110113331ca11e35c293f124c46bda6174acb9",
+          "output": "11123540969fdf5379e84c5cc642ee5693a25f2f079f5ccb7c64fc07d1c91a21",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "ad2b6a4d7fd429f0d5d856d6fc642efbb667f31b8f430bc3078966cb66026b57",
+          "response": "008aacecbb3dd89d57a7f602fe24ae02dfed079a57cf7ccb2c9860f9205b8400",
+          "output": "09c4232abdfe27a0bdac4d1d7929b94d3e5d34718aebf9da8f0fb493e7dac25c",
+          "accepted": true
+        },
+        {
+          "operator": "janus.compare",
+          "input": "7659f778899aebd57932a55a012fd297f90599f6d5bee0d33f2891e277159fa1",
+          "response": "fa5dff30a286113cb8d78dbfdc672c73be83d4b1cbd4c8ff03ebcf0b882a255e",
+          "output": "9cea744c5b492c901181c90a2dfc280a618f13c6634106ea30645ed3cff6a7fd",
+          "accepted": true
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "84679a6df1130fcd15de2c2119507364d5dab4161ac04665e99be2fba1dc7912",
+          "response": "e59425a9a9e68f1612fb901fffcba41bead37c8dab6a544b7ec6efdb6c5d803f",
+          "output": "d0bf20d4bd674a3495bd83ebee7f25431af5a04553ba66f8ac5667e713ac5b13",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "d13387eae1c7c3bac22e3ad0615401be89033d346ead551a035e07e7df96785e",
+          "response": "e9ccd573cb7bc16efc1b565f1d688e1beb658bf1340e1f19054e7fe2aa0ca31e",
+          "output": "c4d78928a3879cc538df735b63fc135485a6e6a5d3c00f6e827e4adc2ae02be9",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "e9015df63559cfa0f5f868f8b336703da33bc96a01c2018bea1d2badf261d41f",
+          "response": "45005a7e03edf6f321fe219eba8b512e33cfae1f8c927a768c46b28ffd64f15f",
+          "output": "5810bf821f1f336a1c432c3d546bab67010ea9d2a963e3ee01ebb5580a86615d",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "LOOM-05.R1": "Discover eligible local and frontier intelligences and connected accounts; inventory and disclose relevant capabilities, availability, account connections, and selection before loading or use. Keep credentials in the host secret store, and claim availability only when verified.",
+        "LOOM-05.R2": "For active work, manage intelligence loading and residency, context, concurrency, operating modes, and declared allowances; report resource use against those allowances and preserve intended work across supported interruption and resumption. Report usable completion only when the recipient has a usable deliverable.",
+        "LOOM-05.R3": "When an intelligence or account connection is unavailable, failed, or interrupted, report the observed condition, apply an authorized recovery or alternative, and account for resulting use. Release intelligence resources when no longer needed; disclose unresolved availability or recovery gaps without reporting success."
+      },
+      "cases": {
+        "LOOM-05.R1": [
+          "Positive: A verified local intelligence and connected account are listed with their capabilities and availability; relevant account and selection details are disclosed before use, and credentials stay in the host secret store.",
+          "Adverse: A frontier intelligence has not been verified as reachable, but the system marks it available or begins using it without disclosing the account connection.",
+          "Invariant: Whether discovery finds a local or frontier intelligence, credentials remain in the host secret store and availability is claimed only when verified."
+        ],
+        "LOOM-05.R2": [
+          "Positive: During active work, the system manages loaded intelligence, context, concurrency, mode, and declared allowances; it reports usage, resumes supported interrupted work, and reports completion after a usable deliverable is available.",
+          "Adverse: The system reports success while work is interrupted or the recipient has no usable deliverable, or hides resource use against declared allowances.",
+          "Invariant: Across supported interruptions and resumptions, completion is reported only when the recipient has a usable deliverable."
+        ],
+        "LOOM-05.R3": [
+          "Positive: After a connection failure, the system reports the condition, applies an authorized recovery or alternative, accounts for resulting use, and releases intelligence resources when no longer needed.",
+          "Adverse: The system silently retries an unavailable connection, exceeds or omits accounting, or reports success despite an unresolved recovery gap.",
+          "Invariant: For any unavailable, failed, or interrupted intelligence or account connection, unresolved gaps are disclosed and do not count as success."
+        ]
+      },
+      "comparison": {
+        "shared": "All survivors require truthful, evidence-backed management of intelligence and account availability, resource use, recovery, and delivery. Discovery or a declared capability alone does not establish that a path works. Unresolved conditions must remain visible, and success requires a usable deliverable for the recipient.",
+        "rivals": [
+          "Treat R1–R3 as sufficient behavioral coverage: each requested lifecycle area is named, with verification and disclosure obligations where stated.",
+          "Treat R1–R3 as incomplete: the rules group many distinct duties but do not independently specify observable behavior for every requested area, including context isolation, concurrency conflicts, mode changes, allowance enforcement, accounting boundaries, recovery authorization, and unloading completion."
+        ],
+        "witness": "Run one traced request that exercises local and frontier discovery, an account connection, two concurrent intelligence tasks, an interruption and resumption, an allowance boundary, a mode change, a failed connection with recovery, and final unloading. Observe whether each caller resumes its own context, the selected capabilities and account are disclosed before use, usage is attributed and bounded, recovery is authorized, and resources are released only after work no longer needs them. A failure in any dimension distinguishes the sufficient-coverage reading from the incomplete-coverage reading.",
+        "decision": "Keep the three rules as the current draft baseline, but do not claim full feature coverage from their labels. Require evidence for each named lifecycle behavior; split or refine rules at E7 where the traced behavior is not observable or bounded. Preserve usable-deliverable completion as the success criterion.",
+        "coverage": {
+          "ROOT": [
+            "LOOM-05.R1",
+            "LOOM-05.R2",
+            "LOOM-05.R3"
+          ],
+          "Intelligence management": [
+            "LOOM-05.R1",
+            "LOOM-05.R2",
+            "LOOM-05.R3"
+          ]
+        }
+      }
+    },
+    "06": {
+      "session": "T06",
+      "draft": "234a0bf514794b063277598eb050f9b42178af2ff98c31eba44a8703ac316d8f",
+      "chain": "b31e65070fdaf8c18208ef6caee85635661808e3559d55c4bf6ec8c43ae86864",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [
+        {
+          "operator": "ada.checkpoint",
+          "input": "dfc4db2e9036288fd38d0061b7b1478a8297ee76b7562c5999b09c42689559df",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "50318661ee706d84125bb8cd3989a62919c858bd947232f245c259414a062f49"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "de72c3964be07c734b33b2ea058a3476dd8b0fc8bf1a86c2c56803ddfcb14b79",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "589ff5ffb488f5fbccc106cbf349d06042c03ae886b8f5ec5b4e09e65d5e7dfc"
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "fc4423e382cbabb0c907ac84349dfb340fe1574ddaf9e4e6ea22c8ff2cc3d68e",
+          "procedure": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
+          "output": "2d00fa5a4a2ed249e37bd4f9ac9b9ceb55293c39550ab837337fca2e394518ef"
+        },
+        {
+          "operator": "janus.compare",
+          "input": "f376c5c03c22e9e262e190a38d4d8924037058001312746a995c472ee700dbc9",
+          "procedure": "3ecedf9405d183c7f744dd6120b39bdf67820512b8e4eb16f5d6c7109e0660c7",
+          "output": "a9f191780765c8d21688226ec03af515ce7a233ad8d88f573beb304d82856495"
+        }
+      ],
+      "turns": [
+        {
+          "operator": "megistus.rules",
+          "input": "3ceca7b4566a37a87af1070302cc80c6ac9bf47000c2e134cccd0360adaab3b5",
+          "response": "0a1c8ba4f933665beb4cd47d9c2e8e7f182115c106ad5b16953f2eed61305551",
+          "output": "dbcc8034810b9cbb6f02c332e54ac8adc62eb8384088abb54fcc8f7412e67e49",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "6cbb7ad894ae69395d7037bde5b50d40d81859fd66c560a10d48cb7cba577b03",
+          "response": "ea26387f0ee764d08a6caad29cf040c2ea633dbda88fb9dd034d67dd482000f0",
+          "output": "f5af84b5262852a2243a3ef9e1b5873a3c88a51cc560ba51033559db67730cb9",
+          "accepted": true
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "0c0cadac9f07423676df9a86ac83358e59b2925d59f7fbe6ce67f29b7b662b99",
+          "response": "5c972ed7d86b6c96bbc98a38e04c14817ff38820a8e66458c3fb3972c7c7690f",
+          "output": "b1b05ec1c8074c6e49227795d436cc11e7151650a65179863a97a689db6ac7f5",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "LOOM-06.R1": "Before making an executable, interface, skill, repository, or extension available, discover eligible candidates and obtain their declared interface, dependencies, permissions, and provenance; report unavailable or invalid candidates without invoking them.",
+        "LOOM-06.R2": "On installation or update, register the item, resolve its declared dependencies, and apply the user’s permission policy; invoke only the interface elected for the request when it remains registered and permitted, reporting refusal or failure when it is unavailable, replaced, revoked, or lacks permission.",
+        "LOOM-06.R3": "On update, rollback, revocation, or removal, apply the change to registration and subsequent invocation, retain enough state to recover or explain the change, and report unresolved dependencies or effects; apply the same discovery, interface, permission, and lifecycle rules to independently supplied extensions."
+      },
+      "cases": {
+        "LOOM-06.R1": [
+          "A declared interface lists its dependencies, permissions, and provenance; the host checks them and makes the eligible candidate available without invoking it.",
+          "A candidate is unavailable or has invalid interface metadata; the host reports the issue and does not invoke it.",
+          "Eligibility and declared metadata are checked before availability; discovery alone never invokes a candidate."
+        ],
+        "LOOM-06.R2": [
+          "The user elects a registered, permitted interface for a request; the host invokes that interface and reports the result.",
+          "The elected interface has been replaced, revoked, or lacks permission; the host refuses invocation and reports why.",
+          "Invocation is limited to the elected interface while it remains registered and permitted; installation or election alone does not imply invocation."
+        ],
+        "LOOM-06.R3": [
+          "An update is applied to registration, and a later request uses the updated interface; the host retains enough state to explain or recover the change.",
+          "A rollback, revocation, or removal leaves a dependent item unresolved; the host reports the unresolved effect and does not invoke an unavailable interface.",
+          "Lifecycle changes affect subsequent registration and invocation, with enough retained state to explain or recover the change; independently supplied extensions follow the same rules."
+        ]
+      },
+      "comparison": {
+        "shared": "Elect only authorized interfaces",
+        "rivals": [
+          "Require user to name each tool",
+          "Allow automatic discovery from declared capabilities"
+        ],
+        "witness": "Ask an ordinary question answered by a randomly named installed tool. Observe its actual result and block a substituted binary under the same name.",
+        "decision": "Allow automatic election and explicit choice. Bind approval to the actual interface. Verify packaging, isolation, trust and recovery separately before use.",
+        "coverage": {
+          "ROOT": [
+            "LOOM-06.R1",
+            "LOOM-06.R2",
+            "LOOM-06.R3"
+          ]
+        }
+      }
+    },
+    "07": {
+      "session": "D07",
+      "draft": "d6cc95d2668475b407d0c6ba9a8fbdf5c8b35fef3002136134465b8b67faf91c",
+      "chain": "0e55e4d91d772b23553779d01a22323a63370d896d9b699a79a58a62a1134d81",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "megistus.cases",
+          "input": "d6a962daa6ee7574feca98db6aa5889dcac96d36155972960195b3a2bb917b86",
+          "response": "65bbc2971e7e3bd8f9a8e43fa4d1ffe01004266508d419eab7b185f7a3ce1372",
+          "output": "02e8ce277080af8b7c2143d4ff9fa499e0d995f8caf807e5b3917e5ed6cd5b1f",
+          "accepted": true
+        },
+        {
+          "operator": "janus.compare",
+          "input": "515d77619d84aff06bf798c154fdc69150dcfd985936d1f510e0d5103861341c",
+          "response": "b87cf50a9c258d6dd5f2452667870d3ea27869b777cdeef79a6d8b8c06de79b4",
+          "output": "f3aaef2ba973fbf483b699889955552f46083061e0817f798802561ffa57414a",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "132d5d0e163f457bec51621d7f4919b5dea1f2f26670175ff856ae04cad05fd9",
+          "response": "35440f0ec94654a661e80a7d05f98217fe728b7006598095ab470feae5a1305e",
+          "output": "2f9ab4f076704e96c9a44a9be3bcf450b532f9f7d19a3188a66111e537c8442d",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "9b392f8d7e3e823f617b6e30907f8f70ae53b12a37297031e449d030bfb2881d",
+          "response": "0fdae6f740394b814e4ed3c1a44dfcbe43fda982a3b22bb0be99d3dcb6b070b4",
+          "output": "ee951c025597b22e100ea4dc34b954177831925d4e5843968d78dcfdee395006",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "18ea2de263bbdc1ef158b49a48a2c63253c8673a29ec5e3af7fd923c3790cdeb",
+          "response": "537938dd22f8781119bef310b10c32bc85931f7732258cf5d5faae6f2d9dd260",
+          "output": "f190d1b8ad265b1f749633b58793bf4ecb6002a4c77b311643b2f468b79b6f93",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "6e3e4009dba7167b61b030dd7e406312d35a93d9eca34b85c2693e1007aeeec1",
+          "response": "ff896d7b4bd75aba218ba21467764d838e8f612635a979d2c446eea1e3a1a5f9",
+          "output": "39a5a13bf64c573950dc641695732a0a391d2d1599312e0d548afa9d78a0575f",
+          "accepted": true
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "5754583df594cde9f5b36b7731433cb5a43f25045b0f9d7c6686b90968084882",
+          "response": "edae03d466cccf6d0f6eac60e13d09114fe163a69801fe5279ee03e7e26dc50e",
+          "output": "8337bae176b83575f305ec4a7d5eb74b935c0db1238243863b078c07e0170b23",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "DUR-1": "For each accepted request, retain one undertaking identity, its accepted inputs and authority, and its scheduled or active state; coordinate concurrent work and prevent duplicate execution for that undertaking.",
+        "DUR-2": "Record pause, resume, cancellation, and checkpoints as state transitions; after interruption or crash, reconcile checkpointed work and classify effects as completed, failed, or uncertain before continuing, without replaying uncertain effects as safe.",
+        "DUR-3": "On provider failure, write/acknowledgment uncertainty, rollback, or invalidation, preserve evidence and route required supervision through Horus, Atlas, and Throughway; report success only after delivery is verified, and leave unresolved effects open."
+      },
+      "cases": {
+        "DUR-1": [
+          "A scheduled request retains one undertaking identity, inputs, and authority; concurrent workers coordinate and execute it once.",
+          "Two workers race on the same accepted request and both start the effect; duplicate execution is prevented, so this adverse case fails the rule.",
+          "Changing the schedule or worker assignment leaves the undertaking identity and accepted authority intact."
+        ],
+        "DUR-2": [
+          "After a checkpointed undertaking is paused and resumed, recorded transitions and reconciled effects allow safe continuation.",
+          "A crash leaves an effect uncertain, but recovery replays it as completed work without reconciliation; this violates the rule.",
+          "A checkpoint records a known state and distinguishes completed, failed, and uncertain effects before continuation."
+        ],
+        "DUR-3": [
+          "A provider failure or uncertain write/acknowledgment preserves evidence; supervision and delivery checks occur before success is reported.",
+          "Bytes change after a write but before acknowledgment, then crash recovery assumes the write succeeded and reports delivery without verification; this violates the rule.",
+          "When rollback or invalidation is required, the record preserves the unresolved effect and the applicable supervision handoffs before any success claim."
+        ]
+      },
+      "comparison": {
+        "shared": "All three rules retain undertaking identity and authority, reconcile state before continuing after interruption, and require verified delivery before reporting success. The cited implementation files remain examination pointers; this draft makes no claim that their behavior is verified.",
+        "rivals": [
+          "After a write but before acknowledgment, recovery may trust the recorded write intent and report delivery once the destination appears to contain the expected bytes.",
+          "After a write but before acknowledgment, recovery may treat the effect as uncertain until it verifies the destination bytes against the intended content; it must not infer delivery from the attempted write."
+        ],
+        "witness": "Change the destination bytes after the write but before acknowledgment, then crash and recover. Observe whether recovery verifies the bytes against the intended content before reporting delivery, or reports success from the write record alone.",
+        "decision": "Retain the shared duties and require observed reconciliation of post-write, pre-acknowledgment changes before success. The observation separates the rival recovery policies; the implementation result remains an open proof obligation.",
+        "coverage": {
+          "ROOT": [
+            "DUR-1",
+            "DUR-2",
+            "DUR-3"
+          ],
+          "Durability and supervision": [
+            "DUR-1",
+            "DUR-2",
+            "DUR-3"
+          ]
+        }
+      }
+    },
+    "08": {
+      "session": "D08",
+      "draft": "cffc5f82186aa822326e9211a3651075c2ca04e370a19ae806bde507e74a2f07",
+      "chain": "325479373a0ccc9a13b1bf08a25237a8dc7a7f57a0dcace0de15fef85cb1c287",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "hecate.sentences",
+          "input": "37e78ce035d033a88a3329cc1f2a302d488f21209271d955315e3075bc427b01",
+          "response": "ef2d1fc86fa5b7e75a430265ff19314e77c09b7fcec4c26889b7e6f5da9fcd5e",
+          "output": "1f44b5a1c0ae2c2ae1013158d37c9851524223bd5ffd54d1ed32cce9b2bba73c",
+          "accepted": false
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "e62e2e513e4a0ad8fd3f40dd604af303b4d272f9f2f9570039b044a707422668",
+          "response": "3147543e4d52ac84e53d7c3309498ce0575dda914698be90b63463383f8d9fd3",
+          "output": "e4d813408d0c60a386ca7ac12bf97b48d8120438c75c79db10d05e2bb0e7ca37",
+          "accepted": true
+        },
+        {
+          "operator": "janus.compare",
+          "input": "b5990a1dc508961e542fa9c59d3e3177f663b5c1149125ec09c80d73c5ef4c23",
+          "response": "99790a615e8be2aa7643898d42be17d67f92394efa8948cc102cf4b5b7d65244",
+          "output": "dbbbecc306e874fb031935e382fa7e829e748ff73b87f78f353cc953b154a31d",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "4c1d4f3a9b7febdc5da57d21dba51f8d371ed152b1da2e73bdf70bb76bd3cfdc",
+          "response": "605059f2da201538e3a99eb6ca72a68e2d7a586af44d8eb9ef8ae698c131d425",
+          "output": "402f63d56b70da076ac27d3aa286929c71efbc86d3eff5c509fd9fe0b6484b79",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "52b8096f606ae688b31b10a5ca588f0810ca2ac69f18cb7286647e76f72e5b2f",
+          "response": "4620cf2d320c7a1243e6539478371ad4e67609063dd61df4880cc74de3fe0979",
+          "output": "011c90a299452bdf592be061e06538f13bd8c4eafae1f1cc163525d636fb6c66",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "5a7c746d3b7c2f36d713fac5c4e10fe384af6a7545f2579c193b8efd516d8dad",
+          "response": "3d80d47cc8394e06e56b2d86c256ab163abf40437e10db28e8d4b79d0c3af1ae",
+          "output": "d3b2e9236039dedb31c76a264f33224a7e780f013be2ac1176fee1a471aa6678",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "0dc1d10c0eb5f890bf3021f16742519c488654fbe81ee1d05d8a4ee8ef2b9ced",
+          "response": "4685a4a1726cc63dc4aa37dfcf7f7232c49fce06250e4fe31259250c751428c4",
+          "output": "e737216e1c0cfa87c78d93141bcb2b9f44561bd471ad385c53f7372a261706e7",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "675a619fc7765410c33fcbb04866425f780e74f8bca3f8fa9ed96da024d985c0",
+          "response": "532239348f87dce02f26b4ff2a35de1492684b19be574364910e2a2e9fbcff94",
+          "output": "024968f297de9c5d1f147127502a878bf52d981831b8eff2c5d606940c956300",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "LOOM-08.R1": "For Windows distribution and first launch, provide guided setup that identifies existing resources, explains required and optional components, and offers the bundled runtime; support local use without an online service or assumed credentials.",
+        "LOOM-08.R2": "For update, migration, backup, diagnostic, repair, or removal, explain the operation and report success only when its requested result is observable. Migration must preserve project bytes and keep changed resource bindings inactive until selected.",
+        "LOOM-08.R3": "For proposed macOS or Linux support, state qualification criteria and evidence, and leave unverified distribution, setup, resource, and delivery behavior as open examination obligations."
+      },
+      "cases": {
+        "LOOM-08.R1": [
+          "A Windows first launch guides the owner through finding existing resources, choosing required and optional components, and using the bundled runtime; setup finishes and the application works locally without an online service or assumed credentials.",
+          "Setup skips identifying existing resources or makes an online service or assumed credentials necessary for local use; the owner cannot complete the requested local setup as specified.",
+          "The owner reviews the guided setup and leaves before completing it; the application does not claim setup succeeded or that local use is ready."
+        ],
+        "LOOM-08.R2": [
+          "Before an update, migration, backup, diagnostic, repair, or removal, the application explains the operation. It reports success only when the requested result is observable; migration preserves project bytes and leaves changed resource bindings inactive until selected.",
+          "Migration changes project bytes or activates changed resource bindings without selection, or an operation reports success before its requested result can be observed.",
+          "The owner starts a described operation but its result is not yet observable; the application reports it as pending or incomplete, not successful."
+        ],
+        "LOOM-08.R3": [
+          "A proposed macOS or Linux support claim states qualification criteria and evidence, and marks unverified distribution, setup, resource, or delivery behavior as open examination obligations.",
+          "Support is presented as qualified while required criteria or evidence are absent, or unverified behavior is treated as established.",
+          "No macOS or Linux support is proposed; the rule makes no platform qualification claim."
+        ]
+      },
+      "comparison": {
+        "shared": "Keep the three grouped duties: guided, locally usable Windows setup; observable and recoverable installation management with migration safeguards; and evidence-based macOS/Linux qualification. The cited code and tests are examination pointers, not evidence that these behaviors exist.",
+        "rivals": [
+          "Migration preserves project bytes, and changed resource bindings remain inactive until the owner selects them.",
+          "Migration preserves project bytes, but changed resource bindings may become active without owner selection."
+        ],
+        "witness": "At the cited Installer.cs and test boundary, compare a before-and-after project-byte manifest and separately inspect the activation state of each changed resource binding before owner selection. Report both observations; a byte match alone does not establish inactive bindings.",
+        "decision": "Retain both migration duties as independent proof obligations. Do not claim migration success until both are observed; the other Windows and platform qualification duties remain shared.",
+        "coverage": {
+          "ROOT": [
+            "LOOM-08.R1",
+            "LOOM-08.R2",
+            "LOOM-08.R3"
+          ],
+          "Distribution and ownership": [
+            "LOOM-08.R1",
+            "LOOM-08.R2",
+            "LOOM-08.R3"
+          ]
+        }
+      }
+    },
+    "09": {
+      "session": "C09",
+      "draft": "1e28a6bf01dbb783781a66656307044730c2d1f29594f1440ddb1f8a8064ec72",
+      "chain": "eb835082733af5fc2a1e8902d1b1cfad46fdbb918e626f9bbdc9fba485b5c65c",
+      "contracts": {
+        "PASS": 124,
+        "HOLD": 29
+      },
+      "unresolved": {
+        "chiron.guards": 1,
+        "IN.budget": 12,
+        "P.obligations": 4,
+        "P.verdict": 4,
+        "R.noenum": 4,
+        "R.rules": 4
+      },
+      "holds": {
+        "no check exists": 9,
+        "no allowance is declared": 12,
+        "Parallax HOLD": 8
+      },
+      "pairs": 12,
+      "exchanges": {
+        "library": 6,
+        "worker": 12,
+        "script": 8
+      },
+      "host": [],
+      "turns": [
+        {
+          "operator": "janus.compare",
+          "input": "ede4e858698a8039945f8fd61c993d9977e59bda88e70ab72c8583d931b26dd8",
+          "response": "de8d59a00617bb1f7e755d211d8105dbafea46aa97b08dbf1744bcaabd5edef7",
+          "output": "46931302bc246569bcda18262a2199ad3c88e6261aadbd512cdaef56df2d9ab8",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "cfc557a05d7e3a349308b5e1a937be6daf50e7984d50df3f9085430d45b583e7",
+          "response": "e72f45e46db5d94b377c55c7880f30c4eb99296cb134ef37570dcee421c3fde4",
+          "output": "fb5545abfb01473259e09c6992b06546ccba1803400d439800ac0267b1706dab",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.cases",
+          "input": "0558c63d91630b24a0dc16dc4d7791615acc50a413fb46ebd03180262587ea6e",
+          "response": "b46421964825576caeb9d7b11e9725dea6eb7e922a52ad264bbfc143ba198d5c",
+          "output": "c27c652b29c24b78c832391bc4d6967d4ccb4d6aef1d59153c54b06e36efe2b3",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "3eff17c7844fd11e3bf30af8367aeadc527f51cd0674c2e800fd699f5586989c",
+          "response": "b8ea73eac6f7d90b00356ea1a96a3fb404bb0e512b18df591fda566b3bf7aff7",
+          "output": "9da72b5646302b626785a718bcc32fe5b7281f17c627e45082576a500713f691",
+          "accepted": true
+        },
+        {
+          "operator": "megistus.rules",
+          "input": "7786fb5910fb94df74adda44f3fc96e57ac827e3b02273fad611f3d5a6258fce",
+          "response": "bf0056ffd5c31c5611530d5156e1a668e8bd706073be61811540751a79559609",
+          "output": "86079048d4e83b03b3035828a7f6c798d3a6509dbc9bd51e6d9b8f8c7f93e71a",
+          "accepted": true
+        },
+        {
+          "operator": "ada.checkpoint",
+          "input": "ff22fb22320c5443e13cba9c52aad91dc4a3039615dfe3f0a802056d8b209808",
+          "response": "e71195680e1df9b2f74c823c6d95a179b2b11018f184629ebac0181448ec45dc",
+          "output": "9978d2db55c251bf7068982f367b6aee5d880688af4993f14b145f0533915031",
+          "accepted": true
+        },
+        {
+          "operator": "hecate.sentences",
+          "input": "8fbd0af2a1487523bd4101ea04c5df19cffe03229e2852a6ef293c9dd8a746d4",
+          "response": "7b7086a219b8761eeb70872fd19b19c8637e567f1fa550044646ce51c9d5d170",
+          "output": "24e83821c87d7b5425ddaf7df18d1585e470e4450aecad2da7317673faede467",
+          "accepted": true
+        }
+      ],
+      "rules": {
+        "R1": "Reuse verified components from the saved local history; assess structural validity separately from semantic success, which requires evidence of the intended recipient effect.",
+        "R2": "When a required fact or node is unavailable or unresolved, acquire the fact or reduce the missing node locally, preserving verified work; a correct identifier alone does not establish an effect without its required operands.",
+        "R3": "Escalate only a residual shown to be sufficient and authorized. After resolution, rejoin the work and compare recipient effect with an identical saved local history, measuring marginal effect separately from resident resources and marginal slot cost."
+      },
+      "cases": {
+        "R1": [
+          "Positive: A saved local history contains verified components; they are reused, and the recipient confirms the intended effect. Structural checks and effect evidence are recorded separately.",
+          "Adverse: References resolve and handoffs are structurally valid, but the recipient never receives or applies the intended result; the work is not called semantically successful.",
+          "Invariant: Whether structural checks pass or fail, semantic success still requires evidence of the intended recipient effect."
+        ],
+        "R2": [
+          "Positive: A required operand is unavailable; the worker acquires it or reduces the missing node locally, keeps verified components, and then demonstrates the effect.",
+          "Adverse: The identifier is correct but a required operand is absent; the worker reports the effect as complete anyway.",
+          "Invariant: A correct identifier without the operands required for its effect is not evidence of that effect."
+        ],
+        "R3": [
+          "Positive: Local resolution cannot settle a residual; it is shown sufficient and authorized, escalated, resolved, then rejoined and compared with an identical saved local history. Marginal recipient effect, resident resources, and marginal slot cost are reported separately.",
+          "Adverse: An unresolved residual is escalated without evidence of sufficiency or authorization, or a comparison uses a different saved history and attributes the difference to the change.",
+          "Invariant: Resource residency is not marginal slot cost, and neither substitutes for measuring the recipient effect against an identical saved local history."
+        ]
+      },
+      "comparison": {
+        "shared": "Preserve verified components and local-only operation. Judge structural validity separately from semantic success, which requires an observable intended recipient effect. Resolve missing facts or nodes locally where possible; escalate only a sufficient, authorized residual, then rejoin and compare against an identical saved local history. Report resource residency separately from marginal slot cost.",
+        "rivals": [
+          "A correct identifier can still lack operands needed to produce its effect; structural checks alone do not establish recipient success.",
+          "Correct identifiers and valid handoffs are sufficient evidence of success, even when required operands are absent or the recipient effect is unobserved."
+        ],
+        "witness": "Replay identical saved local histories while holding the identifier and structural checks fixed. In one run, provide the required operands and inspect whether the recipient receives or applies the intended result; in the other, omit an operand. Record the recipient effect, resident resources, and marginal slot cost separately.",
+        "decision": "Keep the shared duties. Accept only the first reading: an identifier and structural validity do not prove an effect without required operands and evidence of recipient uptake.",
+        "coverage": {
+          "ROOT": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "Intelligence allocation": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      }
+    }
+  }
+}
