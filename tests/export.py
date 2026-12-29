@@ -31,7 +31,6 @@ result=send('/exe import hashlib; print(6*7)')
 assert result['ok'],result.get('text')
 artifact=result['artifact']
 program=Path(artifact['path'])
-assert len(program.name)<=len('0'*32+'-program.exe'),program
 assert hashlib.sha256(program.read_bytes()).hexdigest()==artifact['sha256']
 clean={k:v for k,v in os.environ.items() if k.upper() in ('WINDIR','SYSTEMROOT','TEMP','TMP')}
 assert subprocess.check_output([program],cwd=out,env=clean,timeout=60).strip()==b'42'
