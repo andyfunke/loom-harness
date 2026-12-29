@@ -52,8 +52,7 @@ Send text and attach files to chat. The configured inference resource receives y
  /preview HTML   Export self-contained HTML for local viewing
  /repair-project GOAL   Send a trusted flat Python ZIP to the configured intelligence and test the proposed edit
  /tools   List tools available with approval
- /agent-tools on|off   Set a thread override. Use inherit to clear it.
- /agent-tools project-on|project-off   Set the default for this project.
+ /agent-tools on   Offer tool names to the model. Use off to revoke
  /tool JSON   Run one approved tool with a tool name and arguments array
  /container JSON   Run a local image with restricted options
  /install-skill NAME   Attach a trusted text procedure
@@ -260,14 +259,6 @@ class Conversation:
         self.event(name,'consumed',dict(output=item['id'],input=parent['id']),start)
         return result
 
-    def deliver_source(self,kind,source):
-        if not source.strip():raise ValueError('Select or paste one source')
-        if kind=='exe':return environment.executable(self,source)
-        if kind!='preview':raise ValueError('Unknown delivery operation')
-        result=environment.deliver(self,'preview.html',source.encode())
-        result['text']='Open this local preview only if you trust its scripts. '+Path(result['artifact']['path']).as_uri()
-        return result
-
     def dispatch(self,req) -> dict[str,Any]:
         text=req.get('text','')
         if not isinstance(text,str):
@@ -319,15 +310,8 @@ class Conversation:
         if cmd=='/tool':
             result=environment.invoke(self,json.loads(arg))
             return self.reply(result['stdout'],process=result)
-        policy_key='tools.'+digest(req.get('project','default').encode())
         if cmd=='/agent-tools':
-            if arg in ('project-on','project-off'):
-                self.call('store',key=policy_key,value=dict(enabled=arg=='project-on',revision=self.occurrence))
-                return self.reply('Project default '+arg+'. Explicit thread settings still apply.')
-            if arg=='inherit':
-                self.state.pop('agent_tools',None)
-                return self.reply('Following project tool policy.')
-            if arg not in ('on','off'):raise ValueError('Choose on, off, inherit, project-on or project-off')
+            if arg not in ('on','off'):raise ValueError('Choose on or off')
             self.state['agent_tools']=arg=='on'
             return self.reply('Tool discovery '+arg+'. Each invocation requires local approval. Output stays local.')
         if cmd=='/service':
@@ -383,11 +367,20 @@ class Conversation:
             if len(matches)!=1 or not arg: raise ValueError('Choose one unambiguous revision.')
             self.state.update(head=matches[0]['id'],pending=None,approved=None)
             return self.reply(matches[0]['content'],revision=matches[0]['id'])
-        if cmd in ('/preview','/exe'):
-            if paths and (arg or len(paths)!=1):raise ValueError('Use one source')
+        if cmd=='/preview':
+            if paths and (arg or len(paths)!=1):raise ValueError('Use one HTML source')
+            html=self.attachment(paths[0]).decode('utf-8-sig') if paths else arg
+            if not html and self.branch():html=self.branch()[-1]['content']
+            if not html:raise ValueError('Select or paste self-contained HTML')
+            result=environment.deliver(self,'preview.html',html.encode())
+            result['text']='Open this local preview only if you trust its scripts. '+Path(result['artifact']['path']).as_uri()
+            return result
+        if cmd=='/exe':
+            if paths and (arg or len(paths)!=1):raise ValueError('Use one Python source')
             source=self.attachment(paths[0]).decode('utf-8-sig') if paths else arg
             if not source and self.branch():source=self.branch()[-1]['content']
-            return self.deliver_source(cmd[1:],source)
+            if not source:raise ValueError('Paste Python after /exe or select a source')
+            return environment.executable(self,source)
         if cmd=='/source' or (paths and cmd=='/admit'):
             if len(paths)>1:raise ValueError('Select one source revision.')
             raw=self.attachment(paths[0]) if paths else arg.encode()
@@ -444,51 +437,19 @@ class Conversation:
             try: body=raw.decode()
             except UnicodeDecodeError: body='[Binary attachment retained locally. SHA-256 '+digest(raw)+']'
             content+='\n\nAttachment '+Path(path).name+'\n'+body
-        def policy():
-            if 'agent_tools' in self.state:return dict(enabled=self.state['agent_tools'])
-            return self.call('load',key=policy_key).get('value') or {}
-        grant=policy()
-        enabled=grant.get('enabled',False)
-
-        def invoke(proposal,offered):
-            if policy()!=grant:raise PermissionError('Project tool policy changed during inference')
-            return loomgen.invoke(self,text,proposal,offered)
-
-        source=None
-        if len(files)==1 and Path(paths[0]).suffix.lower() in ('.py','.html','.htm'):
-            source=raw.decode('utf-8-sig')
-        if not files:
-            blocks=re.findall(r'^```(?:python|py|html)?[ \t]*\r?\n(.*?)^```[ \t]*\r?$', text, re.M|re.S|re.I)
-            if len(blocks)==1 and text.count('```')==2:source=blocks[0]
-        if enabled:
+        if self.state.get('agent_tools'):
             offered=environment.tools(self)
-            shortlist=loomgen.related(text,offered,2) if not files and not turns and not source else []
+            shortlist=loomgen.related(text,offered,2) if not files and not turns else []
             if shortlist:
                 candidate=loomgen.propose(self,text,shortlist)
                 if candidate is not None:
-                    return invoke(candidate,offered)
+                    return loomgen.invoke(self,text,candidate,offered)
             turns.insert(0,dict(role='system',content=environment.tool_prompt(offered,text)))
-        if source:
-            turns.insert(0,dict(role='system',content=(
-                'When the user asks to package the supplied Python program as a Windows executable, '
-                'reply only {"deliver":"exe"}. For a requested local HTML preview reply only '
-                '{"deliver":"preview"}. Never change the supplied source. Otherwise answer normally.')))
-        mode='loomgen.proposal' if enabled else 'chat'
+        mode='loomgen.proposal' if self.state.get('agent_tools') else 'chat'
         response=self.model(turns+[dict(role='user',content=content)],mode)
-        if source:
-            try:selection=environment.proposed_files(response)
-            except ValueError:selection=None
-            if isinstance(selection,dict) and 'deliver' in selection:
-                if set(selection)!={'deliver'}:raise ValueError('Only the supplied source can be delivered')
-                if files and digest(self.attachment(paths[0]))!=files[0]['sha256']:
-                    raise ValueError('Attachment changed during selection')
-                result=self.deliver_source(selection['deliver'],source)
-                self.add('user',content,original=text,attachments=files)
-                self.add('assistant',result['text'])
-                return result
-        if enabled and re.fullmatch(r'(?:<unused\d+>\s*){8,}',response.strip()):
+        if self.state.get('agent_tools') and re.fullmatch(r'(?:<unused\d+>\s*){8,}',response.strip()):
             raise ValueError('Model returned repeated placeholder tokens. No tool was run.')
-        if enabled:
+        if self.state.get('agent_tools'):
             try:proposal=environment.proposed_files(response)
             except ValueError:proposal=None
             if proposal is None and not files and not shortlist:
@@ -496,7 +457,7 @@ class Conversation:
             if isinstance(proposal,dict) and 'tool' in proposal:
                 if set(proposal) not in ({'tool','arguments'}, {'tool','arguments','inspect'}):
                     raise ValueError('Invalid tool proposal')
-                return invoke(proposal,offered)
+                return loomgen.invoke(self,text,proposal,offered)
         self.add('user',content,original=text,attachments=files)
         item=self.add('assistant',response)
         self.event('conversation','consumed',item['id'])

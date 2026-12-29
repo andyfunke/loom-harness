@@ -22,9 +22,7 @@ Run `python -B -m unittest discover -s tests -p "lv_test*.py"` on Windows. This 
 
 ## LoomGen • Installed tools
 
-Attach a single Python or HTML file or paste one fenced code block and ask the configured model for an executable or preview. Loom binds a recognized delivery proposal to that supplied source. Compilation still requires approval.
-
-Use `/agent-tools project-on` for a project default and `/agent-tools project-off` to withdraw it. Explicit thread settings override the default until `/agent-tools inherit`. Enable `/agent-tools on` once per thread and ask your question normally. On a standalone first question with at least two matching name tokens, Loom first asks the model to choose from the matching executables. Otherwise, or if it makes no selection, the general tool prompt lists all eligible executable names. The normal process gate still applies to each individual invocation. Container runtimes retain their existing separate authorization boundary. Turn discovery off with `/agent-tools off`.
+Enable `/agent-tools on` once per thread and ask your question normally. On a standalone first question with at least two matching name tokens, Loom first asks the model to choose from the matching executables. Otherwise, or if it makes no selection, the general tool prompt lists all eligible executable names. The normal process gate still applies to each individual invocation. Container runtimes retain their existing separate authorization boundary. Turn discovery off with `/agent-tools off`.
 
 When the model asks for context or reports an inability, Loom may ask once more using only executable names that share a word with the request. The model can select a name alone for a default invocation or propose arguments. A name match alone never runs a process. Review the exact executable, its default behavior and every argument before approving. There is no guarantee that a model will identify the appropriate capability or know its syntax.
 
