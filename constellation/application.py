@@ -31,6 +31,8 @@ Send text and attach files to chat. The configured inference resource receives y
  /history   Inspect revisions and parent links
  /save NAME   Export the selected material under your profile
  /project-share [EXPORTED_NAME]   Share the selected message and optionally one saved file within this project
+ /project-export [EXPORTED_NAME]   Save the selected revision and optionally one exact saved file in a ZIP. Keep the digest separately
+ /project-restore SHA256   Attach a trusted project ZIP in an empty thread. Restores material only. Transfer dependencies separately
  /project-open   Copy the shared revision and checked file into this thread
  /project-unshare   Stop future imports. Existing copies remain
  /procedures   List available procedures
@@ -396,6 +398,13 @@ class Conversation:
             elif arg in ('on','off'):self.state['agent_tools']=arg=='on'
             else:raise ValueError('Choose on, off, project-on, project-off or inherit')
             return self.reply('Tool discovery '+arg+'. Each invocation requires local approval. Output stays local.')
+        if cmd in ('/project-export','/project-restore'):
+            from . import transfer
+            if cmd=='/project-export':
+                if paths:raise ValueError('Export the selected revision without attachments')
+                return transfer.export(self,arg)
+            if len(paths)!=1:raise ValueError('Attach one trusted project ZIP')
+            return transfer.restore(self,paths[0],arg)
         if cmd in ('/project-share','/project-open','/project-unshare'):
             if paths or (arg and cmd!='/project-share'):raise ValueError('Unexpected project operand.')
             return self.project_material(cmd,arg)
