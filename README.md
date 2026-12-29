@@ -2,6 +2,24 @@
 
 This is a local integration build. Product qualification is open. Do not rely on it to qualify or release generated software.
 
+## LoomGen • Bounded intelligence
+
+Discovery-enabled chat starts on a local provider. General chat comparison grants do not authorize exporting a tool request. A host can grant `loomgen.tool` and `loomgen.argument` independently in the pair's routes. Choose `adaptive` for local first, `local` to keep the operation local, `reviewer` for direct scoped review or `compare` for two observations. Conflicting candidates stop. The ordinary desktop does not inherit the active ChatGPT session or create an external connection automatically.
+
+External review requires an explicitly configured HTTPS recipient with input and output prices and a host implementation of `approve_residual(packet)`. The default is to withhold. Approve only the displayed identifier-selection packet, provider, model and maximum exposure. Identifier names can themselves disclose private information. Only enable this transport for providers whose input tokenization, framing, price bounds and output limits you have verified. The host uses a UTF-8 byte estimate plus framing allowance. A provider overrun cannot be undone. A local timeout stops waiting and rejects late results, but it cannot cancel billing by an external service.
+
+The parent allowance in the local profile admits at most three local inferences and one reviewer inference across the proposal, tool and argument boundaries. The reviewer allowance is 1,024 input tokens, 128 output tokens and 30 seconds. Missing usage stays fully reserved. Inspect `inference_budget` in the host database and the parent-linked events for actual attempts. Provider grants never authorize a process. The local process gate still applies after rejoining.
+
+### Reproduce the examination
+
+Run `python -B -m unittest discover -s tests -p "lv_test*.py"` on Windows. This includes simulated providers. Use a fresh private directory for each campaign and retain generated inputs separately from the runtime.
+
+* `python -B tests/lv_deck.py CAMPAIGN` writes the pinned queue and independent state.
+* `python -B tests/lv_trials.py CAMPAIGN RESULTS INSTALL` checks six isolated recipient fixtures, then compares controlled proposals. The projection pass uses captured data. A matching proposal alone cannot establish a delivered effect.
+* `python -B tests/lv_trials.py --controls CAMPAIGN RESULTS INSTALL` uses the installed Channel against clean and damaged operands with a test-only allowlist. Use a trusted disposable directory and the same installation.
+* `python -B tests/lv_review.py REVIEW INSTALL` emits synthetic questions. Save an independent review keyed by request ID as `replies.json`. Append `forced` to replay controlled local failures or `local` to invoke a separately started loopback model named `loom-lc` on port 1234. Both modes simulate HTTPS from the recorded replies. They cannot measure live external service latency or price.
+* The opt-in `tests/lv_holdout.py INSTALL OUTPUT SEAL` requires `LOOM_LIVE_DISCOVERY=loom-lc` and a private JSON seal containing a `pins` mapping from installation-relative paths to SHA-256 digests. It compiles disposable executables and approves only those binaries. Keep model output, profiles and receipts private.
+
 ## LoomGen • Installed tools
 
 Enable `/agent-tools on` once per thread and ask your question normally. On a standalone first question with at least two matching name tokens, Loom first asks the model to choose from the matching executables. Otherwise, or if it makes no selection, the general tool prompt lists all eligible executable names. The normal process gate still applies to each individual invocation. Container runtimes retain their existing separate authorization boundary. Turn discovery off with `/agent-tools off`.
