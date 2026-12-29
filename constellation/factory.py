@@ -2,6 +2,7 @@
 from concurrent.futures import Future
 from datetime import datetime, timezone
 from pathlib import Path
+import ast
 import hashlib
 import importlib.util
 import json
@@ -239,6 +240,10 @@ class Recipient:
             module='emit/'+f['emit']+'.py'
             if module not in self.factory.modules['codegen']['files']:
                 raise ValueError('Unbound emitter')
+            if f['emit']=='python' and not f.get('rows'):
+                feature,_=self.engine.feature(f['scope'])
+                if feature and not feature.get('operations') and not feature.get('opens') and not feature.get('port'):
+                    raise ValueError('No Python operations to emit from rows. Use the approved plan.')
         else:
             raise RuntimeError('Isolated execution recipient required for '+relative)
         write_json(self.job/'effects'/f['ticket'],dict(operation=f['operator'],scope=scope))
@@ -271,6 +276,46 @@ class Recipient:
                 raise
         return act
 
+    def owned_bytes(self, card, kind, path):
+        folder = self.job / kind / sha(card.encode())
+        if path.parent != folder or path.resolve() != path or not path.is_file():
+            raise ValueError('Missing or redirected construction file: ' + path.name)
+        with self.engine.lock:
+            owner = self.engine.state['owned'].get(str(path), {})
+            raw = path.read_bytes()
+            if owner.get('scope') != 'card:' + card or owner.get('sha') != sha(raw):
+                raise ValueError('Unowned or changed construction file: ' + path.name)
+        return raw
+
+    def frozen_tests(self, card):
+        with self.engine.lock:
+            born = self.engine.state['born'].get('card:' + card, {})
+            if (not born.get('files') or born.get('open')
+                    or born.get('revision') != self.manifest['authority']):
+                raise ValueError('Missing or incomplete frozen tests for ' + card)
+            return {Path(p).name:self.owned_bytes(card, 'tests', Path(p)) for p in born['files']}
+
+    def product(self, card):
+        feature, _ = self.engine.feature('card:' + card)
+        name = (feature or {}).get('path')
+        if not name or Path(name).name != name or Path(name).is_reserved():
+            raise ValueError('Missing or unsupported module declaration for ' + card)
+        path = self.job / 'source' / sha(card.encode()) / name
+        raw = self.owned_bytes(card, 'source', path)
+        if not raw.strip():
+            raise ValueError('Empty module: ' + name)
+        if path.suffix.lower() == '.py':
+            try:
+                tree = ast.parse(raw, filename=name)
+                compile(tree, name, 'exec')
+            except SyntaxError as exc:
+                raise ValueError('Invalid Python module: ' + name) from exc
+            if not any(not isinstance(node, ast.Pass) and
+                       not (isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant))
+                       for node in tree.body):
+                raise ValueError('Python module contains no implementation: ' + name)
+        return dict(name=name, sha256=sha(raw), content=raw.decode('utf8'))
+
     def perform(self, op, actor, f, reply):
         if actor=='lovelace':
             if f['phase'] not in ('select','admit','review'):raise ValueError('Unknown checkpoint')
@@ -300,6 +345,12 @@ class Recipient:
         scope=f['scope'].partition(':')[2] or 'ROOT'
         if op=='horus.swarm_dispatch':
             return dict(owner=scope,slice=self.engine.packets[scope][0],job=f['job'])
+        if op in ('horus.epoch_join','horus.epoch_qualify'):
+            product = self.product(scope)
+            tests = self.frozen_tests(scope)
+            return dict(module=product['sha256'], tests={k:sha(v) for k,v in tests.items()},
+                        scope='Python syntax and frozen inventory only' if product['name'].lower().endswith('.py')
+                        else 'file and frozen inventory only')
         if f.get('tool'):
             return self.tool(f,scope,reply)
         if op not in ('hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
@@ -310,10 +361,11 @@ class Recipient:
                        instruction=f['reply_contract']['instruction'],scope=scope,
                        spec_lines=f.get('spec_lines'),sentences=f.get('sentences'),turned_back=f.get('turned_back'))
         if op.startswith('megistus.lower'):
-            context['tests']={p.name:p.read_text(encoding='utf8') for p in (self.job/'tests'/sha(scope.encode())).glob('*')}
-            if not context['tests']:raise ValueError('Missing epoch tests')
+            context['tests']={name:raw.decode('utf8') for name,raw in self.frozen_tests(scope).items()}
         if op=='megistus.lower_code':
             context['plan']=json.loads((self.job/'plans'/sha(scope.encode())).read_bytes())
+            context['prerequisites']={edge['from']:self.product(edge['from'])
+                                      for edge in self.manifest['crossings'] if edge['to']==scope}
         target = ('Return the case tree as JSON.' if op=='hecate.enumerate' else
                   'Return the plan as a JSON object.' if op=='megistus.lower_plan' else
                   'Return a JSON object mapping safe simple filenames to full UTF-8 text. No directories.')
