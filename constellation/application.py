@@ -369,12 +369,19 @@ class Conversation:
             if not matches: raise ValueError('Unknown observation in this thread.')
             return self.reply(json.dumps(matches,ensure_ascii=False,indent=2),events=matches)
         if command=='/jobs':
+            from . import construction
             jobs=[self.app.factory().inspect(p) for p in self.state['jobs'].values()]
+            jobs.extend(construction.jobs(self))
             return self.reply(json.dumps(jobs,ensure_ascii=False,indent=2) if jobs else 'No construction jobs in this thread.',
                               jobs=jobs,actions=[action('Resume '+j['execution'][:14],'/resume '+j['execution'])
                                                  for j in jobs if j['status']=='held'])
         if cmd in ('/resume','/retry'):
             job,_,ticket=arg.partition(' ')
+            if job in self.state.get('genesis_jobs',{}):
+                if cmd!='/resume' or ticket:
+                    raise ValueError('Use /resume JOB for native read-only reconciliation.')
+                from . import construction
+                return construction.resume(self,job)
             p=self.state['jobs'].get(job)
             if not p:raise ValueError('Choose a recorded job in this thread with /jobs.')
             if (cmd=='/retry')!=bool(ticket):raise ValueError('Use /resume JOB or /retry JOB TICKET.')

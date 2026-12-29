@@ -34,9 +34,10 @@ os.environ['SUPERGIT'] = str(pat/'supergit/scripts/supergit/hashing.py')
 sys.path[:0] = [str(pat/'legis/scripts'), str(pat/'testgen'), str(pat/'archimedes')]
 import slices
 genesis.slices = slices
-host = genesis.Host(work, spec, False)
+resume = len(sys.argv)>3 and sys.argv[3]=='resume'
+host = genesis.Host(work, spec, resume)
 genesis.require(host.cards == list(plan['cards']), 'Changed card order')
-host.run.run(int(sys.argv[2]))
+(host.run.resume if resume else host.run.run)(int(sys.argv[2]))
 genesis.require(host.delivered and host.run.complete, 'No delivery')
 genesis.write(work/'delivery.json', host.delivered)
 host.event('DELIVERED', files=host.delivered['files'])
@@ -66,10 +67,13 @@ os.environ.update(PATH=str(root/'runtime/bin')+':/usr/bin:/bin', FALSE_BATTERY_H
 import fcntl
 lock = open(root/'.loom-active', 'a')
 fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+job_lock = open('../.genesis-active', 'a')
+fcntl.flock(job_lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
 cmd = [sys.executable,'-B','-u','recovery/genesis.py','runs/workshop','runs/plan.json',sys.argv[2]]
-build = cmd + ['--go'] if sys.argv[3] == '1' else [
-    sys.executable,'-I','-B','-u','-c',sys.argv[4],sys.argv[2],sys.argv[3]]
-for command in (cmd, build):
+resume = len(sys.argv)>5 and sys.argv[5]=='resume'
+build = cmd + ['--go'] + (['--resume'] if resume else []) if sys.argv[3] == '1' else [
+    sys.executable,'-I','-B','-u','-c',sys.argv[4],sys.argv[2],sys.argv[3],*sys.argv[5:]]
+for command in ((build,) if resume else (cmd, build)):
     proc = subprocess.Popen(command, start_new_session=True, stdin=subprocess.DEVNULL)
     while proc.poll() is None:
         if select.select([sys.stdin],[],[],.2)[0]:
@@ -102,7 +106,30 @@ def inventory(folder):
     return result
 
 
-def bind(host, directory, name):
+def checkpoint(work):
+    """Only the native read-only reconciliation cases can be offered again."""
+    state = read(work/'run.json')
+    identity = state['identity']
+    spec = work.with_suffix('.md')
+    if (not state['started'] or state['complete'] or (work/'delivery').exists()
+            or identity['execution']!=work.name or spec.resolve(strict=True)!=spec
+            or sha(spec.read_bytes())!=identity['authority']):
+        raise ValueError('Changed or completed Genesis session')
+    pending = dict(state['active'])
+    for held in state['deferred'].values():
+        if not held.get('reconcile') or not held.get('active'):
+            raise ValueError('Unresolved deferred work')
+        pending.update(held['active'])
+    if not pending or any(not re.fullmatch('[a-f0-9]{32}', t) for t in pending) or any(
+            row.get('operator') not in ('megistus.gates','examiner.independent')
+            or row.get('phase')!='execute' or row.get('run')!=work.name
+            or row.get('revision')!=identity['authority'] for row in pending.values()):
+        raise ValueError('No safe read-only Genesis checkpoint')
+    return dict(tickets=sorted(pending), accepted=len(state['accepted']),
+                checkpoint=sha((work/'run.json').read_bytes()))
+
+
+def bind(host, directory, name, resume=None):
     if (directory.parent.parent != host.root/'jobs' or directory.name != 'host'
             or not re.fullmatch('genesis-[a-f0-9]{32}',directory.parent.name)
             or not re.fullmatch('Loom[a-zA-Z0-9]{1,44}',name)
@@ -114,16 +141,24 @@ def bind(host, directory, name):
         if inventory(directory/dest) != expected:
             raise ValueError('Genesis payload mismatch in '+source)
     runs = directory/'runs'
-    if {p.name for p in runs.iterdir()} != {'workshop','package','plan.json'}:
-        raise ValueError('Genesis requires a fresh workspace')
+    expected = {'workshop','package','plan.json'}
+    if resume is not None:
+        expected.update((name,name+'.md'))
+    if {p.name for p in runs.iterdir()} != expected:
+        raise ValueError('Unexpected Genesis workspace')
     if {p.name for p in directory.iterdir()} != {'skills','runs','recovery'}:
         raise ValueError('Unexpected Genesis host content')
     plan = read(runs/'plan.json')
     session = inventory(runs/'workshop')
     if not plan['approval'].strip() or session.get('draft.md') != plan['draft']:
         raise ValueError('Changed Workshop approval')
-    return dict(draft=plan['draft'], plan=sha((runs/'plan.json').read_bytes()),
-                cards=list(plan['cards']), session=sha(json.dumps(session,sort_keys=True).encode()))
+    binding = dict(draft=plan['draft'], plan=sha((runs/'plan.json').read_bytes()),
+                   cards=list(plan['cards']), session=sha(json.dumps(session,sort_keys=True).encode()))
+    if resume is not None:
+        if binding['plan']!=resume['plan'] or binding['draft']!=resume['workshop']['sha256']:
+            raise ValueError('Changed Genesis plan')
+        binding.update(checkpoint(runs/name))
+    return binding
 
 
 def serve(host, work, ticket, revision, respond):
@@ -181,7 +216,7 @@ def delivery(work):
                 contracts=proof['contracts'], unresolved=proof['unresolved'])
 
 
-def transport(proc, host, work, respond, observe, log):
+def transport(proc, host, work, respond, observe, log, offset=0):
     output = queue.Queue()
     def collect():
         try:
@@ -191,7 +226,6 @@ def transport(proc, host, work, respond, observe, log):
             output.put(None)
     threading.Thread(target=collect,daemon=True).start()
     deadline = time.monotonic()+3600
-    offset = 0
     dispatched = {}
     while True:
         host.check()
@@ -236,35 +270,43 @@ def transport(proc, host, work, respond, observe, log):
     return delivery(work)
 
 
-def execute(host, key, *, directory, name, respond, observe):
+def execute(host, key, *, directory, name, respond, observe, resume=None):
     from substrate import tool_identity, executable_digest
     home = os.environ.get('LOOM_GENESIS_HOME','')
     if not re.fullmatch(r'/[\w./-]+',home) or '..' in home.split('/'):
         raise ValueError('Set LOOM_GENESIS_HOME to the prepared Ubuntu directory containing battery and runtime.')
     path = Path(directory)
-    binding = bind(host,path,name)
+    binding = bind(host,path,name,resume)
     exe = (Path(os.environ['SystemRoot'])/'System32/wsl.exe').resolve(strict=True)
     identity = tool_identity(exe)
     digest = executable_digest(exe,identity)
     workers = capacity()
     argv = [str(exe),'-d','Ubuntu','--cd',str(path),'--exec','/usr/bin/python3',
             '-I','-B','-c',SUPERVISOR,home,name,str(workers),PARALLEL]
+    if resume is not None:
+        argv.append('resume')
     approve = getattr(host,'approve_genesis',None)
     packet = dict(parent=host.ctx.id,operation='genesis',workers=workers,executable=str(exe),
                   executable_sha256=digest,host=str(path),runtime=home,job=name,
+                  resume=resume is not None,
                   scope='Run native Genesis, including generated Python and tests in Ubuntu.',**binding)
     if not approve or approve(packet) is not True:
         raise PermissionError('Genesis process approval required')
     host.check()
-    if capacity()!=workers or bind(host,path,name)!=binding or executable_digest(exe,identity)!=digest:
+    if capacity()!=workers or bind(host,path,name,resume)!=binding or executable_digest(exe,identity)!=digest:
         raise PermissionError('Genesis inputs changed during approval')
     env = {k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','SYSTEMDRIVE','TEMP','TMP'}}
-    with (path.parent/'genesis.log').open('xb',buffering=0) as log:
+    offset = 0
+    logfile = 'genesis.log'
+    if resume is not None:
+        offset = (path/'runs'/name/'events.jsonl').stat().st_size
+        logfile = 'resume-'+uuid.uuid4().hex+'.log'
+    with (path.parent/logfile).open('xb',buffering=0) as log:
         with subprocess.Popen(argv, cwd=path, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW) as proc:
             try:
                 host.event(key,'genesis','started',pid=proc.pid,parent=host.ctx.id)
-                return transport(proc,host,path/'runs'/name,respond,observe,log)
+                return transport(proc,host,path/'runs'/name,respond,observe,log,offset)
             finally:
                 proc.stdin.close()
                 try:
@@ -273,8 +315,8 @@ def execute(host, key, *, directory, name, respond, observe):
                     proc.kill()
 
 
-def run(c, host, name, respond):
-    result = c.call('genesis',directory=str(host),name=name,respond=respond,observe=c.event)
+def run(c, host, name, respond, *, resume=None):
+    result = c.call('genesis',directory=str(host),name=name,respond=respond,observe=c.event,resume=resume)
     work = host/'runs'/name
     output = io.BytesIO()
     with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as archive:

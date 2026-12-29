@@ -190,6 +190,48 @@ def build(c, session, identity):
             raise ValueError('Invalid Genesis card.')
     write_json(runs / 'plan.json', dict(approval='/approve '+identity['sha256']+' then /build',
                                         draft=identity['sha256'], cards=cards))
+    c.state.setdefault('genesis_jobs',{})[name] = dict(
+        workshop=identity,plan=sha((runs/'plan.json').read_bytes()))
     c.event('genesis', 'submitted', dict(job=name, workshop=identity))
     c.persist()
     return genesis_runtime.run(c, host, name, lambda work, frame: respond(c, guide, work, frame))
+
+
+def workspace(factory, name):
+    if not re.fullmatch('Loom[a-f0-9]{32}',name):
+        raise ValueError('Unknown Genesis job')
+    return factory.root.resolve()/('genesis-'+name[4:])/'host'
+
+
+def jobs(c):
+    for name, entry in c.state.get('genesis_jobs',{}).items():
+        work = workspace(c.app.factory(),name)/'runs'/name
+        row = dict(execution=name,revision=entry['workshop']['revision'])
+        try:
+            if genesis_runtime.read(work/'run.json')['complete']:
+                row.update(status='complete')
+            else:
+                row.update(status='held',**genesis_runtime.checkpoint(work))
+        except (OSError,KeyError,TypeError,ValueError):
+            row.update(status='unavailable')
+        yield row
+
+
+def resume(c,name):
+    factory = c.app.factory()
+    host = workspace(factory,name)
+    entry = c.state['genesis_jobs'][name]
+    identity = entry['workshop']
+    branch = c.branch()
+    if not branch or branch[-1]['id']!=identity['revision']:
+        raise ValueError('Select the approved Workshop draft before resuming.')
+    item = branch[-1]
+    audit, _ = drafting.inspect(factory,host/'runs/workshop')
+    if (audit['last_line_sha256']!=identity['receipt']
+            or audit['exchanges'][-1]['ticket']!=identity['ticket']
+            or item['workshop']['execution']!=identity['execution']
+            or sha(item['content'].encode())!=identity['sha256']):
+        raise ValueError('Changed Workshop session')
+    guide = (factory.package.parent/'recovery/Genesis.md').read_text(encoding='utf8')
+    return genesis_runtime.run(c,host,name,lambda work,frame:respond(c,guide,work,frame),
+                               resume=entry)
