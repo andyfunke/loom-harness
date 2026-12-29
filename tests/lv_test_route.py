@@ -36,6 +36,23 @@ def exercise(local, reviewer, reader=None, route='adaptive', stale=False, kind='
 
 
 class Routing(unittest.TestCase):
+    def test_rejoin_arguments(self):
+        operands = ['--format', 'two words', 'private-value']
+        local = json.dumps(dict(tool='unavailable', arguments=operands))
+        answer, calls = exercise(local, 'alpha', kind='tool')
+        self.assertEqual(answer, dict(tool='alpha', arguments=operands))
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn('private-value', json.dumps(calls[1]['messages']))
+        self.assertIsNone(exercise(local, 'NONE', kind='tool')[0])
+
+    def test_nonrepairable_structure(self):
+        for local in ['{"tool":"bad"}', '{"tool":"bad","arguments":"oops"}',
+                      '{"tool":"bad","arguments":["secret"],"extra":true}',
+                      '{"tool":"bad","arguments":["truncated"']:
+            answer, calls = exercise(local, 'alpha', kind='tool')
+            self.assertEqual(len(calls), 1)
+            self.assertIn(answer, (None, 'ValueError'))
+
     def test_miss(self):
         answer,calls=exercise('unknown','alpha')
         self.assertEqual(answer,'alpha')
