@@ -141,7 +141,7 @@ def serve(host, work, ticket, revision, respond):
             raise PermissionError('Independent examiner required. Preserved '+str(request))
         value = reviewer(work, frame.copy())
     elif frame['operator'] in ('hecate.enumerate','megistus.testgen','megistus.root_integration_testgen',
-                                'megistus.lower_plan','megistus.lower_code'):
+                                'megistus.lower_plan','megistus.lower_code', 'ariadne.audit', 'horus.flash'):
         value = respond(work, frame.copy())
     else:
         raise PermissionError('No bound Genesis recipient for '+frame['operator'])

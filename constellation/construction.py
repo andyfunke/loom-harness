@@ -55,10 +55,81 @@ def stage(work, frame, value):
     return dict(files=list(value))
 
 
+def native_root(work):
+    # Genesis runs under Ubuntu on the mounted Windows workspace.
+    if work.drive:
+        if not re.fullmatch('[A-Za-z]:', work.drive):
+            raise ValueError('Unsupported Genesis drive')
+        return '/mnt/' + work.drive[0].lower() + work.as_posix()[2:]
+    return work.as_posix()
+
+
+def repair(c, guide, work, frame, packet):
+    op, ticket = frame['operator'], frame['ticket']
+    if frame.get('job') != 'Healing' or not re.fullmatch('[a-f0-9]{32}', ticket):
+        raise ValueError('Expected native healing request')
+    audit = op == 'ariadne.audit'
+    for key in (('survivor',) if audit else ('offenders', 'attempts', 'ruling')):
+        if key in frame:
+            packet[key] = json.loads(reference(work, frame[key]['sha256']))
+    rows = packet['survivor']['rows'] if audit else packet['offenders']
+    if not rows:
+        raise ValueError('Missing failure evidence')
+    def current():
+        state = genesis_runtime.read(work/'run.json')
+        active = state['active'].get(ticket, {})
+        if (active.get('phase') != 'execute' or any(active.get(k) != frame[k]
+                for k in ('revision', 'address', 'operator')) or (work/'delivery').exists()):
+            raise ValueError('Inactive repair ticket')
+        return state
+    state = current()
+    guide += '\nReturn JSON with the matching ticket and value. '
+    if audit:
+        guide += 'Return the survivor ruling as value, including cause, owner, why and any relevant node, gap or test.'
+        value = request(c, op, ticket, guide, packet)
+        if (not isinstance(value, dict) or not all(isinstance(value.get(k), str) and value[k].strip()
+                for k in ('cause','owner','why')) or set(value)-{'cause','owner','why','node','gap','test'}):
+            raise ValueError('Invalid survivor ruling')
+        current()
+        return dict(value=value, **value)
+    scope = frame['scope']
+    card = scope.partition(':')[2]
+    if not re.fullmatch('card:[A-Z][A-Za-z0-9]*', scope):
+        raise ValueError('Expected a feature repair')
+    leaf = frame['modules'][card]
+    if not re.fullmatch('[A-Za-z_][A-Za-z0-9_]*[.]py', leaf) or Path(leaf).is_reserved():
+        raise ValueError('Invalid module')
+    root = native_root(work)
+    target = root + '/own/' + card + '/' + leaf
+    path = work/'own'/card/leaf
+    def source(state):
+        owner = state['owned'].get(target, {})
+        if owner.get('scope') != scope or owner.get('engine') or path.resolve(strict=True) != path:
+            raise ValueError('No ownership for repair')
+        raw = path.read_bytes()
+        if owner.get('sha') != sha(raw):
+            raise ValueError('Changed repair target')
+        return raw.decode('utf8')
+    packet['source'] = {leaf:source(state)}
+    guide += 'Return only the repaired module as value, mapping its original filename to the entire Python source. Never edit tests.'
+    value = request(c, op, ticket, guide, packet)
+    if (not isinstance(value, dict) or set(value) != {leaf} or not isinstance(value[leaf],str)
+            or not value[leaf].strip() or value == packet['source']):
+        raise ValueError('Invalid repair candidate')
+    if source(current()) != packet['source'][leaf]:
+        raise ValueError('Changed repair authority')
+    # Only Horus may land the candidate, retest and keep or roll it back.
+    temp = work/(ticket+'.py')
+    with temp.open('xb') as f:
+        f.write(value[leaf].encode())
+    return dict(value={'candidate':sha(temp.read_bytes())}, files={target:root+'/'+temp.name})
+
+
+
 def respond(c, guide, work, frame):
     op = frame['operator']
     if op not in ('hecate.enumerate', 'megistus.testgen', 'megistus.root_integration_testgen',
-                  'megistus.lower_plan', 'megistus.lower_code'):
+                  'megistus.lower_plan', 'megistus.lower_code', 'ariadne.audit', 'horus.flash'):
         raise ValueError('No writing grant for '+op)
     # Resolve native content-addressed inputs only, never a path returned by a model.
     packet = dict(frame)
@@ -67,6 +138,8 @@ def respond(c, guide, work, frame):
             packet[key] = reference(work, Path(frame[key]).name)
     packet['slice'] = reference(work, Path(frame['slice']['path']).name)
     packet['inputs'] = {k: json.loads(reference(work, v['sha256'])) for k,v in frame['inputs'].items()}
+    if op in ('ariadne.audit', 'horus.flash'):
+        return repair(c, guide, work, frame, packet)
     if op == 'megistus.lower_code':
         card = frame['scope'].partition(':')[2]
         if not re.fullmatch('[A-Z][A-Za-z0-9]*', card):
