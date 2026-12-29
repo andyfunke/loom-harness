@@ -41,8 +41,7 @@ class Host:
             CREATE TABLE IF NOT EXISTS endpoints(url TEXT PRIMARY KEY,model TEXT,remote INTEGER,secret TEXT);
             INSERT OR IGNORE INTO models(url,model) SELECT url,model FROM endpoints WHERE model<>'';
             CREATE TABLE IF NOT EXISTS current(url TEXT);""")
-        from constellation.residual import Allowance
-        self.allowance=Allowance(self.db,self.lock)
+        self._allowance=None
         self.session=uuid.uuid4().hex
         self.seq=0
         self.ctx=threading.local()
@@ -52,6 +51,14 @@ class Host:
         for (k,) in self.db.execute("select id from requests where state='started'").fetchall():
             self.event(k,'interrupted','uncertain')
             with self.db:self.db.execute("update requests set state='uncertain' where id=?",(k,))
+    @property
+    def allowance(self):
+        with self.lock:
+            if self._allowance is None:
+                from constellation.residual import Allowance
+                self._allowance=Allowance(self.db,self.lock)
+            return self._allowance
+
     def event(self,key,op,phase,**fields):
         with self.lock:
             self.seq+=1
