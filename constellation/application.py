@@ -337,6 +337,26 @@ class Conversation:
         self.event(name,'consumed',dict(output=item['id'],input=parent['id']),start)
         return result
 
+    def reconcile_save(self):
+        pending = self.state.get('pending_save')
+        if not pending:
+            return None
+        occurrence = pending['occurrence']
+        item = pending['artifact']
+        dest = Path(self.call('resource')['data_root']) / 'exports' / item['name']
+        try:
+            if dest != Path(item['path']) or dest.resolve() != dest:
+                raise ValueError('Destination changed')
+            if self.call('hash', path=str(dest))['sha256'] != item['sha256']:
+                raise ValueError('Saved bytes changed')
+        except (OSError, ValueError) as exc:
+            return f"Save {occurrence} held at {dest.name} ({type(exc).__name__}). Check the destination."
+        if item not in self.state['artifacts']:
+            self.state['artifacts'].append(item)
+        self.event('save', 'reconciled', item, parent=occurrence)
+        self.state.pop('pending_save')
+        return None
+
     def dispatch(self,req) -> dict[str,Any]:
         text=req.get('text','')
         if not isinstance(text,str):
@@ -348,13 +368,16 @@ class Conversation:
         cmd,_,arg=command.partition(' ')
         arg=arg.strip()
         op=req.get('op','input')
+        hold = self.reconcile_save() if self.state.get('pending_save') else None
+        if hold and cmd == '/save':
+            raise ValueError(hold)
         if op=='status':
             f=self.app.factory()
             return self.reply('Constellation is ready.',intelligence=self.call('resource')['intelligence'],modules=list(f.modules),instance=self.app.instance)
         if op=='history' or command=='/history':
             rows=self.state['messages']
-            return self.reply('\n'.join(f"{m['id'][:8]}  {m['role']}  {m['content']}" for m in rows) or 'No messages yet.',
-                              messages=rows,head=self.state['head'])
+            history = '\n'.join(f"{m['id'][:8]}  {m['role']}  {m['content']}" for m in rows) or 'No messages yet.'
+            return self.reply(history + ('\n' + hold if hold else ''), messages=rows,head=self.state['head'])
         if op=='events' or command=='/events':
             rows=self.state['events']
             return self.reply('\n'.join(f"{e['utc']}  {e['action']}  {e['status']}" for e in rows),events=rows)
@@ -515,10 +538,13 @@ class Conversation:
                 if not re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,99}',arg):
                     raise ValueError('Choose a filename without directories.')
                 dest=Path(self.call('resource')['data_root'])/'exports'/(self.occurrence_key+'-'+arg)
+                item=dict(name=dest.name,path=str(dest),sha256=authority)
+                self.state['pending_save'] = dict(occurrence=self.occurrence, artifact=item)
+                self.persist()
                 self.call('write',path=str(dest),data=base64.b64encode(current).decode())
                 check=base64.b64decode(self.call('read',path=str(dest))['data'])
                 if digest(check)!=authority: raise ValueError('Saved file differs from the selected bytes.')
-                item=dict(name=dest.name,path=str(dest),sha256=authority)
+                self.state.pop('pending_save')
                 self.state['artifacts'].append(item)
                 return self.reply('Saved and checked '+str(dest),artifact=item)
             f=self.app.factory()
