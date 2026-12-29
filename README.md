@@ -40,7 +40,7 @@ The application stores per-user data under %LOCALAPPDATA%\Loom\Profile including
 
 ## Desktop branch and quick start
 
-This Windows development branch is independent of the Electron workshop on main. No remote account is needed for local file delivery. In the editor try `/exe print(6 * 7)`, review the compiler prompt and choose Show in folder. Open the console executable from a terminal to see 42. The file bundles Python and its standard library for Windows x64. Third-party packages installed in a project are separate. Use `/preview` with one self-contained HTML document for a local preview file.
+This Windows development branch is independent of the Electron workshop on main. No remote account is needed for local file delivery. In the editor try `/exe print(6 * 7)`, review the compiler prompt and choose Show in folder. Open the console executable from a terminal to see 42. The file bundles Python and its standard library for Windows x64. The EXE also includes registered project wheels after checking their hashes. Use a clean environment with one version per distribution. Only library layouts are supported, with a combined 256 MiB unpacked limit. External runtimes and unregistered packages remain separate. Build success verifies the saved bytes. Test the result on its intended machine. Use `/preview` with one self-contained HTML document for a local preview file.
 
 ### Connections
 

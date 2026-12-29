@@ -178,21 +178,64 @@ def restore(c,paths):
     return install_set(c,files)
 
 
+def bundle_wheels(c, archive):
+    """Include only registered wheel bytes, never the ambient interpreter's packages."""
+    from pathlib import PureWindowsPath
+    root = workspace(c)
+    seen = set()
+    distributions = set()
+    remaining = 256 * 1024**2
+    for name, expected in sorted(c.state.get('wheels', {}).items()):
+        distribution = name.split('-', 1)[0].casefold()
+        if distribution in distributions:
+            raise ValueError('Multiple registered versions of ' + distribution + '. Use a clean environment.')
+        distributions.add(distribution)
+        path = root / expected / name
+        if path.resolve() != path or path.parent.parent != root:
+            raise PermissionError('Redirected wheel')
+        raw = base64.b64decode(c.call('read', path=str(path))['data'])
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError('Changed wheel')
+        with zipfile.ZipFile(io.BytesIO(raw)) as wheel:
+            for member in wheel.infolist():
+                parts = member.filename.rstrip('/').split('/')
+                if any(not part or part in ('.', '..') or ':' in part or chr(92) in part
+                       or part.endswith(('.', ' ')) or PureWindowsPath(part).is_reserved()
+                       for part in parts):
+                    raise ValueError('Unsafe wheel path')
+                if member.is_dir():
+                    continue
+                if parts[0].endswith('.data'):
+                    if len(parts) < 3 or parts[1] not in ('purelib', 'platlib'):
+                        raise ValueError('Unsupported wheel installation layout')
+                    parts = parts[2:]
+                target = 'Lib/site-packages/' + '/'.join(parts)
+                remaining -= member.file_size
+                if remaining < 0 or target.casefold() in seen:
+                    raise ValueError('Oversized or overlapping wheel contents')
+                seen.add(target.casefold())
+                archive.writestr(target, wheel.read(member))
+
+
 def executable(c,source):
     # Package source as data. Do not run it during compilation.
     import ast
-    import os
-    import uuid
     ast.parse(source)
     compiler=c.call('runtimes').get('csc')
     if not compiler:raise ValueError('Windows .NET Framework C# compiler unavailable')
-    folder=workspace(c)/uuid.uuid4().hex
-    folder.mkdir()
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=workspace(c)) as temporary:
+        return compile_program(c,source,compiler,Path(temporary))
+
+
+def compile_program(c,source,compiler,folder):
+    import os
     archive=folder/'program.zip'
     output=folder/'program.exe'
     base=Path(sys.base_prefix).resolve()
     with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
         z.writestr('program.py',source.encode())
+        bundle_wheels(c,z)
         for file in sorted(base.iterdir()):
             if file.is_file() and (file.suffix.lower()=='.dll' or file.name in ('python.exe','LICENSE.txt')):
                 z.write(file,file.name)
@@ -210,9 +253,6 @@ def executable(c,source):
     raw=output.read_bytes()
     if not raw.startswith(b'MZ'):raise ValueError('Compiler returned no executable')
     artifact=deliver(c,'program.exe',raw)
-    output.unlink()
-    archive.unlink()
-    folder.rmdir()
     return artifact
 
 
