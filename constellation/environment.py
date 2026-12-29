@@ -151,16 +151,25 @@ def deliver(c,name,raw):
     return c.reply('Saved and checked '+str(dest),artifact=item)
 
 
-def snapshot(c):
+def verified_wheels(c):
     folder=workspace(c)
+    for name,sha in c.state.get('wheels',{}).items():
+        if not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_+.!-]*[.]whl',name) or not re.fullmatch('[a-f0-9]{64}',sha):
+            raise ValueError('Invalid wheel registration')
+        path=folder/sha/name
+        if path.resolve()!=path:raise PermissionError('Redirected wheel')
+        raw=base64.b64decode(c.call('read',path=str(path))['data'])
+        if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('Changed wheel')
+        yield name,raw
+
+
+def snapshot(c):
     wheels=c.state.get('wheels',{})
     if not wheels:raise ValueError('No registered wheels')
     buffer=io.BytesIO()
     with zipfile.ZipFile(buffer,'w') as z:
         z.writestr('manifest.json',json.dumps(dict(version=list(sys.version_info[:2]),wheels=wheels)))
-        for name,sha in wheels.items():
-            raw=base64.b64decode(c.call('read',path=str(folder/sha/name))['data'])
-            if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('Changed wheel')
+        for name,raw in verified_wheels(c):
             z.writestr(name,raw)
     return deliver(c,'environment.zip',buffer.getvalue())
 
@@ -178,6 +187,36 @@ def restore(c,paths):
     return install_set(c,files)
 
 
+def package_wheels(archive,payloads):
+    # Copy only the registered distributions. Never walk a host or project venv.
+    from pathlib import PureWindowsPath
+    import shutil
+    files=set()
+    directories=set()
+    remaining=256*1024**2
+    for raw in payloads:
+        with zipfile.ZipFile(io.BytesIO(raw)) as wheel:
+            for item in wheel.infolist():
+                if item.is_dir():continue
+                parts=item.orig_filename.split('/')
+                if any(not p or p.endswith((' ','.')) or PureWindowsPath(p).is_reserved()
+                       or re.search(r'[\\:*?"<>|\x00-\x1f]',p) for p in parts):
+                    raise ValueError('Unsafe wheel path')
+                if parts[0].endswith('.data'):
+                    if len(parts)<3 or parts[1] not in ('purelib','platlib'):
+                        raise ValueError('Unsupported wheel install location')
+                    parts=parts[2:]
+                key=PureWindowsPath(*parts)
+                if key in files or key in directories or any(p in files for p in key.parents):
+                    raise ValueError('Conflicting wheel paths')
+                files.add(key)
+                directories.update(key.parents)
+                remaining-=item.file_size
+                if remaining<0:raise ValueError('Wheel payload too large')
+                with wheel.open(item) as src,archive.open('Lib/site-packages/'+key.as_posix(),'w') as dst:
+                    shutil.copyfileobj(src,dst)
+
+
 def executable(c,source):
     # Package source as data. Do not run it during compilation.
     import ast
@@ -193,6 +232,7 @@ def executable(c,source):
     base=Path(sys.base_prefix).resolve()
     with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
         z.writestr('program.py',source.encode())
+        package_wheels(z,(raw for _,raw in verified_wheels(c)))
         for file in sorted(base.iterdir()):
             if file.is_file() and (file.suffix.lower()=='.dll' or file.name in ('python.exe','LICENSE.txt')):
                 z.write(file,file.name)
